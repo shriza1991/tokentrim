@@ -39,8 +39,9 @@ remain outstanding; M0 is not complete.
 - Groq enterprise prices require a quote. GPT-OSS batch never stacks cache discounts.
 - Gemini 4 entries expire January 12, 2027. Flash-Lite storage describes explicit
   caching; implicit caching has no storage charge. M2 must distinguish mechanisms.
-- No verified eligible summarisation/RAG models, and limited eligible chat models.
-  Additional evidence/application evaluations are needed before routing those tasks.
+- M1 originally had no eligible summarisation/RAG models. M2 adds basic-only Haiku
+  quick summaries; RAG and stronger summary tiers remain uncertain. Chat coverage
+  remains limited. Further evidence/application evaluations are still needed.
 - Estimates cover global text tokens only; tool, multimodal, regional, special
   inference-tier and ancillary fees are excluded. Provider tokenizers differ.
 - No live account entitlement checks; published availability can differ by account.
@@ -58,11 +59,59 @@ M1 completed 2026-12-17. Final executed checks passed:
 
 Initial Vitest 3 dependencies were upgraded after an executed audit reported three
 development-tool vulnerabilities. The final lockfile pins the verified toolchain.
-M2 can use the data/query interfaces now, within the explicit limitations above.
-No M2 arithmetic or optimiser is implemented.
+M1's data/query interfaces are consumed by M2 below, within their explicit limits.
 
 ## Assignment inputs still needed
 
 - Actual assignment release date and corresponding deadline.
 - Three genuine customer interviews, as required by the original checklist.
 - Final submission artifacts and deployment remain future roadmap work.
+
+## M2 implementation — complete 2026-12-17
+
+- Added `src/lib/cost-engine/` with a typed workload boundary, structured errors,
+  independently testable cost/cache/batch/routing estimators and scenario selection.
+  Multiple workload lines return individual and aggregate monetary totals, savings
+  percentages, incremental contributions, sources, assumptions and unavailable reasons.
+- Compares the original configuration, every priced/context-feasible M1 quality
+  alternative, and justified fixed-schema classification/extraction routes. Top
+  three full alternatives are ranked by final comparable cost, not category.
+- Prices model-specific traffic, cache reads/writes and eligible async fractions;
+  respects non-stacking, independent warm-up, minima, retention, mandatory uncached
+  tokens and explicit hit assumptions. Loss-making cache/batch choices are skipped.
+- Selects the lowest final scenario, preserving original-first ties and zero
+  independent savings when no improvement exists. An initially more expensive model
+  may win after features; the premium is honestly negative in the model-stage
+  contribution. All contributions telescope to actual total savings.
+- Meterline's flat 20% applies separately to residual cost, explicitly labeled an
+  assignment assumption, not a commercial quote. Optional disabling is supported.
+- Added known model input/output caps and combined-context checks without changing
+  M1 base prices. Existing uncertain models retain spend calculations.
+- M2 research supports basic-only Haiku quick summaries. RAG and stronger summary
+  placements stay uncertain. Flash-Lite creation/write pricing is explicitly
+  unverified: the previous ledger assumption about creation input billing was removed.
+- Runtime remains pure TypeScript without calls, secrets, UI or new dependencies.
+
+Final executed checks: `npm run typecheck` and `npm run lint` passed, exit 0;
+`npm test` passed **71 tests** (27 pricing, 44 cost-engine). Tests include exact
+dollars, an independent 1,000-request calculation and a 64-case conservation/savings
+grid. No LLM intake, CI, deployment or real account/commercial validation was added.
+
+Contract and examples: [COST_ENGINE.md](COST_ENGINE.md).
+Detailed verification: [TESTS.md](../TESTS.md).
+
+### M2 limitations
+
+- Hit rates, cache locality/reuse, eligible batch shares and easy-request splits
+  are supplied estimates, not measured guarantees. Routing requires both priced
+  destinations to meet the original quality floor and a caller-validated predicate.
+- Equal billed token counts across models approximate costs only; they do not
+  establish equal quality. Split requests crossing rate/context thresholds into
+  separate homogeneous lines. Special long-decode modes are excluded.
+- Mistral, DeepSeek and Flash-Lite cache savings remain unavailable where full
+  policy inputs or tariffs are unverified. A synthetic policy fixture tests storage
+  arithmetic without assigning an invented live tariff to a provider.
+- Original M1 rate/expiry, quote, text-only and quality-evidence limits still apply.
+  Ancillary fees, classifier/retry overhead and real entitlement checks are excluded.
+- Next.js scaffolding, CI and deployment remain M0/later work. M2 is ready for
+  review within this explicit estimator contract; the full product is not complete.

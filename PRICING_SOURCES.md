@@ -75,8 +75,9 @@ currently. [Caching rules](https://aistudio.google.com/docs/caching) require a t
 2,050 tokens to be recomputed on Gemini 4; do not count all shared tokens as reads.
 The entries expire **2027-01-12**, when a published cache-write change takes effect.
 Flash-Lite reads cost 0.03 standard / 0.015 batch; explicit storage costs 1 per
-million token-hours in both modes. Creation uses input billing; no separate write
-rate is encoded. Implicit caching has no storage fee. This catalogue's Flash-Lite
+million token-hours in both modes. No separate verified creation/write tariff
+is encoded; M2 disables this cache path rather than infer free or ordinary-input
+creation pricing. Implicit caching has no storage fee. This catalogue's Flash-Lite
 storage field describes explicit caching; M2 must distinguish that mechanism.
 
 Carbon/Hydrogen have combined 1,048,576-token windows; Flash-Lite has that input
@@ -133,3 +134,39 @@ snapshot's applicability, not a guarantee that a provider has held prices fixed.
 M2 must reject unavailable results, enforce feature conditions, count provider
 tokens including reasoning, account for combined context/output limits, and keep
 unrepresented fees outside estimates. No optional price may default to zero.
+
+## M2 billing/context clarifications — 2026-12-17
+
+No base or batch token prices changed. Cache policies now distinguish quoted writes,
+documented included-input writes, unknown writes, separate storage, and no storage
+fees. OpenAI/Anthropic writes use their selected quoted TTL; Groq misses use normal
+input pricing with no extra caching fee. The [Groq cache guide](https://console.groq.com/docs/prompt-caching)
+documents two-hour idle expiry; minimum prefix eligibility requires caller
+confirmation because no numeric minimum is published. DeepSeek [cache rules](https://api-docs.deepseek.com/guides/kv_cache/)
+describe best-effort persistence, but do not resolve all write/minimum/retention
+inputs for this estimator; its cache savings remain unavailable. Base spend uses
+an explicit peak/off-peak assumption, never guessed holiday/time averaging.
+
+[Google's caching guide](https://aistudio.google.com/docs/caching?generate-content=true)
+confirms best-effort implicit retention up to 24 hours, no current write surcharge,
+and no implicit storage fees. Gemini 4's trailing recomputation rule is retained.
+The guide quotes token-hour storage but does not give an explicit Flash-Lite
+creation tariff. The earlier ledger wording that assumed ordinary-input creation
+billing has been removed; both implicit/explicit Flash-Lite savings stay disabled
+until the selected mechanism's full policy is verified. The engine can represent
+separate creation and storage operations for future fully specified policies; a
+synthetic policy fixture tests that arithmetic without claiming a real tariff.
+
+Default output caps and Astra/Sol input caps are recorded from official model
+metadata: [OpenAI model pages](https://developers.openai.com/api/docs/models/gpt-6.3-astra),
+[Claude model overview](https://platform.claude.com/docs/en/models/overview),
+[Gemini model metadata](https://aistudio.google.com/docs/models/gemini-4-carbon),
+[DeepSeek model table](https://api-docs.deepseek.com/quick_start/pricing/), and
+[Groq model table](https://console.groq.com/docs/models).
+Special long-decode modes are not enabled. Combined contexts enforce input plus
+output; unspecified semantics use a disclosed conservative combined budget.
+
+M2 charges every in-request cache pool at least one cold miss. Hit percentages,
+reuse gaps and retention are caller estimates; batching partitions traffic into
+separate cache pools with separate warm-up costs. Explicit storage inputs describe
+creations and charged hours per pool, never inferred from a repeated-prefix share.

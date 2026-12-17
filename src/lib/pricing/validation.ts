@@ -19,6 +19,7 @@ export function validateModel(model: Model): string[] {
   if (!model.modelId.trim() || model.key !== `${model.provider}:${model.modelId}`) fail('invalid stable identifier');
   if (!model.displayName.trim()) fail('missing display name');
   if (model.contextWindow !== null && (!Number.isSafeInteger(model.contextWindow) || model.contextWindow <= 0)) fail('invalid context window');
+  for (const limit of [model.maxInputTokens, model.maxOutputTokens]) if (limit !== undefined && (!Number.isSafeInteger(limit) || limit <= 0)) fail('invalid token limit');
   const p = model.pricing;
   for (const s of [model.metadataSource, p.source, p.cache.source, p.batch.source]) if (!validSource(s)) fail('invalid source URL/date');
   if (p.currency !== 'USD' || p.unit !== 'per-million-tokens') fail('invalid currency/unit');
@@ -57,6 +58,10 @@ export function validateModel(model: Model): string[] {
     checkBands(p.batch.details.bands, 'batch');
     if (!p.batch.details.completionWindow.trim()) fail('missing batch completion window');
     if (p.cache.status === 'supported' && p.cache.details.batchCombination === 'not-stacked' && p.batch.details.bands.some(b => b.rates.cachedInputRead !== null)) fail('batch illegally stacks caching');
+  }
+  if (p.cache.status === 'supported') {
+    const c = p.cache.details;
+    for (const n of [c.maximumRetentionSeconds, c.uncachedTailTokens]) if (n !== undefined && (!Number.isSafeInteger(n) || n < 0)) fail('invalid cache timing/tail');
   }
   for (const task of TASKS) {
     const entry = model.quality[task];

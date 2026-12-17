@@ -33,10 +33,10 @@ No randomness, live leaderboard calls, LLM recommendations, or system clock is u
 
 ## Evidence and placements
 
-All unlisted task/model combinations are explicitly **uncertain**, including
-summarisation and RAG/Q&A for every entry. No suitable direct task-quality evidence
-was verified for those tasks during this implementation. Empty eligible sets are
-intentional and must not trigger fallback to an unsupported model.
+All unlisted task/model combinations are explicitly **uncertain**. M2 research
+verified official quick-summary use for Haiku 5.5, permitting **basic** bounded
+summarisation only. RAG/Q&A remains uncertain for every entry. Empty eligible sets
+are intentional and must not trigger fallback to an unsupported model.
 
 | Model IDs (host) | Task placements | Evidence | Engineering judgment / limits |
 | --- | --- | --- | --- |
@@ -46,7 +46,7 @@ intentional and must not trigger fallback to an unsupported model.
 | `gpt-6.1-terra` (OpenAI) | Chat: capable | [Official writing/drafting uses](https://developers.openai.com/api/docs/models/gpt-6.1-terra) | Scoped conversational writing judgment. No transfer to extraction, summaries or grounded Q&A. |
 | `gpt-6-luna` (OpenAI) | All uncertain | [Official model documentation](https://developers.openai.com/api/docs/models/gpt-6-luna) | High-volume positioning does not establish specific-task quality. |
 | `claude-sonnet-5-5` (Anthropic) | Code, agentic: capable | [Launch evaluation](https://www.anthropic.com/claude-sonnet-5-5) | Terminal-Bench 4.0 evidence supports bounded coding agents. Benchmark versions differ from the current comparison; no frontier promotion. |
-| `claude-haiku-5-5` (Anthropic) | Classification/extraction: basic | [Official model documentation](https://platform.claude.com/docs/en/models/haiku-5-5/overview) | Explicit task use, no comparable extraction score; only bounded validated extraction. |
+| `claude-haiku-5-5` (Anthropic) | Classification/extraction and summarisation: basic | [Official model documentation](https://platform.claude.com/docs/en/models/haiku-5-5/overview), [official quick-summary use](https://www.anthropic.com/claude-haiku-5-5) | Explicit task uses, no comparable extraction/faithfulness score; only bounded validated extraction or short source-checked summaries. Engineering judgment, not measured comparative quality. |
 | `gemini-4-carbon` (Google) | Code, agentic: capable | [Official model documentation](https://aistudio.google.com/docs/models/gemini-4-carbon) | Explicit software engineering and multi-step uses; no verified comparative exact-version frontier evidence here. |
 | `gemini-4-hydrogen` (Google) | Code, agentic: capable | [Official model documentation](https://aistudio.google.com/docs/models/gemini-4-hydrogen) | Everyday coding and agents, conservatively scoped. |
 | `gemini-3.5-flash-lite` (Google) | Classification/extraction: basic | [Official model documentation](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite) | Simple extraction documented; no general agent-quality inference from subagent positioning. |
@@ -77,3 +77,26 @@ To update: verify the exact model/host/version, cite task-specific evidence, exp
 the judgment, update its matrix and tests together, and review competing models.
 Never infer a task placement from price, parameter count, navigation category,
 support for JSON/tools, or a previous generation's performance.
+
+## M2 evidence review and routing policy — 2026-12-17
+
+The [Haiku launch](https://www.anthropic.com/claude-haiku-5-5) explicitly describes
+quick summaries. This supports basic-only short summaries under this policy, with
+source checking and evaluation; it does not support good-enough or frontier long,
+multi-document or high-stakes summarisation. This corrects the previous blanket
+uncertainty; no benchmark score was fabricated. The [legal-summary guide](https://platform.claude.com/docs/en/about-claude/use-case-guides/legal-summarization)
+contains current-model examples but not comparative reliability evidence, so it
+does not justify promoting other models. RAG research found that the [official
+cookbook's recorded evaluation](https://platform.claude.com/cookbook/capabilities-retrieval-augmented-generation-guide)
+used older models; updated code examples are not new measurements. The Sonnet
+launch's private customer retrieval/Q&A testimonial does not establish general
+grounded-answer faithfulness. No RAG tier was promoted.
+
+M2's named `validated-easy-70-existing-30` routing scenario is opt-in. It requires
+classification/extraction, a caller-validated fixed-schema easy-request predicate,
+a nonempty workload justification, and a priced/context-feasible compact target
+**and original fallback** meeting the original quality floor. The split is
+configurable; 70% is an assignment scenario assumption, not empirical evidence.
+No easy-request classifier or success rate is invented for other tasks. Routing
+and full replacement are alternative strategies, each evaluated with its own
+traffic and feature costs. A category label never substitutes for quality evidence.

@@ -8,7 +8,10 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
 - [x] M1 — Model pricing schema, verified official source catalogue, quality evidence and task-specific tiers.
   Completed 2026-12-17. See PROJECT_STATE.md for explicit unavailable prices/features
   and uncertain quality placements; type-check, lint and 27 offline tests passed.
-- [ ] M2 — Pure deterministic cost engine, interactions and non-double-counting tests.
+- [x] M2 — Pure deterministic cost engine, interactions and non-double-counting tests.
+  Completed 2026-12-17: multi-line scenarios, quality/context-filtered alternatives,
+  conditional cache/batch/routing and separate Meterline assumption. All 71 tests,
+  type-check and lint pass; see TESTS.md and docs/COST_ENGINE.md for limits.
 - [ ] M3 — Responsive design system and landing page.
 - [ ] M4 — Editable, persistent multi-workload intake.
 - [ ] M5 — LLM natural-language intake with server-side validation, inference indicators, timeout/manual fallback, rate and spend caps.

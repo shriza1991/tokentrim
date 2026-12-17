@@ -14,6 +14,11 @@ export interface Conditions {
 export interface CachePolicy extends Conditions {
   readonly mechanism: 'automatic' | 'explicit' | 'implicit';
   readonly batchCombination: 'supported' | 'not-stacked' | 'unverified';
+  readonly mechanisms?: readonly CachePolicy['mechanism'][];
+  readonly writeBilling?: 'quoted' | 'included-in-input' | 'creation-input' | 'unverified';
+  readonly storageBilling?: 'quoted' | 'none' | 'unverified';
+  readonly maximumRetentionSeconds?: number;
+  readonly uncachedTailTokens?: number;
 }
 export interface CacheWriteRate {
   readonly retentionSeconds: number | null;
@@ -54,6 +59,7 @@ export type Pricing = {
 );
 export interface PricingRequest {
   readonly inputTokens?: number;
+  readonly outputTokens?: number;
   readonly mode?: 'standard' | 'batch';
   readonly period?: 'peak' | 'off-peak';
   /** Defaults to the catalogue snapshot, never the system clock. */

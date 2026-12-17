@@ -26,6 +26,8 @@ export interface Model {
   readonly category: ModelCategory;
   readonly contextWindow: number | null;
   readonly contextSemantics: 'input' | 'combined' | 'provider-unspecified';
+  readonly maxInputTokens?: number;
+  readonly maxOutputTokens?: number;
   readonly status: 'available' | 'preview' | 'restricted' | 'deprecated' | 'retired';
   readonly metadataSource: Source;
   readonly limitations: readonly string[];

@@ -3,7 +3,9 @@
 TokenTrim is a planned free LLM cost-optimisation web app for engineers and founders. It will estimate current API spend, evaluate defensible model and pricing alternatives, and generate shareable reports. Built for the Credex Round 1 assignment (fictional company: Meterline).
 
 M1 provides an offline, typed model/pricing catalogue and task-quality candidate
-filter for a future cost engine. No UI, Next.js runtime, API clients or LLM calls
+filter. M2 adds a pure multi-workload cost engine with scenario-based model,
+cache, batch and justified routing comparisons plus the separate assumed Meterline
+discount. No UI, Next.js runtime, API clients or LLM calls
 are included. M1 began in an empty local checkout; the existing remote planning
 history has since been merged. Next.js scaffolding, CI, deployment,
 screenshots and demo remain outstanding.
@@ -17,6 +19,8 @@ npm test
 
 See [pricing sources](PRICING_SOURCES.md), [quality policy](MODEL_TIERS.md),
 [project state](docs/PROJECT_STATE.md), and [requirements](docs/REQUIREMENTS.md).
+For engine usage, assumptions and limitations see [COST_ENGINE.md](docs/COST_ENGINE.md);
+executed verification is recorded in [TESTS.md](TESTS.md).
 
 ```ts
 import { getEligibleModels, getVerifiedPricing } from './src/lib/pricing/queries';
@@ -45,5 +49,5 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 ## Assignment and deployment status
 
 The full condensed assignment checklist is in docs/REQUIREMENTS.md.
-This is an M1 data library, not the completed six-feature product.
+This contains M1 data and the M2 engine; the six-feature product is not complete.
 Trade-offs will be recorded as actual decisions are made. Not deployed yet.

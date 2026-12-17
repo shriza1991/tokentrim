@@ -39,3 +39,22 @@ This file records genuine activity only. Add one entry for each actual assignmen
   local checkout; the remote already held planning files. M0 remains incomplete.
 - Re-ran `npm run typecheck`, `npm run lint`, and `npm test` after reconciliation;
   all passed, including 27 offline tests. Application/library code was unchanged.
+
+## 2026-12-17 — M2 deterministic cost engine
+
+- Read project guidance, requirements/state, quality evidence and existing pricing
+  code. Reused the M1 catalogue/query interfaces; no new dependencies were added.
+- Implemented runtime workload validation, multi-line base cost, conditional cache
+  read/write/storage arithmetic, eligible batch partitions, justified routing,
+  complete scenario comparison and separate assumed Meterline discount.
+- Added combined-context and known output-limit checks. Revisited official cache
+  documentation and summarisation/RAG evidence: added basic-only Haiku summaries,
+  preserved RAG uncertainty, and removed an unverified Flash-Lite creation-billing
+  assumption. No base prices or fabricated benchmark scores were introduced.
+- Added 44 cost-engine tests, including exact-dollar expectations, independent
+  request-by-request arithmetic, final-cost ranking and a 64-case savings/traffic
+  grid. Re-ran `npm run typecheck`, `npm run lint`, and `npm test`: all passed;
+  71 tests total across two files. No network requests are required by tests.
+- Documented actual estimator assumptions and unsupported cases in TESTS.md,
+  docs/COST_ENGINE.md and project state; marked M2 complete for review. No UI,
+  database, API integrations, LLM recommendations or deployment work was performed.

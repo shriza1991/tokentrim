@@ -22,12 +22,18 @@ export function pricingForModel(model: Model, request: PricingRequest = {}): Pri
   const tokens = request.inputTokens ?? 0;
   if (!Number.isSafeInteger(tokens) || tokens < 0) return unavailable('Input tokens must be a nonnegative safe integer.');
   if (model.contextWindow !== null && tokens > model.contextWindow) return unavailable('Input exceeds context window.');
+  const output = request.outputTokens ?? 0;
+  if (!Number.isSafeInteger(output) || output < 0) return unavailable('Output tokens must be a nonnegative safe integer.');
+  if (model.maxInputTokens !== undefined && tokens > model.maxInputTokens) return unavailable('Input exceeds model input limit.');
+  if (model.maxOutputTokens !== undefined && output > model.maxOutputTokens) return unavailable('Output exceeds model output limit.');
+  // Unspecified context semantics are conservatively treated as a combined budget.
+  if (model.contextWindow !== null && model.contextSemantics !== 'input' && tokens + output > model.contextWindow) return unavailable('Input plus output exceeds context window.');
   if (request.mode === 'batch' && p.batch.status !== 'supported') return unavailable(p.batch.reason);
   const bands = request.mode === 'batch' && p.batch.status === 'supported' ? p.batch.details.bands : p.standard;
   const matches = bands.filter(b => tokens >= b.minInputTokens && (b.maxInputTokens === null || tokens <= b.maxInputTokens) && (b.period === 'all' || b.period === request.period));
   const selected = matches[0];
   if (matches.length !== 1 || !selected) return unavailable('No unique verified price band; check input threshold and peak/off-peak period.');
-  return { status: 'verified', rates: selected.rates, source: p.source };
+  return { status: 'verified', rates: selected.rates, source: request.mode === 'batch' ? p.batch.source : p.source };
 }
 export function getVerifiedPricing(provider: Provider, modelId: string, request: PricingRequest = {}, models: readonly Model[] = MODEL_CATALOG): PricingResult {
   const model = getModel(provider, modelId, models);

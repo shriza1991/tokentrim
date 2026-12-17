@@ -150,7 +150,8 @@ describe('task quality eligibility', () => {
     expect(meetsQuality(haiku, 'classification-extraction', 'cheapest-that-works')).toBe(true);
     expect(meetsQuality(haiku, 'classification-extraction', 'good-enough')).toBe(false);
     expect(meetsQuality(haiku, 'agentic', 'cheapest-that-works')).toBe(false);
-    expect(getEligibleModels('summarisation', 'cheapest-that-works')).toEqual([]);
+    expect(getEligibleModels('summarisation', 'cheapest-that-works').map(m => m.modelId)).toEqual(['claude-haiku-5-5']);
+    expect(getEligibleModels('summarisation', 'good-enough')).toEqual([]);
   });
   it('uses a monotone quality floor and never ranks candidates by price', () => {
     const basic = getEligibleModels('code-generation', 'cheapest-that-works');

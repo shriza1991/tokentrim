@@ -97,9 +97,9 @@ const googleModels: Model[] = ([
   };
   return model('google', id, name, category, 1048576, url, pricing('google', [band(rates(input, output, read, null, lite ? 1 : null))],
     cache('https://aistudio.google.com/docs/caching', lite ? 'explicit' : 'implicit', 4096,
-      lite ? ['Explicit storage billed per token-hour. Normal input billing on creation; no separate write rate encoded. Implicit caching also available without storage fees.'] : ['Implicit prefix matching only; no explicit caching or storage fee before published change.', 'A trailing 2,050-token window is recomputed at ordinary input rates; use actual cached token counts.'], 'supported'),
+      lite ? ['Explicit storage billed per token-hour. Creation/write tariff not verified; cache cost estimation unavailable. Implicit caching also exists but its full selected-model estimator policy remains unverified.'] : ['Implicit prefix matching only; no explicit caching or storage fee before published change.', 'A trailing 2,050-token window is recomputed at ordinary input rates; use actual cached token counts.'], 'supported'),
     batch(urls.google, [band(rates(input / 2, output / 2, read / 2, null, lite ? 1 : null))], 'Batch API asynchronous'),
-    ['Paid global text rates; thinking tokens billed as output. Grounding, tools, multimodal, priority, flex and free/contributor tiers excluded.', 'Gemini 4 cache billing changes January 12, 2027; these entries expire then.'], lite ? null : '2027-01-12'), q,
+    ['Paid global text rates; thinking tokens billed as output. Grounding, tools, multimodal, priority, flex and free/contributor tiers excluded.', ...(lite ? ['Cache creation/write tariff unverified; no cache savings estimated.'] : ['Gemini 4 cache billing changes January 12, 2027; these entries expire then.'])], lite ? null : '2027-01-12'), q,
     { contextSemantics: lite ? 'input' : 'combined' });
 });
 
@@ -148,11 +148,36 @@ function enterpriseLlama(id: string, name: string, category: ModelCategory): Mod
 }
 
 /** Readonly snapshot. No API calls, environment variables, or implicit clock access. */
-export const MODEL_CATALOG: readonly Model[] = [
+const baseCatalogue: readonly Model[] = [
   ...openaiModels, ...anthropicModels, ...googleModels, ...mistralModels, ...deepseekModels, ...groqModels,
   enterpriseLlama('llama-3.3-70b-versatile', 'Llama 3.3 70B (Groq Enterprise)', 'general'),
   enterpriseLlama('llama-3.1-8b-instant', 'Llama 3.1 8B (Groq Enterprise)', 'compact'),
 ];
+
+/** M2 billing/context clarifications; base rates and existing IDs are unchanged. */
+export const MODEL_CATALOG: readonly Model[] = baseCatalogue.map(m => {
+  const outputLimit = m.provider === 'openai' || m.provider === 'anthropic' ? 128000
+    : m.provider === 'google' || (m.provider === 'groq' && m.creator === 'openai') ? 65536
+    : m.provider === 'deepseek' ? 384000 : undefined;
+  let updated: Model = { ...m, ...(outputLimit === undefined ? {} : { maxOutputTokens: outputLimit }),
+    ...(m.modelId === 'gpt-6.3-astra' || m.modelId === 'gpt-6.2-sol' ? { maxInputTokens: 922000 } : {}) };
+  if (m.modelId === 'claude-haiku-5-5') updated = { ...updated, quality: { ...m.quality,
+    summarisation: placement('basic', 'https://www.anthropic.com/claude-haiku-5-5', 'Official quick-summary use; bounded summaries with source checking only. Engineering judgment, not comparative faithfulness evidence.') } };
+  if (m.pricing.cache.status !== 'supported') return updated;
+  const c = m.pricing.cache;
+  const metadata: Partial<CachePolicy> = m.provider === 'openai'
+    ? { mechanisms: ['implicit', 'explicit'], writeBilling: 'quoted', storageBilling: 'none', maximumRetentionSeconds: 43200 }
+    : m.provider === 'anthropic'
+    ? { writeBilling: 'quoted', storageBilling: 'none', maximumRetentionSeconds: 3600 }
+    : m.provider === 'groq'
+    ? { writeBilling: 'included-in-input', storageBilling: 'none', maximumRetentionSeconds: 7200 }
+    : m.provider === 'google' && m.modelId !== 'gemini-3.5-flash-lite'
+    ? { writeBilling: 'included-in-input', storageBilling: 'none', maximumRetentionSeconds: 86400, uncachedTailTokens: 2050 }
+    : m.provider === 'google'
+    ? { mechanisms: ['explicit', 'implicit'], writeBilling: 'unverified', storageBilling: 'quoted' }
+    : { writeBilling: 'unverified', storageBilling: 'unverified' };
+  return { ...updated, pricing: { ...m.pricing, cache: { ...c, details: { ...c.details, ...metadata } } } };
+});
 
 export const PRICING_SOURCE_URLS: Readonly<Record<Provider, string>> = urls;
 export type { Source };
