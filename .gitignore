@@ -2,3 +2,8 @@ node_modules/
 coverage/
 dist/
 *.tsbuildinfo
+.next/
+out/
+.env*
+!.env.example
+next-env.d.ts
