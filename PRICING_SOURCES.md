@@ -8,8 +8,8 @@ moving IDs are not promises of immutable weights. Category labels are navigation
 Each row below was checked against the linked official pricing page on the stated
 date. Metadata/context links are also in each model's `metadataSource` in code.
 No API keys or paid inference calls were used. Official documentation access verifies
-published availability, not access for every account. No original repository brief,
-AGENTS.md, or prior project docs existed in this empty repository.
+published availability, not access for every account. M1 began in an empty local checkout; remote AGENTS.md and assignment planning
+documents were subsequently fetched and merged. The original PDF is not included.
 
 | Host | API model ID | Standard input / output | Official pricing source | Verified |
 | --- | --- | --- | --- | --- |

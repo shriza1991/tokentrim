@@ -1,12 +1,28 @@
-# Roadmap
+# Implementation roadmap
 
-This roadmap was initialized from the M1 assignment because the repo had no prior
-roadmap. It does not reconstruct or claim completion of an unavailable original plan.
+Order is provisional. Customer conversations, documentation, and Git hygiene run in parallel throughout.
 
-- [x] M0 prerequisites for M1 only: strict TypeScript, package scripts, ESLint, Vitest.
-  Full application scaffolding and UI are outside this milestone.
-- [x] M1: verified model catalogue, pricing metadata, task quality tiers and tests.
-  Completed 2026-12-17 with explicit unavailable pricing/features and uncertain
-  quality placements documented in PROJECT_STATE.md. All validation checks pass.
-- [ ] M2: deterministic cost calculation and optimisation, consuming M1 eligibility
-  and pricing conditions. Not implemented.
+- [ ] M0 — Scaffold Next.js TypeScript app, lint/typecheck/test scripts, and GitHub Actions CI.
+  M1 prerequisites are present: strict TypeScript, ESLint and Vitest scripts.
+  Next.js application scaffolding and CI remain outstanding.
+- [x] M1 — Model pricing schema, verified official source catalogue, quality evidence and task-specific tiers.
+  Completed 2026-12-17. See PROJECT_STATE.md for explicit unavailable prices/features
+  and uncertain quality placements; type-check, lint and 27 offline tests passed.
+- [ ] M2 — Pure deterministic cost engine, interactions and non-double-counting tests.
+- [ ] M3 — Responsive design system and landing page.
+- [ ] M4 — Editable, persistent multi-workload intake.
+- [ ] M5 — LLM natural-language intake with server-side validation, inference indicators, timeout/manual fallback, rate and spend caps.
+- [ ] M6 — Results dashboard, per-line comparisons and lever chart.
+- [ ] M7 — Persistence and lead capture.
+- [ ] M8 — Public share links and dynamic Open Graph image with PII separation.
+- [ ] M9 — Transactional email delivery and abuse controls.
+- [ ] M10 — End-to-end tests, CI green, mobile Lighthouse audits, performance/accessibility polish.
+- [ ] M11 — All assignment documentation and **three real customer interviews** completed.
+- [ ] M12 — Screenshots, demo video, deployed URL and final submission audit.
+
+## Priorities
+
+1. Full six-feature MVP + all mandatory file requirements.
+2. Correctness and defensible pricing/savings calculations.
+3. Excellent user trust and responsive results page.
+4. Bonus features only if scope and time permit.

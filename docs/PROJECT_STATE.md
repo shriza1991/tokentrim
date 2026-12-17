@@ -4,9 +4,15 @@ Implementation date: 2026-12-17, Asia/Calcutta.
 
 ## Repository baseline
 
-The repository contained only `.git`, with no commits, AGENTS.md, scaffold,
-project documents or assignment brief. M1 adds minimal data-library prerequisites.
-No existing application behavior was replaced. No application UI was added.
+The local checkout initially contained only `.git`, with no commits or project files.
+M1 was implemented there as a standalone root commit. On 2026-12-17, the six
+existing GitHub planning commits were fetched and merged without rewriting either
+history. Remote AGENTS.md and the full condensed assignment requirements and roadmap
+are preserved. The original assignment PDF is not in the repository.
+
+M1 adds minimal data-library prerequisites. No existing application behavior was
+replaced. No application UI was added. Next.js scaffolding, CI and deployment
+remain outstanding; M0 is not complete.
 
 ## M1 implementation
 
@@ -54,3 +60,9 @@ Initial Vitest 3 dependencies were upgraded after an executed audit reported thr
 development-tool vulnerabilities. The final lockfile pins the verified toolchain.
 M2 can use the data/query interfaces now, within the explicit limitations above.
 No M2 arithmetic or optimiser is implemented.
+
+## Assignment inputs still needed
+
+- Actual assignment release date and corresponding deadline.
+- Three genuine customer interviews, as required by the original checklist.
+- Final submission artifacts and deployment remain future roadmap work.
