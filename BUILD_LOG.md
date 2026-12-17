@@ -58,3 +58,26 @@ This file records genuine activity only. Add one entry for each actual assignmen
 - Documented actual estimator assumptions and unsupported cases in TESTS.md,
   docs/COST_ENGINE.md and project state; marked M2 complete for review. No UI,
   database, API integrations, LLM recommendations or deployment work was performed.
+
+## 2026-12-17 — M3 application foundation and landing page
+
+- Read the attached M3 request, repository guidance/state and the M2 public
+  interfaces. Added Next.js App Router, React, strict TypeScript integration,
+  Tailwind, Lucide icons and a pinned GitHub Actions workflow in a tooling commit.
+- Preserved M1/M2 code and existing tests. Used the narrow Next ESLint plugin to
+  keep ESLint 10 without incompatible peer ranges from the full Next config's
+  older React/import/accessibility plugins. No forced dependency resolution is used.
+- Authored reusable layout/link/surface components, responsive warm-light styling,
+  a landing page, truthful supporting routes, loading/error/404 handling and metadata.
+- Added a client-only sample that calls M2 for every monetary result. Included a
+  zero-independent-savings RAG case; Meterline's assignment discount is optional
+  and off by default. Personal intake/storage/email/report sharing remain unbuilt.
+- Added nine server-render/sample tests and actual copy. Clean install, lint,
+  type-check, all 80 tests and production build passed. Started the production
+  server and checked HTTP responses, metadata and server-rendered sample figures.
+- Found that the root loading boundary streamed 200 for missing reports; scoped
+  loading to analyze, rebuilt and verified `/report/sample` returns 404.
+- Browser origin approval was declined and the user chose to finish with browser
+  checks unverified. Responsive visual/keyboard QA remains pending. No Lighthouse,
+  screenshot, deployment or hosted CI success is claimed. M3 remains open for
+  manual browser sign-off; the owned preview server is stopped after checks.

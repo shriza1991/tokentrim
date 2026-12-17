@@ -11,8 +11,8 @@ history. Remote AGENTS.md and the full condensed assignment requirements and roa
 are preserved. The original assignment PDF is not in the repository.
 
 M1 adds minimal data-library prerequisites. No existing application behavior was
-replaced. No application UI was added. Next.js scaffolding, CI and deployment
-remain outstanding; M0 is not complete.
+replaced. At M1 completion, no application UI existed and Next.js scaffolding, CI
+and deployment were outstanding. M3's current status is recorded below.
 
 ## M1 implementation
 
@@ -113,5 +113,47 @@ Detailed verification: [TESTS.md](../TESTS.md).
   arithmetic without assigning an invented live tariff to a provider.
 - Original M1 rate/expiry, quote, text-only and quality-evidence limits still apply.
   Ancillary fees, classifier/retry overhead and real entitlement checks are excluded.
-- Next.js scaffolding, CI and deployment remain M0/later work. M2 is ready for
-  review within this explicit estimator contract; the full product is not complete.
+- M2 was ready for review within this estimator contract. Its application
+  prerequisites were subsequently implemented in M3; the full product is not complete.
+
+## M3 application and landing — 2026-12-17
+
+**Implemented and builds; browser QA pending, not fully signed off.**
+
+- Completed missing M0 setup: Next.js 16.5.3 App Router, React 19.3.1, Tailwind
+  4.3.5, Lucide, strict TypeScript and existing ESLint/Vitest. M1/M2 source and
+  all 71 pre-existing tests are unchanged.
+- Added reusable layout/link/surface primitives and warm light styling with slate
+  text, emerald savings/actions, responsive CSS, visible focus and a skip link.
+  Native semantic controls avoid unnecessary shadcn/Radix dependencies.
+- `/` includes the requested hero, provider coverage, interactive engine sample,
+  workflow, four opportunities, trust explanation, six FAQs and Meterline footer.
+  Noninteractive content renders on the server. Sample assumptions are labelled;
+  optional Meterline pricing is off by default and no testimonial/count is invented.
+- `/analyze` honestly describes unfinished intake; `/sources` and `/methodology`
+  link to evidence. `/report/[id]` returns a real HTTP 404 until reports exist.
+  Loading is scoped to analyze to preserve that status. Error/404 handling, SEO
+  title/description, Open Graph text metadata and a local SVG icon are included.
+- CI is configured on pushes/PRs to main: locked install, lint, type-check, tests
+  and build. Actions use verified v6 commit SHAs. No hosted green run is claimed.
+
+### Executed M3 checks and limits
+
+`npm ci` completed with zero reported vulnerabilities. Lint and strict type-check
+passed. Vitest passed **80 tests** (71 preserved + nine new). Production build
+passed and `npm start -- --hostname 127.0.0.1 --port 3040` started successfully.
+HTTP checks returned 200 for `/`, `/analyze`, `/sources`, `/methodology` and 404
+for `/report/sample`. Landing HTML includes SEO/Open Graph metadata and the
+engine-generated default $46.61 figure.
+
+Browser access to the local origin was declined. The user chose to finish with
+browser checks unverified. No desktop/mobile visual inspection, 320px overflow,
+actual interactive/keyboard browser test, Lighthouse audit, screenshot capture
+or deployment is claimed. M3 remains open for manual browser sign-off. The owned
+preview server is stopped after checks.
+
+Personal intake, report dashboards, database/storage, lead capture, email and
+public sharing remain future work. No provider keys, LLM calls or inference
+requests were added. Pricing remains a dated snapshot and the Meterline discount
+an assignment assumption. See [LANDING_COPY.md](../LANDING_COPY.md) for actual
+copy and [TESTS.md](../TESTS.md) for verification details.
