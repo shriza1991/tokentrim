@@ -36,7 +36,8 @@ describe('landing page and deterministic demonstration', () => {
     expect(content).toContain(SAMPLE_LABEL);
     expect(content).toContain('Free prototype');
     expect(content).toContain('No login required');
-    expect(content).toContain('Personal workload intake is coming next');
+    expect(content).toContain('Enter your workloads manually today');
+    expect(content).toContain('AI-powered plain-English intake is coming in M5');
     expect(content).toContain('not a verified commercial quote');
     expect(content).not.toMatch(/trusted by|guaranteed savings|customers saved/i);
   });

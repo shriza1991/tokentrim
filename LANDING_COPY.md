@@ -1,19 +1,20 @@
-# Landing copy — M3
+# Landing copy — M4 update
 
-Actual page copy on 2026-12-17. No testimonials, customer counts or social proof
-are displayed. No placeholder endorsement is presented as real. Personal workload
-entry, saved reports, email and public sharing remain future milestones.
+Page copy updated 2026-12-19. No testimonials, customer counts or social proof
+are displayed. Manual workload entry is available at `/analyze`; AI-powered
+plain-English intake is upcoming M5. Saved reports, email and public sharing
+remain future milestones.
 
 ## Navigation and hero
 
 - Brand: **TokenTrim.**
 - Navigation: How it works · Why TokenTrim · Pricing sources
-- Primary CTA: **Analyse my AI spend** → `/analyze` (honest coming-next page)
+- Primary CTA: **Analyse my AI spend** → `/analyze` (manual workload intake)
 - Eyebrow: **Free prototype · No login required**
 - Headline: **Cut your AI bill. Keep the quality.**
 - Subheadline: **Compare LLM costs, discover cheaper models, and uncover caching and batch savings with transparent, evidence-backed estimates.**
 - Secondary CTA: **See how it works** → `#how-it-works`
-- Status note: **Explore the sample today. Personal workload intake is coming next.**
+- Status note: **Enter your workloads manually today. AI-powered plain-English intake is coming in M5.**
 - Coverage: **Published pricing across the providers you use** — OpenAI,
   Anthropic, Google Gemini, Mistral, DeepSeek, Groq. This describes catalogue
   coverage, not endorsements or customers.
@@ -55,7 +56,7 @@ no repeated prefix or batch-eligible traffic and no confident model alternative.
 
 A practical workflow for finding what can change—and understanding what should stay.
 
-1. **Describe your AI workload** — Start with your models, request volumes and token counts. Personal workload intake is coming next.
+1. **Describe your AI workload** — Enter your models, request volumes and token counts in the manual form. AI-powered plain-English intake is planned for M5.
 2. **Compare models and pricing strategies** — Explore task-eligible alternatives, caching, batch processing and explicitly justified routing.
 3. **Review and share your savings report** — Inspect the assumptions behind the estimate. Saved reports and public sharing are planned.
 
@@ -99,11 +100,11 @@ The details matter. Here are the ones to start with.
 
 **Is TokenTrim free?**
 
-Yes. This prototype and its interactive sample are free to explore, with no login required. Personal workload intake is coming next.
+Yes. Manual workload analysis and the interactive sample are free to use, with no login required. AI-powered plain-English intake is planned for M5.
 
 **Is my data stored?**
 
-This demo uses sample data. Production report storage, accounts and lead capture are not implemented. Personal workload entry and its retention policies are future work; do not enter sensitive information into the prototype.
+Manual workload drafts are saved in localStorage in this browser, including incomplete edits and cache assumptions. You can clear the saved draft with confirmation. Shared-device users should avoid sensitive information. Database report storage, accounts and lead capture are not implemented; results are not saved as public reports.
 
 **How accurate is this?**
 
@@ -111,7 +112,7 @@ The arithmetic uses published token prices and explicit assumptions. Actual invo
 
 **Do I need an API key?**
 
-No API key is needed to explore the sample. Example calculations use the local deterministic engine and do not call a model provider.
+No API key is needed for manual analysis or the sample. Calculations use the local deterministic engine and do not call a model provider. AI-powered intake is upcoming M5 functionality.
 
 **Can I trust the model recommendations?**
 

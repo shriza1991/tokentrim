@@ -1,5 +1,35 @@
 # Automated verification
 
+## Latest M4 verification — 2026-12-19
+
+- `npm run lint` — passed, exit 0.
+- `npm run typecheck` — passed, exit 0.
+- `npm test` — passed, **111 tests in six files** (85 preserved + 26 new).
+- `npm run build` — passed, all application routes built.
+- `npm start -- --hostname 127.0.0.1 --port 3040` — production server ready.
+
+`tests/intake/validation.test.ts` adds 12 adapter/state cases: empty, negative,
+nonfinite/fractional counts; stable error mapping; unknown/restricted/context and
+DeepSeek cases; multi-row editing/provider reset/limits; v1 migration and incomplete
+v2 drafts; no inferred hits; exact $0.525 unconfirmed versus $0.466125 confirmed
+cache calculation; invalid assumptions; Groq eligibility; shared-model conflicts.
+
+`tests/intake/workload-form.test.tsx` adds 14 React Testing Library/jsdom cases:
+actual engine totals, error associations and focus, preserved numeric edits,
+row identity/removal, incomplete draft remount, corrupt/blocked/quota-limited
+storage, stale-result invalidation, provider consistency, reset/example
+confirmation, maximum rows, advanced error disclosure/cache opt-in, unsupported
+cache/routing explanations and already-efficient zero savings. UI tests have a
+15-second bound for real user-event sequences on shared workers; two tests hit the
+original five-second limit while build/tests ran concurrently. The final full
+test run passed without a concurrent production build. No assertions were removed.
+
+Browser status: opening the production preview was rejected by a saved permission
+policy, despite chat approval. No browser reload persistence, 320px visual/overflow,
+keyboard traversal or full accessibility audit is claimed. Persistence and focus
+are verified in jsdom only. M4 remains awaiting browser sign-off. No network or
+provider keys are required by automated tests; M1/M2 source is unchanged.
+
 M2 implementation date: 2026-12-17 (Asia/Calcutta). No live APIs, keys or network
 requests are used by the tests. No extra dependencies were added for M2.
 

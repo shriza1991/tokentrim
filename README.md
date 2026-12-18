@@ -9,12 +9,14 @@ M1 provides an offline, typed model/pricing catalogue and task-quality candidate
 filter. M2 adds a pure multi-workload cost engine with scenario-based model,
 cache, batch and justified routing comparisons plus the separate assumed Meterline
 discount. M3 adds Next.js App Router, React, Tailwind, Lucide icons, CI and an
-accessible landing page. Only the sample controls run as a client component;
-navigation, educational content and supporting pages render on the server.
+accessible landing page. M4 adds accessible multi-workload intake with browser-local
+drafts, inline validation and explicitly confirmed optional cache assumptions.
+Sample controls and intake run on the client; educational content renders on the server.
 
-The prototype does not implement personal workload intake, a database, saved or
-shared reports, email, lead capture or LLM integrations. The `/analyze` route says
-so explicitly; `/report/[id]` returns an honest 404 until report storage exists.
+Enter workloads at `/analyze` without a provider key. Drafts, including incomplete
+edits, stay in this browser's localStorage until cleared. Calculations use M2 with
+Meterline OFF. Database/report storage, sharing, email, lead capture and M5
+AI-powered plain-English intake remain upcoming. `/report/[id]` returns 404.
 
 ## Run locally
 
@@ -33,7 +35,7 @@ npm run build
 npm start
 ```
 
-Routes: `/` (landing and interactive sample), `/analyze` (coming-next placeholder),
+Routes: `/` (landing and interactive sample), `/analyze` (manual workload intake),
 `/sources` (official references), `/methodology` (quality policy), and the reserved
 `/report/[id]` route. Production hosting should use a compatible Node runtime and
 the build/start commands above. No deployment has been performed.
@@ -56,10 +58,9 @@ executed verification is recorded in [TESTS.md](TESTS.md).
 GitHub Actions is configured for pushes and pull requests to `main`, with locked
 installation, lint, strict type-check, Vitest and production build. Configuration
 and local checks do not establish a green GitHub-hosted run; see project state for
-the actual verification status. Clean install, lint, type-check, all 80 tests and
-production build passed locally. Browser preview approval was declined and the
-user chose to finish without visual/keyboard checks; desktop and 320px browser QA
-remain unverified, so M3 is awaiting manual sign-off.
+the actual verification status and current test counts. M3's original browser
+checks were declined; subsequent M4 intake verification is recorded separately
+in project state and TESTS.md. No public deployment is claimed.
 
 ## Design and implementation choices
 
@@ -73,8 +74,9 @@ remain unverified, so M3 is awaiting manual sign-off.
 4. The sample bundles the existing deterministic engine for immediate local
    recomputation. This adds client code but avoids a demo API or duplicated savings
    formulas. The rest of the page uses server components.
-5. Full workload entry and report storage are deferred to their milestones. Honest
-   placeholders and a zero-savings RAG sample keep current capabilities clear.
+5. Manual intake preserves edits locally and calls the existing engine directly.
+   Routing remains disabled without validated classifier evidence. Report storage
+   is deferred; the zero-savings RAG sample keeps evidence limits clear.
 
 The sample's assumptions and actual copy are recorded in [LANDING_COPY.md](LANDING_COPY.md).
 Meterline's optional 20% discount is off by default and is an assignment assumption,
@@ -110,7 +112,7 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 ## Assignment and deployment status
 
 The full condensed assignment checklist is in docs/REQUIREMENTS.md.
-This contains M1 data, the M2 engine and the M3 application/landing foundation;
+This contains M1 data, the M2 engine, M3 application/landing and M4 manual intake;
 the six-feature product is not complete. Public deployment, final screenshots,
 demo video and Lighthouse audits remain outstanding. No customer testimonials or
 usage counts have been invented.

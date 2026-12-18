@@ -17,6 +17,10 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
   keyboard browser QA remain unverified after preview approval was declined and
   the user chose to finish without those checks. Pending manual sign-off.
 - [ ] M4 — Editable, persistent multi-workload intake.
+  Implementation polished 2026-12-19: inline validation/focus, versioned drafts,
+  explicit optional cache assumptions, real M2 estimates and updated copy. Lint,
+  type-check, 111 tests and production build pass. Browser permission policy blocks
+  reload/keyboard/320px verification; completion awaits those acceptance checks.
 - [ ] M5 — LLM natural-language intake with server-side validation, inference indicators, timeout/manual fallback, rate and spend caps.
 - [ ] M6 — Results dashboard, per-line comparisons and lever chart.
 - [ ] M7 — Persistence and lead capture.

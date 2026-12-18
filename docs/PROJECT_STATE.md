@@ -1,6 +1,6 @@
 # Project state
 
-Implementation date: 2026-12-17, Asia/Calcutta.
+Last implementation update: 2026-12-19, Asia/Calcutta.
 
 ## Repository baseline
 
@@ -63,7 +63,8 @@ M1's data/query interfaces are consumed by M2 below, within their explicit limit
 
 ## Assignment inputs still needed
 
-- Actual assignment release date and corresponding deadline.
+- Assignment release date confirmed by the user: December 15, 2026. Exact
+  submission deadline still needs confirmation.
 - Three genuine customer interviews, as required by the original checklist.
 - Final submission artifacts and deployment remain future roadmap work.
 
@@ -185,3 +186,43 @@ Remaining M4 work includes browser/keyboard and
 reload testing, full form polish, per-field error focus, advanced cache assumptions,
 and updating older prototype copy. Repeated share alone does not enable cache
 savings, and routing remains off. No public reports or backend storage are added.
+
+## M4 intake polish — 2026-12-19
+
+**Implementation verified locally; browser sign-off blocked, so M4 remains open.**
+
+- Preserved controlled rows and direct M2 calculations. Added field-level errors
+  keyed by workload ID/field, linked descriptions, invalid states, error summary
+  and first-invalid-control focus (including opening advanced assumptions).
+- Numeric text remains intact on failure. Provider changes clear incompatible
+  model selections; unknown/restricted/unpriced models and context limits have
+  actionable messages. Add/remove preserves other rows and manages focus; the
+  50-row limit has a disabled action and explanation.
+- Version-two drafts under the existing storage key accept version-one drafts,
+  preserve incomplete edits/cache inputs, and avoid initial default overwrites.
+  Corrupt, blocked and quota-limited storage has visible recovery guidance.
+  Example replacement and draft clearing require confirmation when applicable.
+- Added model-wide optional cache assumptions for supported, fully priced models:
+  hit estimates, supported mechanism/retention, maximum reuse gap and measured
+  prefix eligibility where required. No universal numeric defaults or inferred
+  hits. Explicit confirmation enables estimates; edits revoke confirmation and
+  clear results. Missing assumptions leave caching off with M2 explanations.
+- Routing remains disabled: this form does not establish validated classifier
+  evidence. Meterline remains OFF. Aggregate/per-line estimates come from M2;
+  unchanged efficient workloads retain zero independent savings.
+- Reused design tokens with two-column desktop/single-column mobile styling,
+  labelled help and native disclosures. Updated landing/README copy: manual intake
+  is available; AI-powered plain-English intake is upcoming M5.
+- Added React Testing Library, user-event and jsdom as development-only test
+  dependencies. All original 85 cases retained (obsolete copy expectation updated),
+  plus 26 intake cases: **111 tests in six files** passed. Lint, strict type-check
+  and production build passed. Production server started successfully on port 3040.
+- Real browser navigation was rejected by a saved origin permission policy despite
+  the user's chat approval. Browser reload persistence, desktop/320px appearance
+  and keyboard traversal remain unverified. jsdom remount/focus tests passed;
+  they do not substitute for browser checks or a full accessibility audit.
+
+Pricing remains the 2026-12-17 snapshot. Provider entitlement, actual cache hit
+rates and output quality are not measured. Report storage/sharing/email, M5
+intake and the M6 dashboard are not implemented. M4 cannot be marked complete
+until the blocked browser acceptance checks are performed.

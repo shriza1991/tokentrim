@@ -93,3 +93,26 @@ This file records genuine activity only. Add one entry for each actual assignmen
   updated the obsolete analyze-placeholder expectation. Type-check, lint and all
   85 tests passed. No production build or browser verification is claimed here.
 - M4 remains partial; browser/reload verification and full form polish are deferred.
+
+## 2026-12-19 — M4 accessible intake polish
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+Assignment release date supplied by the user: December 15, 2026.
+
+- Preserved the first intake increment and M2 engine. Added stable inline error
+  mapping, accessible descriptions/invalid states, error-summary links and focus,
+  row focus management, help text and responsive layout refinements.
+- Added v2 draft compatibility, incomplete cache edits, storage recovery notices,
+  example/reset confirmations and automatic result invalidation. Optional cache
+  estimates require supported mechanisms/timings and explicit confirmation; no
+  cache hits or validated routing classifier are inferred. Meterline stays OFF.
+- Updated actual landing copy, README and copy inventory to describe available
+  manual intake and upcoming M5 AI intake. Added development-only DOM testing tools.
+- Executed lint and strict type-check successfully. Initial concurrent build/test
+  run hit two five-second UI-test timeouts; gave DOM interaction tests a bounded
+  15-second budget and reran: all 111 tests passed. Production build passed and
+  the production server started successfully on port 3040.
+- Browser verification could not start: a saved browser permission policy rejected
+  the local origin despite chat approval. No actual browser reload, keyboard or
+  320px inspection is claimed. M4 stays open pending browser acceptance checks.
+  No pricing data, engine arithmetic, LLM integration, backend or dashboard changed.
