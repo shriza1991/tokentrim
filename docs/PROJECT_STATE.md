@@ -226,3 +226,56 @@ Pricing remains the 2026-12-17 snapshot. Provider entitlement, actual cache hit
 rates and output quality are not measured. Report storage/sharing/email, M5
 intake and the M6 dashboard are not implemented. M4 cannot be marked complete
 until the blocked browser acceptance checks are performed.
+
+## M5 AI workload extraction — 2026-12-19
+
+**Implementation complete for the documented single-host deployment; AI defaults OFF.**
+
+Implementation uses the existing M4 form/state and unchanged M1/M2 financial code.
+Deployment is deliberately restricted to one persistent Node host; multi-host and
+serverless deployments need a different shared transactional budget backend.
+
+- Added optional description/example/extract controls, loading/error/timeout copy,
+  staged suggestions, explicit existing-draft replacement confirmation and a manual
+  entry focus action. Description and manual values survive extraction failures.
+- Added `POST /api/intake/extract`: exactly one bounded OpenAI `gpt-6-luna` Responses
+  call, strict JSON Schema generated from Zod, independent validation, no tools,
+  retries, background execution or LLM prices/recommendations. No live call made.
+- All fields carry explicit/inferred/missing provenance. Unsupported explicit quotes
+  become inferred. Model families, unknown/unmentioned names and model guesses stay
+  blank; unknown provider/task/quality/numbers also stay blank, not manual defaults.
+- Suggestions load into the same editable rows. All AI-read values require review;
+  calculation is gated in the shared intake adapter. Edits, cache changes, row
+  add/remove and reload revoke approval. V3 drafts preserve provenance and accept
+  v1/v2 data, but never restore authoritative review approval. Incomplete restored
+  drafts are protected from silent replacement.
+- Added a persistent SQLite ledger, exclusively provisioned before enablement.
+  `BEGIN IMMEDIATE`, integer micro-USD and FULL synchronous transactions coordinate
+  every worker on the same file. Six real OS processes tested concurrent admission:
+  24 attempts, 16 maximum reservations admitted, no overshoot above $5.
+- Enforces three admitted attempts/IP/hour and $5 over a rolling 24 hours, stricter
+  than calendar-day resets. Unresolved maximum reservations never expire. Completed
+  bounded usage reconciles once at conservative ceilings; unknown/partial usage
+  or failed settlement retains the full reservation. Missing/busy/broken storage
+  fails closed before the provider. No request content is logged or stored there.
+- Each call reserves $0.295509: full published context plus bounded output, including
+  long-context/30-minute write rates and regional headroom. No approximate tokenizer
+  is needed for the cap. Sources checked December 19; AI disables after December 26
+  UTC pending source/code review. This covers the dedicated ordinary global key,
+  not unrelated spending or arbitrary special commercial charges.
+- Added complete prompts/schema, `.env.example`, source/operations/setup docs and
+  updated landing copy. Zod is the only new package. No report storage, auth,
+  lead capture, email, AI cost engine or full results dashboard was added.
+
+Executed verification: lint and strict type-check passed; **144 tests in ten files**
+passed, retaining all 111 earlier cases (updated outdated landing copy assertion).
+Includes actual persistent cross-process budget tests, route-to-ledger integration,
+mocked API failures/timeouts and real manual/AI review calculations in jsdom.
+Final `npm run build` passed, including the dynamic extraction API route. No live
+paid calls, production configuration or public deployment were exercised.
+
+Operational enablement still requires a dedicated server key, trusted ingress/IP
+configuration, stable hash secret and one shared persistent local ledger. AI is OFF
+by default. Node 22 SQLite is experimental. No live extraction-quality evaluation,
+public deployment or browser verification is claimed; M4 browser sign-off remains
+open. See [AI_INTAKE.md](AI_INTAKE.md) and [PROMPTS.md](../PROMPTS.md).

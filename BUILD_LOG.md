@@ -116,3 +116,38 @@ Assignment release date supplied by the user: December 15, 2026.
   the local origin despite chat approval. No actual browser reload, keyboard or
   320px inspection is claimed. M4 stays open pending browser acceptance checks.
   No pricing data, engine arithmetic, LLM integration, backend or dashboard changed.
+
+## 2026-12-19 — M5 schema-validated AI intake
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+Assignment release date supplied by the user: December 15, 2026.
+
+- Read the attached request, repository guidance/requirements and existing intake.
+  Consulted official OpenAI structured-output, model, cache and pricing documents,
+  Zod JSON Schema documentation and SQLite transaction documentation.
+- Added optional description extraction and a single server-side Responses request,
+  strict Zod/schema validation and field provenance. Suggestions stage before
+  import; existing/incomplete drafts require replacement confirmation. Reused M4
+  rows, local persistence and M2 calculations; review is required and revoked on
+  edits/reload. Unknown models and missing values stay editable blanks.
+- Implemented durable SQLite budget/rate reservations under BEGIN IMMEDIATE with
+  integer micro-USD and full synchronous writes. Verified the real file strategy
+  using six independent processes: 24 simultaneous attempts, 16 admitted maximum
+  reservations, total below $5. Unresolved usage remains reserved across restarts;
+  known complete usage reconciles once at conservative ceilings. No paid call is
+  possible with missing configuration/store or expired pricing verification.
+- Restricted deployment to one persistent host with the same ledger for every
+  worker, trusted IP ingress and a dedicated server key. Documented experimental
+  Node 22 SQLite, unsupported serverless/multi-host setups, conservative full-context
+  reservations and the December 26 UTC price-verification cutoff. AI defaults OFF.
+- Added complete prompts/generated schema, names-only environment example, setup/
+  operations notes, updated product copy and source ledger. Zod was the only new
+  dependency; installation reported zero vulnerabilities across 246 packages.
+- Added 33 tests. A provenance test exposed missing numeric badges; a corrupt-store
+  test exposed a connection not closed on validation failure. Fixed both and added
+  incomplete-draft protection. Final lint/type-check, all 144 tests and production
+  build passed. Original 111 cases retained with the obsolete copy assertion updated.
+- No live paid inference, prompt-quality experiment, browser verification or public
+  deployment was performed. No fabricated prompt iterations or hours are recorded.
+  M5 implementation is complete for its documented single-host operational contract;
+  actual enablement needs operator credentials/storage/ingress configuration.

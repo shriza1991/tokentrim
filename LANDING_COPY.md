@@ -1,9 +1,9 @@
-# Landing copy — M4 update
+# Landing copy — M5 update
 
 Page copy updated 2026-12-19. No testimonials, customer counts or social proof
-are displayed. Manual workload entry is available at `/analyze`; AI-powered
-plain-English intake is upcoming M5. Saved reports, email and public sharing
-remain future milestones.
+are displayed. Manual entry and optional AI extraction/review are implemented at
+`/analyze`. AI requires server configuration; saved reports, email and public
+sharing remain future milestones.
 
 ## Navigation and hero
 
@@ -14,7 +14,7 @@ remain future milestones.
 - Headline: **Cut your AI bill. Keep the quality.**
 - Subheadline: **Compare LLM costs, discover cheaper models, and uncover caching and batch savings with transparent, evidence-backed estimates.**
 - Secondary CTA: **See how it works** → `#how-it-works`
-- Status note: **Enter your workloads manually today. AI-powered plain-English intake is coming in M5.**
+- Status note: **Enter your workloads manually today. Optional AI intake requires configured server access and your review.**
 - Coverage: **Published pricing across the providers you use** — OpenAI,
   Anthropic, Google Gemini, Mistral, DeepSeek, Groq. This describes catalogue
   coverage, not endorsements or customers.
@@ -56,7 +56,7 @@ no repeated prefix or batch-eligible traffic and no confident model alternative.
 
 A practical workflow for finding what can change—and understanding what should stay.
 
-1. **Describe your AI workload** — Enter your models, request volumes and token counts in the manual form. AI-powered plain-English intake is planned for M5.
+1. **Describe your AI workload** — Enter models, volumes and tokens manually, or review AI-extracted suggestions when server access is configured.
 2. **Compare models and pricing strategies** — Explore task-eligible alternatives, caching, batch processing and explicitly justified routing.
 3. **Review and share your savings report** — Inspect the assumptions behind the estimate. Saved reports and public sharing are planned.
 
@@ -100,11 +100,11 @@ The details matter. Here are the ones to start with.
 
 **Is TokenTrim free?**
 
-Yes. Manual workload analysis and the interactive sample are free to use, with no login required. AI-powered plain-English intake is planned for M5.
+Yes. Manual workload analysis and the interactive sample are free, with no login required. Optional AI extraction depends on configured server access and a limited daily allowance; manual entry remains available.
 
 **Is my data stored?**
 
-Manual workload drafts are saved in localStorage in this browser, including incomplete edits and cache assumptions. You can clear the saved draft with confirmation. Shared-device users should avoid sensitive information. Database report storage, accounts and lead capture are not implemented; results are not saved as public reports.
+Browser drafts store workload fields, AI provenance and cache assumptions until you clear them. Optional extraction sends your description to OpenAI; the description is not saved in the browser draft. The server spending ledger stores amounts, timestamps and hashed IPs, not descriptions. Avoid sensitive data. Report storage, accounts and lead capture are not implemented.
 
 **How accurate is this?**
 
@@ -112,7 +112,7 @@ The arithmetic uses published token prices and explicit assumptions. Actual invo
 
 **Do I need an API key?**
 
-No API key is needed for manual analysis or the sample. Calculations use the local deterministic engine and do not call a model provider. AI-powered intake is upcoming M5 functionality.
+Visitors need no API key for manual analysis or the sample. Optional AI extraction uses an operator-configured server key. All pricing, savings and model eligibility remain deterministic; calculations do not call a model provider.
 
 **Can I trust the model recommendations?**
 

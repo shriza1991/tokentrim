@@ -1,5 +1,23 @@
 # Pricing source ledger
 
+## M5 extraction-service budget bounds — verified 2026-12-19
+
+Separate from the unchanged M1/M2 snapshot below. One global Standard `gpt-6-luna`
+Responses request, explicitly 30-minute cache retention, no tools/Fast/background.
+[Official model](https://developers.openai.com/api/docs/models/gpt-6-luna),
+[pricing](https://developers.openai.com/api/docs/pricing) and
+[cache total-write billing](https://developers.openai.com/api/docs/guides/prompt-caching)
+were checked live on December 19. Full-context bound 1,050,000 input tokens and
+8,192 configured output tokens. Conservative input ceiling $0.275/M includes long
+context, 1.25× 30-minute write and 10% regional headroom; output ceiling $0.825/M
+includes long context and the same headroom. Reservation **$0.295509**, rounded up
+to micro-USD. These ceilings are not quoted standard model prices. Unknown usage
+retains the maximum. Paid intake disables after December 26 UTC pending source
+review. [Operational contract](docs/AI_INTAKE.md) covers dedicated-key and single-host
+storage requirements, exclusions, atomicity and provider-side controls.
+
+## M1/M2 catalogue snapshot
+
 Implementation and live verification date: **2026-12-17** (Asia/Calcutta).
 Scope: paid, global, standard text inference in USD per million provider-tokenizer tokens.
 This is a versioned snapshot, not a live feed. Model IDs are actual API identifiers;

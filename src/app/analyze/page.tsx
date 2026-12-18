@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Analyse your AI spend', description:
 export default function AnalyzePage() {
   return <><SiteHeader /><main id="main-content" className="utility-main"><Container>
     <p className="eyebrow">YOUR WORKLOADS · TRANSPARENT ESTIMATES</p><h1>Analyse your AI spend.</h1>
-    <p className="utility-description">Add the models and volumes you use. Calculate locally with the existing cost engine. Drafts stay in this browser’s local storage; public report storage is not implemented.</p>
+    <p className="utility-description">Enter workloads manually or use optional AI extraction, then review every suggested value. Calculations run locally with the deterministic engine. Drafts stay in this browser’s local storage; public report storage is not implemented.</p>
     <WorkloadForm />
   </Container></main><SiteFooter /></>;
 }

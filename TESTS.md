@@ -1,5 +1,42 @@
 # Automated verification
 
+## M5 verification — 2026-12-19
+
+- Lint and strict type-check passed, exit 0.
+- Vitest: **144 tests in ten files**, all passed. Original 111 cases retained;
+  one obsolete landing-copy expectation now describes configured optional AI.
+- Final `npm run build` passed, including the dynamic `/api/intake/extract` route.
+- Zod installation audited 246 packages with zero reported vulnerabilities.
+- No paid tokens, provider API keys or external model requests used by tests.
+
+New tests (33 cases):
+
+- `extract-service.test.ts`: 14 single/multi-line/schema/provenance/missing/ambiguous
+  model/review cases, invalid JSON, empty/refused/incomplete output, deadline,
+  API errors, provider/IP limits, budget exhaustion and unavailable storage.
+- `budget.test.ts`: seven actual SQLite tests, not just an in-memory mock. Exact
+  independent worst-case reservation, durable hourly limits, pending reservations
+  after restart/rollover, usage reconciliation/idempotence, invalid usage, missing/
+  corrupt store and exclusive initialisation. Six child processes issue 24
+  simultaneous reservations against one file; exactly 16 are admitted, with total
+  **4,728,144 micro-USD**, and the rest rejected before paid calls.
+- `extract-route.test.ts`: six tests for disabled/missing credentials, serverless
+  topology, trusted-IP checks, unavailable file, body-byte limits, pricing expiry
+  and an actual route/ledger integration with a mocked provider. The mock checks
+  that the maximum reservation is already durable before returning usage; the
+  completed usage is reconciled to a conservative 770 micro-USD ceiling.
+- `ai-intake.test.tsx`: six DOM cases for staged imports, provenance, review/focus,
+  editing/reload invalidation, cancelled replacement (including incomplete restored
+  drafts), example/error states, preserved descriptions and manual engine fallback
+  with AI disabled. No browser automation or live quality evaluation is claimed.
+
+A new provenance test exposed missing numeric-field badges; they were connected to
+the same field metadata. The corrupt-store test exposed a connection left open on
+constructor validation failure; it now closes before rethrowing. These are observed
+implementation failures, not invented prompt iterations. Supported deployment and
+cap assumptions are documented in [AI_INTAKE.md](docs/AI_INTAKE.md). Experimental
+`node:sqlite` warnings on Node 22 are expected and remain documented.
+
 ## Latest M4 verification — 2026-12-19
 
 - `npm run lint` — passed, exit 0.

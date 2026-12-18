@@ -335,4 +335,14 @@ input[type="checkbox"] { appearance: auto; accent-color: var(--green); width: 16
 .checkbox-field { display: grid; grid-template-columns: 18px minmax(0, 1fr); column-gap: 10px; margin-top: 20px; }
 .checkbox-field input[type="checkbox"] { margin-top: 5px; }
 .checkbox-field > p { grid-column: 2; }
+.ai-intake, .ai-review { padding: 24px; margin-block: 24px; }
+.ai-intake h2 { font-size: 24px; font-weight: 600; margin-bottom: 12px; }
+.ai-intake label { display: block; margin-top: 18px; font-weight: 500; }
+.ai-intake textarea { width: 100%; min-width: 0; resize: vertical; border: 1px solid #bdc8bc; border-radius: 6px; padding: 12px; margin-block: 8px; color: var(--ink); background: white; }
+.ai-intake details { margin-block: 18px; }
+.ai-intake details p { margin-block: 12px; overflow-wrap: anywhere; }
+.ai-provenance { display: block; border-left: 3px solid var(--line); padding-left: 9px; margin-top: 7px; }
+.ai-inferred, .ai-missing { border-color: #987020; color: #715317; }
+.ai-review .checkbox-field { margin-top: 0; }
+.workload-row > ul { padding-left: 20px; }
 @media (max-width: 640px) { .advanced-assumptions > div { padding-inline: 14px; } .cache-model { padding: 14px; } .intake-toolbar .button { width: 100%; } }

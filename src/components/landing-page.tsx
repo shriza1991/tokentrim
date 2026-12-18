@@ -12,7 +12,7 @@ const opportunities = [
 ] as const;
 
 const steps = [
-  { icon: MessageSquareText, title: 'Describe your AI workload', body: 'Enter your models, request volumes and token counts in the manual form. AI-powered plain-English intake is planned for M5.' },
+  { icon: MessageSquareText, title: 'Describe your AI workload', body: 'Enter models, volumes and tokens manually, or review AI-extracted suggestions when server access is configured.' },
   { icon: SlidersHorizontal, title: 'Compare models and pricing strategies', body: 'Explore task-eligible alternatives, caching, batch processing and explicitly justified routing.' },
   { icon: FileCheck2, title: 'Review and share your savings report', body: 'Inspect the assumptions behind the estimate. Saved reports and public sharing are planned.' },
 ] as const;
@@ -24,7 +24,7 @@ export function LandingPage() {
       <h1 id="hero-title">Cut your AI bill.<br /><span>Keep the quality.</span></h1>
       <p className="hero-description">Compare LLM costs, discover cheaper models, and uncover caching and batch savings with transparent, evidence-backed estimates.</p>
       <div className="hero-actions"><ButtonLink href="/analyze">Analyse my AI spend</ButtonLink><ButtonLink href="#how-it-works" variant="secondary">See how it works</ButtonLink></div>
-      <p className="hero-note">Enter your workloads manually today. AI-powered plain-English intake is coming in M5.</p>
+      <p className="hero-note">Enter your workloads manually today. Optional AI intake requires configured server access and your review.</p>
       <div className="provider-coverage"><p>Published pricing across the providers you use</p><ul aria-label="Provider coverage"><li>OpenAI</li><li>Anthropic</li><li>Google Gemini</li><li>Mistral</li><li>DeepSeek</li><li>Groq</li></ul></div>
     </Container></section>
     <Container><SampleAnalysis /></Container>

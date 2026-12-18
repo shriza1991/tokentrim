@@ -21,7 +21,11 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
   explicit optional cache assumptions, real M2 estimates and updated copy. Lint,
   type-check, 111 tests and production build pass. Browser permission policy blocks
   reload/keyboard/320px verification; completion awaits those acceptance checks.
-- [ ] M5 — LLM natural-language intake with server-side validation, inference indicators, timeout/manual fallback, rate and spend caps.
+- [x] M5 — LLM natural-language intake with server-side validation, inference indicators, timeout/manual fallback, rate and spend caps.
+  Implemented 2026-12-19 for one persistent Node host with a shared local SQLite
+  ledger. Six-process atomic reservation tests, 144 total tests, lint, type-check
+  and production build passed. AI is OFF until configured; multi-host/serverless
+  requires a different shared backend. No live paid call or deployment claimed.
 - [ ] M6 — Results dashboard, per-line comparisons and lever chart.
 - [ ] M7 — Persistence and lead capture.
 - [ ] M8 — Public share links and dynamic Open Graph image with PII separation.

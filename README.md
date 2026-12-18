@@ -11,17 +11,19 @@ cache, batch and justified routing comparisons plus the separate assumed Meterli
 discount. M3 adds Next.js App Router, React, Tailwind, Lucide icons, CI and an
 accessible landing page. M4 adds accessible multi-workload intake with browser-local
 drafts, inline validation and explicitly confirmed optional cache assumptions.
-Sample controls and intake run on the client; educational content renders on the server.
+M5 adds optional server-side AI extraction, schema validation and mandatory review
+in that same manual form. Credentials and the durable spending ledger stay server-side.
 
 Enter workloads at `/analyze` without a provider key. Drafts, including incomplete
 edits, stay in this browser's localStorage until cleared. Calculations use M2 with
-Meterline OFF. Database/report storage, sharing, email, lead capture and M5
-AI-powered plain-English intake remain upcoming. `/report/[id]` returns 404.
+Meterline OFF. AI extraction requires operator configuration below; manual entry
+works without it. Report storage, sharing, email and lead capture remain upcoming.
+`/report/[id]` returns 404.
 
 ## Run locally
 
-Use Node.js 22.20+ and npm. No environment variables, secrets, provider API keys
-or external inference calls are required.
+Use Node.js 22.20+ and npm. Manual entry/sample calculations require no environment
+variables, provider keys or external inference calls. AI defaults to disabled.
 
 ```sh
 npm ci
@@ -35,7 +37,33 @@ npm run build
 npm start
 ```
 
-Routes: `/` (landing and interactive sample), `/analyze` (manual workload intake),
+## Optional AI intake setup
+
+Copy variable names from `.env.example` into server-only configuration. AI uses
+one OpenAI GPT-6 Luna structured-output call, never AI prices or savings. Read
+[AI_INTAKE.md](docs/AI_INTAKE.md) first: supported deployment is one persistent Node
+host with **one shared SQLite ledger for all workers**, a trusted IP-header ingress
+and a dedicated ordinary global Standard API key. Serverless/multi-host deployments
+need a different shared transactional backend.
+
+Provision a private persistent directory, set absolute `INTAKE_BUDGET_PATH`, and
+run `node scripts/init-intake-budget.mjs` once (existing files are never reset).
+Set `OPENAI_API_KEY`, `INTAKE_ENABLED=true`, `INTAKE_DEPLOYMENT_MODE=single-host`,
+`INTAKE_IP_HEADER` (overwritten by ingress), and a stable `INTAKE_IP_HASH_SECRET`
+of at least 32 characters. Never use `NEXT_PUBLIC_` keys. SQLite is experimental
+in Node 22; this implementation uses durable rollback journaling.
+
+Atomic reservations enforce at most $5 in a rolling 24 hours, including concurrent
+workers and unresolved calls. Three admitted attempts/IP/hour, 3,000 description
+characters, eight rows, bounded output and a 12-second provider deadline apply.
+The conservative reservation is $0.295509/attempt; completed usage reconciles
+downward at conservative rate ceilings. Unknown failures retain reservations.
+No configuration/key/store means no paid call. AI disables after December 26, 2026
+UTC pending source/code review. Configure provider hard budget controls where
+available too. Full prompts/schema: [PROMPTS.md](PROMPTS.md). No live provider call
+or public deployment is claimed.
+
+Routes: `/` (landing and interactive sample), `/analyze` (manual and optional AI intake),
 `/sources` (official references), `/methodology` (quality policy), and the reserved
 `/report/[id]` route. Production hosting should use a compatible Node runtime and
 the build/start commands above. No deployment has been performed.
@@ -112,7 +140,8 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 ## Assignment and deployment status
 
 The full condensed assignment checklist is in docs/REQUIREMENTS.md.
-This contains M1 data, the M2 engine, M3 application/landing and M4 manual intake;
+This contains M1 data, M2 engine, M3 application/landing, M4 manual intake and
+optional M5 extraction/review with a restricted single-host budget backend;
 the six-feature product is not complete. Public deployment, final screenshots,
 demo video and Lighthouse audits remain outstanding. No customer testimonials or
 usage counts have been invented.
