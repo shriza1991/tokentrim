@@ -157,3 +157,31 @@ public sharing remain future work. No provider keys, LLM calls or inference
 requests were added. Pricing remains a dated snapshot and the Meterline discount
 an assignment assumption. See [LANDING_COPY.md](../LANDING_COPY.md) for actual
 copy and [TESTS.md](../TESTS.md) for verification details.
+
+## M4 first increment — 2026-12-18
+
+**Partial implementation; M4 is not complete.**
+
+- Replaced `/analyze` with a controlled multi-workload form: add/remove rows,
+  provider/model catalogue choices, requests, input/output tokens, task, quality,
+  repeated-prefix percentage and batch-eligible percentage. Up to 50 rows.
+- Versioned localStorage drafts restore after hydration without overwriting them
+  with initial defaults. Blank/invalid numeric edits remain text until calculation;
+  corrupt storage and unavailable storage are handled with visible notices.
+- Calculate calls existing M2 `optimiseWorkloads()` with Meterline explicitly OFF.
+  Shows aggregate baseline/optimised monthly spend, annual savings, per-line
+  rationale, assumptions and structured validation errors. Edits invalidate results.
+- Restricted/unpriced models cannot be newly selected; stale saved IDs remain
+  visible and fail calculation gracefully. DeepSeek requires a declared period.
+- No M1/M2 changes, dependencies, LLM calls, database or API integration. CSS uses
+  existing tokens and responsive grids; inputs have labels, legends and error states.
+- Added draft round-trip, invalid storage, real multi-line engine, pricing/error
+  and server-rendered form tests. Updated the former analyze-placeholder assertion.
+
+Executed checks: `npm run typecheck`, `npm run lint` and `npm test` passed;
+85 tests in four files, including five new intake tests. No production build or
+browser interaction/reload verification was run for this urgent increment.
+Remaining M4 work includes browser/keyboard and
+reload testing, full form polish, per-field error focus, advanced cache assumptions,
+and updating older prototype copy. Repeated share alone does not enable cache
+savings, and routing remains off. No public reports or backend storage are added.

@@ -1,14 +1,14 @@
 import type { Metadata } from 'next';
 import { SiteFooter, SiteHeader } from '@/components/site-shell';
-import { ButtonLink, Container, Surface } from '@/components/ui';
+import { Container } from '@/components/ui';
+import { WorkloadForm } from '@/components/workload-form';
 
-export const metadata: Metadata = { title: 'Workload intake — coming next', description: 'Personal workload intake is not available yet. Explore the working TokenTrim sample analysis.' };
+export const metadata: Metadata = { title: 'Analyse your AI spend', description: 'Enter multiple LLM workloads and calculate transparent cost estimates using published pricing.' };
 
 export default function AnalyzePage() {
   return <><SiteHeader /><main id="main-content" className="utility-main"><Container>
-    <p className="eyebrow">PERSONAL WORKLOAD INTAKE · COMING NEXT</p><h1>Your workload deserves a clear estimate.</h1>
-    <p className="utility-description">The pricing catalogue and cost engine are ready. The personal workload form is still being built, so you cannot submit or save an analysis here yet.</p>
-    <div className="utility-actions"><ButtonLink href="/#example">Explore the working sample</ButtonLink><ButtonLink href="/methodology" variant="secondary">Read the methodology</ButtonLink></div>
-    <Surface className="utility-panel"><h2>What you can do today</h2><p>Compare the sample classification workload, change its cache and batch assumptions, or see how we handle a task without a defensible alternative. No login or API key is needed.</p></Surface>
+    <p className="eyebrow">YOUR WORKLOADS · TRANSPARENT ESTIMATES</p><h1>Analyse your AI spend.</h1>
+    <p className="utility-description">Add the models and volumes you use. Calculate locally with the existing cost engine. Drafts stay in this browser’s local storage; public report storage is not implemented.</p>
+    <WorkloadForm />
   </Container></main><SiteFooter /></>;
 }

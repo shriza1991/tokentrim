@@ -85,11 +85,12 @@ describe('landing page and deterministic demonstration', () => {
     for (const { question } of FAQS) expect(textContent(markup)).toContain(question);
     expect(markup.match(/<details\b/g)?.length).toBeGreaterThanOrEqual(FAQS.length);
   });
-  it('keeps the analyze placeholder honest and provides working next actions', () => {
+  it('provides the incremental intake form without claiming report storage', () => {
     const markup = renderToStaticMarkup(<AnalyzePage />);
-    expect(textContent(markup)).toContain('you cannot submit or save an analysis here yet');
-    expect(markup).toContain('href="/#example"');
-    expect(markup).not.toMatch(/<form\b|<input\b/);
+    expect(textContent(markup)).toContain('public report storage is not implemented');
+    expect(markup).toContain('aria-label="Multi-workload cost analysis"');
+    expect(markup).toContain('Calculate savings');
+    expect(markup).toMatch(/<form\b/);
   });
   it('renders official source links and a methodology that preserves uncertainty', () => {
     const pricing = renderToStaticMarkup(<SourcesPage />);

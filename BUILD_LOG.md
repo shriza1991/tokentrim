@@ -81,3 +81,15 @@ This file records genuine activity only. Add one entry for each actual assignmen
   checks unverified. Responsive visual/keyboard QA remains pending. No Lighthouse,
   screenshot, deployment or hosted CI success is claimed. M3 remains open for
   manual browser sign-off; the owned preview server is stopped after checks.
+
+## 2026-12-18 — M4 first intake increment
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Added controlled multi-row workload intake, versioned browser-local draft
+  persistence and existing-engine calculations with Meterline OFF. No engine
+  rewrite, new dependency, LLM call, database or API integration.
+- Added five persistence, validation, engine-adapter and form-markup tests;
+  updated the obsolete analyze-placeholder expectation. Type-check, lint and all
+  85 tests passed. No production build or browser verification is claimed here.
+- M4 remains partial; browser/reload verification and full form polish are deferred.
