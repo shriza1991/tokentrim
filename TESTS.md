@@ -1,5 +1,11 @@
 # Automated verification
 
+Backend increment 3 passed lint/type-check/build and 187 full-suite cases, with
+one real PG skip. A subsequent focused five-case public-report suite also passed,
+including an added populated PNG case. Both actual PNG responses were encoded with
+Next ImageResponse; no pixel/browser/social-crawler inspection is claimed. Metadata,
+read-only M6 rendering, stored sources/date and disabled-backend fallback are covered.
+
 ## Backend increments — 2026-12-20 (partial / external services unavailable)
 
 Increment 1 passed lint/type-check/build and 168 tests; one real Postgres integration

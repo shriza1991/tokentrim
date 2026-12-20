@@ -5,7 +5,7 @@ import { count, percent, providerNames, qualityNames, readableReason, taskNames,
 import { SourceLinks } from './source-links';
 
 const stateLabel = (state: LeverState) => state.status === 'applied' ? 'Applied' : state.status === 'not-beneficial' ? 'No lower-cost scenario selected' : 'Unavailable';
-export function WorkloadResult({ line, workload, index, meterlineEnabled }: { readonly line: LineResult; readonly workload: WorkloadDraft | undefined; readonly index: number; readonly meterlineEnabled: boolean }) {
+export function WorkloadResult({ line, workload, index, meterlineEnabled, storedSourcesOnly = false }: { readonly line: LineResult; readonly workload: WorkloadDraft | undefined; readonly index: number; readonly meterlineEnabled: boolean; readonly storedSourcesOnly?: boolean }) {
   const features = [['Model replacement', line.replacement], ['Routing', line.routing], ['Prompt caching', line.strategy.caching], ['Batch processing', line.strategy.batch]] as const;
   return <article className="surface workload-result" aria-labelledby={`${line.id}-result-title`}>
     <header><p className="eyebrow">WORKLOAD {index + 1}</p><h3 id={`${line.id}-result-title`}>{line.originalModel.displayName}</h3><p>{providerNames[line.originalModel.provider]} · Current model</p></header>
@@ -37,6 +37,6 @@ export function WorkloadResult({ line, workload, index, meterlineEnabled }: { re
       <p>Selected traffic pools</p><ul>{line.strategy.pools.map((pool, position) => <li key={position}>{pool.modelKey}: {count(pool.requests)} requests, {pool.mode}, cache {pool.caching}; {usd(pool.cost.total)} / month.{pool.cache && ` Eligible prefix ${count(pool.cache.prefixTokens)} tokens; estimated ${count(pool.cache.hitRequests)} reads and ${count(pool.cache.writeRequests)} writes. Read/write/storage fees are included by M2.`}</li>)}</ul>
       <p>Official pricing, metadata and quality references supplied by the engine</p><SourceLinks sources={line.sources} />
     </details>
-    <ModelAlternatives line={line} task={workload?.task} />
+    <ModelAlternatives line={line} task={workload?.task} storedSourcesOnly={storedSourcesOnly} />
   </article>;
 }

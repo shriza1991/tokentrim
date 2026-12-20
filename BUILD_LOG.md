@@ -213,3 +213,19 @@ Assignment release date supplied by the user: December 15, 2026.
 - Executed lint, strict type-check, 183 passing tests (one real database test
   skipped) and production build. SQL migrations remain unapplied. Pushed this
   independent checkpoint; production/public features remain disabled by the gate.
+
+## 2026-12-20 — Backend increment 3: public snapshots and social images
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Added read-only report rendering using M6 components, stored date/source metadata,
+  generic missing/expired states, noindex canonical OG/Twitter metadata and dynamic
+  ImageResponse images. Public readers use only reports; no lead-table access.
+  Disabled routes expose no fabricated monetary figures. No lead/contact controls
+  appear on public snapshots. Pricing figures remain frozen in the saved snapshot.
+- Lint/type-check/build and 187 full-suite tests passed, with one real PG test
+  skipped. A focused five-case report suite also passed after adding a populated
+  image test. Actual fallback and populated PNG byte streams were generated with
+  mocked storage, but no browser/social-card visual inspection was performed.
+- No credentials, migrations, live reports or deployment verified. Kept the release
+  gate closed and pushed the independent public-view implementation checkpoint.

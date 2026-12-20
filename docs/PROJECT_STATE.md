@@ -355,3 +355,14 @@ snapshots can differ where a local measured-prefix claim cannot be verified.
 Database-unavailable controls are disabled and never claim persistence. Lint,
 type-check, 183 tests and build passed; one real database test remains skipped.
 Persistence/UI tests use mocked database/HTTP responses, not live Supabase evidence.
+
+Increment 3 adds a dynamic read-only `/report/[id]`, canonical noindex OG/Twitter
+metadata and an `ImageResponse` PNG route. Only stored validated snapshots supply
+numbers. Report reads never join leads; missing/expired/disabled reports share the
+same safe fallback. Snapshot dates/source references stay historical, not replaced
+by current catalogue metadata. Public presentation hides edit/share/contact forms.
+Lint/type-check/build and 187 full-suite cases passed (one real PG skip); a focused
+five-case public-report suite also passed after adding a populated PNG test. Both
+missing and populated PNG responses were actually encoded, not visually inspected.
+Public data access stays disabled until real backend verification. No live saved
+report, deployment or social-crawler/browser verification is claimed.

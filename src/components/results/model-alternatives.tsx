@@ -4,13 +4,13 @@ import type { Task } from '@/types/models';
 import { providerNames, readableReason, usd } from './presentation';
 import { SourceLinks } from './source-links';
 
-export function ModelAlternatives({ line, task }: { readonly line: LineResult; readonly task: Task | '' | undefined }) {
+export function ModelAlternatives({ line, task, storedSourcesOnly = false }: { readonly line: LineResult; readonly task: Task | '' | undefined; readonly storedSourcesOnly?: boolean }) {
   return <section className="model-alternatives" aria-labelledby={`${line.id}-alternatives`}>
     <h4 id={`${line.id}-alternatives`}>Model alternatives</h4>
     {line.alternatives.length === 0 ? <><p>No defensible model alternatives are known for this task, quality requirement, context and verified pricing snapshot. Missing evidence is not a quality guarantee.</p><p>{line.strategy.caching.status === 'applied' || line.strategy.batch.status === 'applied' ? 'Eligible processing-only savings are included while retaining the current model.' : 'No beneficial processing change was selected; current model costs remain visible.'}</p></> : <>
       <p className="field-help">Up to three full-replacement scenarios ranked by comparable monthly cost before Meterline. They are alternatives to routing, not additional savings to add to the selected strategy.</p>
       <div className="alternative-grid">{line.alternatives.map(alternative => {
-        const model = getModel(alternative.model.provider, alternative.model.modelId);
+        const model = storedSourcesOnly ? undefined : getModel(alternative.model.provider, alternative.model.modelId);
         const placement = task ? model?.quality[task] : undefined;
         const difference = line.baselineMonthlyCost - alternative.monthlyCost;
         return <article className="alternative-card" key={alternative.model.key}>
