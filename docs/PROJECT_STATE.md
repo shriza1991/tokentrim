@@ -344,3 +344,14 @@ configured Origin. No provider secrets enter the client.
 Executed checks: lint, type-check, 168 passing tests, one real-Postgres integration
 test skipped without TEST_DATABASE_URL, and production build passed. Mocked adapter
 tests are not concurrency verification. M7–M9 remain open. See DATABASE.md.
+
+Increment 2 adds allowlisted report inputs, M2 server recomputation, reduced stored
+snapshots, separate consent-validated leads and durable submission-id conflict
+handling, parameterised SQL functions, gated APIs and optional dashboard controls.
+No client costs, AI text/review flags, router attestations or lead PII enter public
+snapshots. Saved reports omit unneeded evaluated scenarios. Unknown measured-prefix
+claims are not accepted; any accepted cache parameters remain estimates. Server
+snapshots can differ where a local measured-prefix claim cannot be verified.
+Database-unavailable controls are disabled and never claim persistence. Lint,
+type-check, 183 tests and build passed; one real database test remains skipped.
+Persistence/UI tests use mocked database/HTTP responses, not live Supabase evidence.

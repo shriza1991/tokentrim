@@ -41,7 +41,7 @@ function focusControl(id: string): boolean {
   return document.activeElement === control;
 }
 
-export function WorkloadForm() {
+export function WorkloadForm({ backendAvailable = false }: { readonly backendAvailable?: boolean } = {}) {
   const [rows, setRows] = useState<readonly WorkloadDraft[]>([newDraft('workload-1')]);
   const [ready, setReady] = useState(false);
   const [storageNote, setStorageNote] = useState('Loading any draft saved in this browser…');
@@ -186,7 +186,7 @@ export function WorkloadForm() {
       <div className="utility-actions"><button type="submit" className="button button-primary" disabled={!ready}>Calculate savings</button></div>
       <p className="intake-note">Up to {MAX_ROWS} workloads. Pricing snapshot: {CATALOGUE_DATE}, not a live feed. Global text tokens only; tools, multimodal and regional/premium fees are excluded. Meterline discount is {meterlineEnabled ? 'ON (hypothetical assignment assumption)' : 'OFF'}. Unsupported cache/batch combinations are never assumed.</p>
     </form>
-    {result?.status === 'success' && <ResultsDashboard result={result} workloads={rows} meterlineEnabled={meterlineEnabled} focusSequence={resultsFocusSequence}
+    {result?.status === 'success' && <ResultsDashboard result={result} workloads={rows} meterlineEnabled={meterlineEnabled} focusSequence={resultsFocusSequence} backendAvailable={backendAvailable}
       onEdit={() => focusControl(inputId(rows[0]?.id ?? 'workload-1', 'provider'))}
       onRecalculate={() => { setResult(calculateDrafts(rows, meterlineEnabled)); setResultsFocusSequence(previous => previous + 1); }}
       onMeterlineChange={enabled => { setMeterlineEnabled(enabled); setResult(calculateDrafts(rows, enabled)); }} />}

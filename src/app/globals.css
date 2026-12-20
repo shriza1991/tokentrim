@@ -412,6 +412,16 @@ input[type="checkbox"] { appearance: auto; accent-color: var(--green); width: 16
 .result-sources span { color: var(--muted); }
 .result-transparency { margin-top: 24px; padding: 24px; }
 .result-transparency > div { padding-top: 16px; font-size: 14px; }
+.backend-actions { padding: 24px; margin-top: 24px; }
+.backend-actions p { margin-block: 12px; }
+.backend-actions form { border-top: 1px solid var(--line); margin-top: 24px; padding-top: 16px; }
+.lead-fields { border: 0; margin: 18px 0 0; padding: 0; min-width: 0; }
+.lead-fields legend { font-size: 14px; margin-bottom: 12px; }
+.lead-fields > label, .saved-report > label { display: block; font-weight: 600; font-size: 14px; }
+.lead-fields > input, .saved-report > input { display: block; width: 100%; min-width: 0; min-height: 46px; padding: 10px; border: 1px solid var(--line); border-radius: 6px; background: white; color: var(--ink); font: inherit; }
+.lead-fields:disabled { opacity: .7; }
+.saved-report { margin-block: 18px; }
+.saved-report .button, .saved-report > a { margin: 12px 12px 0 0; }
 @media (max-width: 950px) { .results-heading { align-items: flex-start; flex-direction: column; } .alternative-grid { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .results-overview { grid-template-columns: 1fr; } .summary-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 480px) {

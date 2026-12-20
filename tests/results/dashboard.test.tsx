@@ -121,7 +121,8 @@ describe('transparent engine-backed results', () => {
     expect(screen.getByRole('heading', { name: 'Limited estimated savings' })).toBeTruthy();
     fireEvent.click(screen.getByText('About future price-drop notifications'));
     expect(screen.getByText(/No email or notification interest is collected or saved/)).toBeTruthy();
-    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByRole('form', { name: 'Optional contact request' })).toBeTruthy();
+    expect(screen.getByRole('textbox', { name: 'Email (required)' }).matches(':disabled')).toBe(true);
   });
   it('renders a meaningful zero-spend result with finite zero percentages and no high CTA', () => {
     const { summary } = dashboard([input({ monthlyRequests: 0 })]);

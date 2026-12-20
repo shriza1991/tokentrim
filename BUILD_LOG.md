@@ -197,3 +197,19 @@ Assignment release date supplied by the user: December 15, 2026.
   no concurrency correctness is claimed for Postgres. No paid inference or email sent.
 - Documented setup, least privilege, backend switching without forgetting spend and
   the hard release gate. M7–M9 are partial; no deployment or production readiness claim.
+
+## 2026-12-20 — Backend increment 2: reports and private leads
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Added strict report/lead contracts, server M2 recomputation and privacy-safe
+  snapshot projection, report/lead SQL functions, shared-rate admission, gated
+  endpoints and optional post-results save/contact controls. No client savings,
+  raw AI text, arbitrary line IDs or review/router claims are persisted publicly.
+- Added consent/length validation, unique submission IDs/fingerprints and explicit
+  unavailable/error/status feedback. No public URL is labelled saved before success;
+  no email is claimed sent. Tightened TLS config so pasted URL options cannot
+  override certificate validation. No external email or live database writes made.
+- Executed lint, strict type-check, 183 passing tests (one real database test
+  skipped) and production build. SQL migrations remain unapplied. Pushed this
+  independent checkpoint; production/public features remain disabled by the gate.

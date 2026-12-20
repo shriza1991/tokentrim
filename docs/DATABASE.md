@@ -64,5 +64,16 @@ deletion/consent handling, report expiry cleanup and secret rotation operational
 before public release. Rotating the IP hash secret must not reset the spending cap.
 
 Official references checked 2026-12-20:
+Report/lead persistence functions are in `002_reports_leads.sql`. API inputs are
+allowlisted and recomputed with M2 before writing. Public snapshots exclude raw
+descriptions, input IDs, AI review metadata and all contact information; stored
+counterfactual scenario arrays are omitted to bound size. A measured-prefix flag
+or validated router cannot be established through a forged JSON confirmation, so
+these flags are never accepted. All remaining numeric/cache inputs are disclosed
+user estimates, not measurements. Report payloads are limited to 128 KB, stored
+snapshots to 2 MB / 50 workloads, leads to 4 KB. Reports expire after 30 days.
+Lead idempotency is keyed by a stable submission UUID and normalised-payload hash;
+conflicting reuse is rejected instead of silently changing consent/contact data.
+
 [Supabase connections/pooling](https://supabase.com/docs/guides/database/connecting-to-postgres),
 [Postgres advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS).

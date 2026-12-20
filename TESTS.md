@@ -1,5 +1,21 @@
 # Automated verification
 
+## Backend increments — 2026-12-20 (partial / external services unavailable)
+
+Increment 1 passed lint/type-check/build and 168 tests; one real Postgres integration
+case skipped because TEST_DATABASE_URL is absent. Increment 2 passed the same checks
+with **183 tests** and the same skip. This does not establish SQL correctness or
+live persistence. Existing 163 cases retained; the M6 low-savings assertion now
+checks that the optional contact form is disabled when infrastructure is unavailable.
+
+New offline cases cover async Postgres adapter contracts, unknown usage, serverless
+release gating and Origin protection; report recomputation, tampered totals/metadata,
+public/private projection, share identifier uniqueness/expiry, denied admission and
+database failures; lead consent/length/idempotency; unavailable UI, validated save
+responses, preserved input on errors and consent focus. Database/HTTP interactions
+are mocked except the inherited real SQLite tests. Production Postgres remains
+disabled; no paid inference, real emails or deployment performed.
+
 ## M6 dashboard verification — 2026-12-20
 
 `npm run lint`, `npm run typecheck`, `npm test` and `npm run build` all passed,
