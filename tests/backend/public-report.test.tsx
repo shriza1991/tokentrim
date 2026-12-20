@@ -12,12 +12,14 @@ describe('public snapshot presentation without private lead access', () => {
   it('builds canonical noindex OG/Twitter metadata without contact fields', () => {
     vi.stubEnv('APP_ORIGIN', 'https://example.test'); const token = 'a'.repeat(32), meta = reportMetadata(token, true);
     expect(meta.robots).toMatchObject({ index: false, follow: false });
+    expect(meta.metadataBase?.toString()).toBe('https://example.test/');
     expect(JSON.stringify(meta)).toContain(`/report/${token}/opengraph-image`); expect(JSON.stringify(meta.twitter)).toContain('summary_large_image');
     expect(JSON.stringify(meta)).not.toMatch(/email|company|ip_hash/);
   });
   it('gates public reads when infrastructure is unverified and provides generic missing metadata', async () => {
     expect(await loadPublicReport('a'.repeat(32))).toBeNull();
     expect(reportMetadata('missing', false).title).toBe('Report unavailable');
+    expect(JSON.stringify(reportMetadata('missing', false))).not.toContain('localhost');
   });
   it('reuses M6 read-only presentation with stored source/date and no edit/lead/share controls', () => {
     const snapshot = recomputeSnapshot(reportPayload([exampleDraft()], false));

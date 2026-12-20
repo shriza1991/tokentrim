@@ -13,6 +13,11 @@ See [DATABASE.md](DATABASE.md) for role isolation, pooling and budget-state migr
 
 No SQLite spending is automatically reset or forgiven when switching backends.
 Provider/token safeguards and the December 26 price-expiry guard are unchanged.
+The async ledger interface supports both adapters. Pure budget policy is separated
+from Node SQLite so the Postgres branch need not load/open a local SQLite database.
+The route allows a 30-second platform window for bounded database/body work while
+retaining the 12-second provider timeout. No Postgres concurrency success is claimed:
+the real transaction tests were skipped, so serverless paid AI remains disabled.
 
 Implemented 2026-12-19. No live paid call was made during implementation.
 

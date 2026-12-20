@@ -22,8 +22,10 @@ edits, stay in this browser's localStorage until cleared. Calculations use M2 wi
 Meterline OFF by default. Its optional dashboard toggle reruns M2 and keeps the
 hypothetical discount separate from independent savings. AI extraction requires
 operator configuration below; manual entry
-works without it. Report storage, sharing, email and lead capture remain upcoming.
-`/report/[id]` returns 404.
+works without it. M7–M9 report/lead/sharing/email modules are implemented as safe
+offline portions, **not enabled or production-verified**. No Supabase/test database,
+Resend or deployment credentials are available here. Report URLs return a generic
+404 until the database gate is verified and enabled; OG fallbacks contain no figures.
 
 ## Run locally
 
@@ -55,11 +57,12 @@ Successful calculations focus the results heading. Edit workloads returns focus
 to the form; any workload/cache edit clears stale results. Meterline defaults OFF
 on page load and is not persisted with drafts. Its 20% is an assignment assumption,
 not a commercial quote. High estimates offer a local discount exploration action;
-low/zero estimates explain the limits honestly. Future price-drop notifications
-are informational only: no interest or email is saved.
+low/zero estimates explain the limits honestly. Recurring price-drop notifications
+are not operating; optional interest is recorded only after a successful backend submission.
 
-No results are gated behind email. Backend reports, sharing and delivery are not
-implemented. Manual/AI-reviewed workloads share the same results flow. Lint,
+No results are gated behind email. Optional save/contact controls sit after the
+complete dashboard and are disabled when the backend is unconfigured/unverified.
+Manual/AI-reviewed workloads share the same results flow. M6 lint,
 type-check, **163 tests** and production build passed on December 20, 2026.
 Desktop/320px browser QA and Lighthouse remain unverified; the user chose to
 finish without browser checks after the earlier preview-origin permission block.
@@ -73,9 +76,54 @@ real Postgres verification are available here; the checked-in release gate keeps
 production shared-backend features disabled. Existing single-host AI also now
 requires canonical `APP_ORIGIN` and a matching browser Origin header.
 
+## Supabase reports, private leads and Resend (blocked pending live setup)
+
+Apply all four numbered SQL files in `migrations/` using a migration administrator.
+Use a separate restricted application login and Supabase transaction-pooler
+`DATABASE_URL`, with TLS validation and one connection per warm instance. Never
+use service-role/admin secrets or `NEXT_PUBLIC_` database keys in the browser.
+`TEST_DATABASE_URL` must point at a fresh **disposable** test database. The real
+integration tests create/drop their own schema and refuse an existing one.
+See [DATABASE.md](docs/DATABASE.md) before running or deploying anything.
+
+The checked-in `SHARED_BACKEND_VERIFIED=false` keeps paid Postgres AI and affected
+public/persistence routes closed even if environment flags are set. No migrations
+have been applied here. Run and review real concurrency, role-isolation, duplicate
+claim and deployed pooling tests before changing this code gate. Then configure
+`BACKEND_ENABLED=true`, canonical HTTPS `APP_ORIGIN`, trusted ingress-overwritten
+`INTAKE_IP_HEADER` and a stable `INTAKE_IP_HASH_SECRET`. Explicit AI Postgres mode
+is `INTAKE_DEPLOYMENT_MODE=postgres`; it retains the $5 rolling-day reservation
+policy. Never give one provider key independent budget ledgers or reset old spend.
+
+When enabled, `/api/reports` accepts bounded workloads/assumptions and recomputes
+with M2; client-supplied dollars, AI-review metadata and router attestations are
+rejected. Reports expire after 30 days and contain no lead PII. `/api/leads` stores
+explicitly consented private contact data, independently of public snapshots.
+Rate limits are shared (10 report / 5 lead attempts per IP/hour). Public URLs and
+contact success are displayed only after persistence returns a validated success.
+
+Email requires `RESEND_API_KEY`, bare verified-domain `EMAIL_FROM`,
+`EMAIL_ENABLED=true` and `EMAIL_SENDER_VERIFIED=true`, after actual sender verification
+in Resend. Durable send-state claims and provider idempotency prevent duplicate
+retries. `accepted` means provider acceptance, not proven inbox delivery. Email
+failure never deletes the lead; missing configuration records `not-configured`.
+Unknown sends remain unresolved; no automatic retry after the provider's 24-hour
+idempotency window. Price-update interest is not an operating recurring subscription.
+
+Without credentials the full manual dashboard works; production shared AI, report
+saving, lead capture and real acknowledgements do not. No Vercel preview/deployed
+URL or live email is claimed. Vercel setup still needs a project, Node 22.20+,
+verified migrations/least-privilege pooled connection, environment values, a
+canonical preview origin, trusted-IP configuration, dedicated preview inference
+key/ledger and verified sender domain. Do not reuse a key against separate ledgers.
+`vercel whoami` was executed here and rejected the stored token as invalid; no
+preview project is linked and no deployment was performed.
+
+## Local / single-host AI setup
+
 Copy variable names from `.env.example` into server-only configuration. AI uses
 one OpenAI GPT-6 Luna structured-output call, never AI prices or savings. Read
-[AI_INTAKE.md](docs/AI_INTAKE.md) first: supported deployment is one persistent Node
+[AI_INTAKE.md](docs/AI_INTAKE.md) first: the existing verified local mode uses one persistent Node
 host with **one shared SQLite ledger for all workers**, a trusted IP-header ingress
 and a dedicated ordinary global Standard API key. Serverless/multi-host deployments
 need a different shared transactional backend.
@@ -83,7 +131,7 @@ need a different shared transactional backend.
 Provision a private persistent directory, set absolute `INTAKE_BUDGET_PATH`, and
 run `node scripts/init-intake-budget.mjs` once (existing files are never reset).
 Set `OPENAI_API_KEY`, `INTAKE_ENABLED=true`, `INTAKE_DEPLOYMENT_MODE=single-host`,
-`INTAKE_IP_HEADER` (overwritten by ingress), and a stable `INTAKE_IP_HASH_SECRET`
+canonical `APP_ORIGIN`, `INTAKE_IP_HEADER` (overwritten by ingress), and a stable `INTAKE_IP_HASH_SECRET`
 of at least 32 characters. Never use `NEXT_PUBLIC_` keys. SQLite is experimental
 in Node 22; this implementation uses durable rollback journaling.
 
@@ -98,8 +146,8 @@ available too. Full prompts/schema: [PROMPTS.md](PROMPTS.md). No live provider c
 or public deployment is claimed.
 
 Routes: `/` (landing and interactive sample), `/analyze` (manual and optional AI intake),
-`/sources` (official references), `/methodology` (quality policy), and the reserved
-`/report/[id]` route. Production hosting should use a compatible Node runtime and
+`/sources` (official references), `/methodology` (quality policy), and gated
+`/report/[id]` / `/report/[id]/opengraph-image` routes. Production hosting should use a compatible Node runtime and
 the build/start commands above. No deployment has been performed.
 
 ## Verification and CI

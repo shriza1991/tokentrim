@@ -229,3 +229,27 @@ Assignment release date supplied by the user: December 15, 2026.
   mocked storage, but no browser/social-card visual inspection was performed.
 - No credentials, migrations, live reports or deployment verified. Kept the release
   gate closed and pushed the independent public-view implementation checkpoint.
+
+## 2026-12-20 — Backend increment 4: transactional acknowledgements and final checks
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Added Resend HTTP acknowledgements with durable SQL send claims, stable provider
+  idempotency keys and explicit accepted/failed/unknown/not-configured states.
+  Unknown/previous sends do not automatically retry, and email failure never deletes
+  a saved lead. No live sender-domain verification, provider call or email occurred.
+- Added Supabase anonymous/default-grant hardening migration, canonical HTTPS
+  validation, friendly unknown/timeout UI states and clearer privacy/availability
+  copy. Updated the old landing assertion to require the new verified-backend
+  qualification; fixed the lint-required cause on a wrapped timeout error.
+- Ran lint, strict type-check, all 199 passing tests and production build. Two real
+  Postgres cases skipped without TEST_DATABASE_URL; no migrations applied and no
+  concurrency/persistence/role safety claim is made for live Postgres.
+- Started production with AI/backend/email explicitly disabled. HTTP checks verified
+  existing pages (200), missing report (404), OG fallback PNG (200/no-store) and
+  intake/report/lead mutations (503/no-store). Stopped the owned server afterward.
+- Checked Vercel CLI authentication: stored token was invalid; no linked preview
+  project, deployment or deployed URL was produced. No hours, customer conversations,
+  provider delivery results or production readiness were invented. M7–M9 remain
+  open pending real infrastructure setup/verification; safe offline modules committed.
+- Final sequential type-check passed after a parallel build/type-check race over generated Next.js types. Rechecked missing-report HTTP responses after the metadata change; the unconfigured local fallback still logs Next.js's metadata-base warning. Valid-report metadata uses APP_ORIGIN; public endpoints remain gated, and no browser verification was performed.

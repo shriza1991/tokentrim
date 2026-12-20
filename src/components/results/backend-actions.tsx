@@ -28,16 +28,22 @@ export function BackendActions({ workloads, meterlineEnabled, monthlySavings, av
     const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: controller.signal });
-      const data: unknown = await response.json();
-      if (!response.ok) throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' ? data.message : 'The request could not be confirmed. Please try again.');
+      let data: unknown;
+      try { data = await response.json(); } catch { throw new Error('The response could not be read. Saving could not be confirmed; your local results are unchanged.'); }
+      if (!response.ok) throw new Error(typeof data === 'object' && data !== null && 'message' in data && typeof data.message === 'string' && data.message.length <= 300 ? data.message : 'The request could not be confirmed. Please try again.');
       return data;
+    } catch (error) {
+      if (controller.signal.aborted) throw new Error('The request timed out. Saving could not be confirmed. Retry without editing to avoid duplicates.', { cause: error });
+      throw error;
     } finally { clearTimeout(timer); requests.current.delete(controller); }
   }
   async function save() {
     if (!available || saving) return;
     const version = epoch.current; setSaving(true); setReportNote('Saving a server-recomputed snapshot…');
     try {
-      const data = z.object({ status: z.literal('saved'), shareId: shareIdSchema, url: z.url() }).parse(await post('/api/reports', reportPayload(workloads, meterlineEnabled)));
+      const parsed = z.object({ status: z.literal('saved'), shareId: shareIdSchema, url: z.url() }).safeParse(await post('/api/reports', reportPayload(workloads, meterlineEnabled)));
+      if (!parsed.success) throw new Error('A saved report could not be confirmed. Your local results are unchanged.');
+      const data = parsed.data;
       const url = new URL(data.url);
       if (url.origin !== window.location.origin || url.pathname !== `/report/${data.shareId}`) throw new Error('The saved report URL could not be verified.');
       if (version === epoch.current) { setSaved(data); setReportNote('Report saved. Anyone with this URL can view the public snapshot for up to 30 days.'); }
@@ -57,7 +63,9 @@ export function BackendActions({ workloads, meterlineEnabled, monthlySavings, av
     }
     const version = epoch.current; setSubmitting(true); setLeadNote('Saving your details…');
     try {
-      const reply = z.object({ status: z.literal('saved'), emailStatus: deliveryStatusSchema }).parse(await post('/api/leads', parsed.data));
+      const response = z.object({ status: z.literal('saved'), emailStatus: deliveryStatusSchema }).safeParse(await post('/api/leads', parsed.data));
+      if (!response.success) throw new Error('The submission status could not be confirmed. Retry without editing to avoid duplicates.');
+      const reply = response.data;
       if (version === epoch.current) setLeadNote(reply.emailStatus === 'accepted' ? 'Your details were saved. The email provider accepted the acknowledgement; inbox delivery is not confirmed.' : reply.emailStatus === 'not-configured' ? 'Your details were saved. Email is not configured, so no email was sent.' : reply.emailStatus === 'failed' ? 'Your details were saved, but email sending failed.' : 'Your details were saved. Email delivery is pending or could not be confirmed.');
     } catch (error) { if (version === epoch.current) setLeadNote(error instanceof Error ? error.message : 'Submission could not be confirmed. Retry without editing to avoid duplicates.'); }
     finally { if (version === epoch.current) setSubmitting(false); }

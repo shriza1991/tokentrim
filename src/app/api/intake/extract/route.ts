@@ -5,7 +5,7 @@ import { PostgresBudget } from '@/lib/backend/postgres-budget';
 import { boundedJson, failure, jsonReply, mutationActor, RequestError } from '@/lib/backend/http';
 
 export const runtime = 'nodejs';
-export const maxDuration = 20;
+export const maxDuration = 30; // Provider remains capped at 12s; allow bounded DB admission/settlement.
 export async function POST(request: Request): Promise<Response> {
   let close: (() => void) | undefined;
   try {

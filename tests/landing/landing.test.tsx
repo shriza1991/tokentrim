@@ -86,9 +86,9 @@ describe('landing page and deterministic demonstration', () => {
     for (const { question } of FAQS) expect(textContent(markup)).toContain(question);
     expect(markup.match(/<details\b/g)?.length).toBeGreaterThanOrEqual(FAQS.length);
   });
-  it('provides the incremental intake form without claiming report storage', () => {
+  it('provides the intake form and clearly qualifies backend availability', () => {
     const markup = renderToStaticMarkup(<AnalyzePage />);
-    expect(textContent(markup)).toContain('public report storage is not implemented');
+    expect(textContent(markup)).toContain('public saving and contact capture are optional and require a configured, verified backend');
     expect(markup).toContain('aria-label="Multi-workload cost analysis"');
     expect(markup).toContain('Calculate savings');
     expect(markup).toMatch(/<form\b/);

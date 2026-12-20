@@ -1,9 +1,10 @@
-# Landing copy — M5 update
+# Landing copy — backend availability update
 
-Page copy updated 2026-12-19. No testimonials, customer counts or social proof
+Page copy updated 2026-12-20. No testimonials, customer counts or social proof
 are displayed. Manual entry and optional AI extraction/review are implemented at
-`/analyze`. AI requires server configuration; saved reports, email and public
-sharing remain future milestones.
+`/analyze`. AI requires server configuration. Report/lead/sharing/email code is
+prepared but gated until the external backend is configured and verified. No
+live production persistence, domain verification or deployment is claimed.
 
 ## Navigation and hero
 
@@ -58,7 +59,7 @@ A practical workflow for finding what can change—and understanding what should
 
 1. **Describe your AI workload** — Enter models, volumes and tokens manually, or review AI-extracted suggestions when server access is configured.
 2. **Compare models and pricing strategies** — Explore task-eligible alternatives, caching, batch processing and explicitly justified routing.
-3. **Review and share your savings report** — Inspect the assumptions behind the estimate. Saved reports and public sharing are planned.
+3. **Review and share your savings report** — Inspect assumptions. Optional saving and sharing require a configured, verified backend; contact details remain private.
 
 ## Optimisation opportunities
 
@@ -104,7 +105,7 @@ Yes. Manual workload analysis and the interactive sample are free, with no login
 
 **Is my data stored?**
 
-Browser drafts store workload fields, AI provenance and cache assumptions until you clear them. Optional extraction sends your description to OpenAI; the description is not saved in the browser draft. The server spending ledger stores amounts, timestamps and hashed IPs, not descriptions. Avoid sensitive data. Report storage, accounts and lead capture are not implemented.
+Browser drafts store workload fields, AI provenance and cache assumptions until cleared. Optional extraction sends your description to OpenAI. With a configured, verified backend, saving publishes a numeric report snapshot; contact details and consent are stored separately and privately. Raw AI descriptions, email, company and IP addresses are excluded from public reports. No saving or email is claimed until confirmed; recurring price alerts are not operating.
 
 **How accurate is this?**
 

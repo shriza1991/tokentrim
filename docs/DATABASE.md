@@ -77,3 +77,41 @@ conflicting reuse is rejected instead of silently changing consent/contact data.
 
 [Supabase connections/pooling](https://supabase.com/docs/guides/database/connecting-to-postgres),
 [Postgres advisory locks](https://www.postgresql.org/docs/current/explicit-locking.html#ADVISORY-LOCKS).
+
+## Email, public views and final release blockers
+
+`003_email.sql` atomically locks a lead to claim one acknowledgement, then records
+provider acceptance/failure/unknown. It does not delete leads on send errors.
+Pending/not-configured are the only eligible initial states; accepted, failed,
+unknown and already-sending states never automatically resend. A crash after claim
+requires operational reconciliation rather than a blind retry. Resend's stable
+`Idempotency-Key: tokentrim-lead/<UUID>` adds provider deduplication for 24 hours;
+the permanent database state prevents accidental retries outside that window.
+`004_privilege_hardening.sql` also removes possible inherited Supabase anonymous/
+authenticated schema/table/function grants and tightens default privileges.
+
+Sending is OFF unless key, verified-domain bare sender address, explicit enabled
+and sender-verification flags are configured. The provider must actually verify
+the sender domain; no such verification or live send occurred here. The email
+contains acknowledgement/estimate caveats and an optional public URL, never raw
+workloads, company, input descriptions or private lead metadata. Contact intent is
+requested interest, not verified commercial eligibility. Acceptance is not delivery;
+delivery webhooks and recurring notification jobs are not implemented.
+
+Public pages/metadata use only the stored report snapshot and source dates, never
+the leads table. They are read-only/noindex; missing, expired or disabled results
+share the same generic state. OG images use ImageResponse with no-store headers
+and a branding-only fallback. Reports are not an authentication boundary: anyone
+with the public token can view the deliberately published numeric snapshot.
+
+Outstanding before production: provision Supabase and restricted roles, apply all
+four migrations, run both real Postgres tests on an isolated database, verify
+production/pooler permissions and TLS, review the release gate, reconcile any old
+SQLite spend, configure canonical HTTPS origin/trusted headers and separate preview
+key/ledger, verify Resend sender and delivery behavior, and create/verify a Vercel
+preview. No infrastructure credentials are available here. Keep affected endpoints
+disabled. No production readiness or GDPR/other legal compliance is asserted.
+
+Resend sources checked 2026-12-20:
+[Send API](https://resend.com/docs/api-reference/emails/send-email),
+[24-hour idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys).

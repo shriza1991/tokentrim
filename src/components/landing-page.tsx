@@ -14,7 +14,7 @@ const opportunities = [
 const steps = [
   { icon: MessageSquareText, title: 'Describe your AI workload', body: 'Enter models, volumes and tokens manually, or review AI-extracted suggestions when server access is configured.' },
   { icon: SlidersHorizontal, title: 'Compare models and pricing strategies', body: 'Explore task-eligible alternatives, caching, batch processing and explicitly justified routing.' },
-  { icon: FileCheck2, title: 'Review and share your savings report', body: 'Inspect the assumptions behind the estimate. Saved reports and public sharing are planned.' },
+  { icon: FileCheck2, title: 'Review and share your savings report', body: 'Inspect assumptions. Optional saving and sharing require a configured, verified backend; contact details remain private.' },
 ] as const;
 
 export function LandingPage() {

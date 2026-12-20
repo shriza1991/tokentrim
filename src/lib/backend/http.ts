@@ -7,6 +7,7 @@ export function canonicalOrigin(): string {
   if (!value) throw new RequestError(503, 'This service is not configured.');
   const url = new URL(value);
   if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password || url.origin !== value) throw new RequestError(503, 'This service is not configured.');
+  if (url.protocol !== 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)) throw new RequestError(503, 'A secure canonical site origin is required.');
   return value;
 }
 export function mutationActor(request: Request): string {

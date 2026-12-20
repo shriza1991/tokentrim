@@ -366,3 +366,32 @@ five-case public-report suite also passed after adding a populated PNG test. Bot
 missing and populated PNG responses were actually encoded, not visually inspected.
 Public data access stays disabled until real backend verification. No live saved
 report, deployment or social-crawler/browser verification is claimed.
+
+Increment 4 adds Resend acknowledgement integration and migration-defined durable
+email claims/status. Claims are committed before sending; stable provider idempotency
+keys complement once-only database state. Timeouts/network ambiguity stay unknown
+without automatic retries. Accepted means provider acceptance, not inbox delivery.
+Missing key/verified sender disables sending and records not-configured; a saved
+lead is never deleted for email failure. Raw company/workload data is omitted from
+email; linked reports use only the canonical public URL. Additional migration
+explicitly revokes Supabase anon/authenticated access and hardens default grants.
+
+Final local checks: lint, strict type-check, **199 passing tests / 2 real Postgres
+tests skipped (201 total)**, production build and HTTP smoke checks passed. Existing
+163 cases remain, with obsolete availability assertions updated for this scope.
+Both real Postgres tests are skipped: atomic budget concurrency, and report/lead/
+role-isolation/duplicate email-claim verification. Mock tests do not verify these
+database properties. All four SQL migrations remain unapplied. No live paid AI,
+Supabase write, email or browser/Lighthouse verification occurred.
+
+Production-server smoke: `/`, `/analyze`, `/sources`, `/methodology` returned 200;
+missing report returned 404/no-store; OG fallback returned 200 PNG/no-store. With
+AI/backend/email explicitly disabled, POST intake/reports/leads returned 503/no-store.
+The owned preview server was stopped afterward. `vercel whoami` failed because its
+stored token is invalid, and no linked Vercel project exists. No deployment performed.
+
+M7–M9 remain incomplete for production: configure Supabase/admin and restricted app
+roles, apply migrations, run both real tests and review pooling/privileges/budget
+cutover before changing SHARED_BACKEND_VERIFIED; provide canonical HTTPS/trusted IP
+configuration, a Resend key/verified sender and valid Vercel authentication/project.
+Manual intake and the complete deterministic dashboard work without these services.

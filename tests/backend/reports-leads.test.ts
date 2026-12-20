@@ -66,4 +66,10 @@ describe('offline report/lead service contracts (not real database verification)
     const request = () => new Request('https://example.test/api', { method: 'POST', body: '{}' });
     expect((await reportsPost(request())).status).toBe(503); expect((await leadsPost(request())).status).toBe(503);
   });
+  it('denies lead admission with the lead-specific shared action before private persistence', async () => {
+    const db = mockDb(); db.query.mockResolvedValue({ rows: [{ allowed: false }] });
+    await expect(createLead(db, 'a'.repeat(64), lead)).rejects.toThrow(/Too many/);
+    expect(db.query).toHaveBeenCalledWith('SELECT tokentrim.take_limit($1,$2) AS allowed', ['a'.repeat(64), 'lead']);
+    expect(db.query).toHaveBeenCalledTimes(1);
+  });
 });

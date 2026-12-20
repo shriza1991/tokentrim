@@ -32,8 +32,17 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
   navigation and honest edge states. Lint/type-check, 163 tests and build passed.
   Desktop/320px browser QA and Lighthouse remain unverified; no report persistence.
 - [ ] M7 — Persistence and lead capture.
+  Safe offline code prepared 2026-12-20: Supabase migrations, shared-budget adapter,
+  M2-recomputed snapshots, private consented leads and post-results controls.
+  Migrations unapplied; real Postgres concurrency/permissions tests skipped without
+  credentials. Paid shared AI and affected public/persistence routes remain disabled.
 - [ ] M8 — Public share links and dynamic Open Graph image with PII separation.
+  Read-only M6 view, noindex metadata and actual PNG encoding tests implemented.
+  Live saved-report access/pooling/roles remain unverified and gated, so not complete.
 - [ ] M9 — Transactional email delivery and abuse controls.
+  Resend acknowledgement/durable claim/idempotency and failure states implemented
+  with mocks. No key, verified sender or live delivery test; no recurring alerts.
+  Vercel CLI authentication failed (invalid stored token), so no preview deployed.
 - [ ] M10 — End-to-end tests, CI green, mobile Lighthouse audits, performance/accessibility polish.
 - [ ] M11 — All assignment documentation and **three real customer interviews** completed.
 - [ ] M12 — Screenshots, demo video, deployed URL and final submission audit.

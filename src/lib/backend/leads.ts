@@ -9,7 +9,7 @@ export async function createLead(db: Database, actor: string, input: unknown) {
   await admit(db, actor, 'lead');
   const parsed = leadRequestSchema.safeParse(input);
   if (!parsed.success) throw new RequestError(400, 'Enter a valid email, a short company name and explicit consent.');
-  const lead = parsed.data, email = lead.email.trim().toLowerCase(), company = lead.company?.trim() || null;
+  const lead = parsed.data, email = lead.email.trim(), company = lead.company?.trim() || null;
   const fingerprint = createHash('sha256').update(JSON.stringify([email, company, lead.intent, lead.reportShareId ?? null, lead.consent])).digest('hex');
   const response = await db.query('SELECT * FROM tokentrim.create_lead($1,$2,$3,$4,$5,$6)', [lead.submissionId, fingerprint, email, company, lead.intent, lead.reportShareId ?? null]);
   const row = z.object({ status: z.enum(['saved', 'conflict', 'missing-report']), lead_id: z.uuid().nullable(), delivery_status: deliveryStatusSchema.nullable() }).parse(response.rows[0]);

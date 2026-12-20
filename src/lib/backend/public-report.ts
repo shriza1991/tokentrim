@@ -14,9 +14,9 @@ export function publicWorkloads(snapshot: PublicSnapshot): WorkloadDraft[] {
 }
 export function reportMetadata(id: string, exists: boolean): Metadata {
   const base: Metadata = { title: exists ? 'Estimated LLM savings report' : 'Report unavailable', robots: { index: false, follow: false, noarchive: true } };
-  if (!exists) return base;
+  if (!exists) return { ...base, openGraph: { title: 'Report unavailable', images: [] }, twitter: { card: 'summary', images: [] } };
   const url = `${canonicalOrigin()}/report/${id}`, image = `${url}/opengraph-image`;
-  return { ...base, description: 'A saved, user-estimated LLM workload analysis. Pricing and quality assumptions apply.', alternates: { canonical: url },
+  return { ...base, metadataBase: new URL(canonicalOrigin()), description: 'A saved, user-estimated LLM workload analysis. Pricing and quality assumptions apply.', alternates: { canonical: url },
     openGraph: { title: 'TokenTrim — Estimated LLM savings', description: 'Estimated costs and savings from a saved deterministic snapshot.', url, type: 'website', images: [{ url: image, width: 1200, height: 630, alt: 'TokenTrim estimated savings snapshot' }] },
     twitter: { card: 'summary_large_image', title: 'TokenTrim — Estimated LLM savings', images: [image] } };
 }

@@ -1,5 +1,26 @@
 # Automated verification
 
+## Final backend checkpoint — 2026-12-20
+
+- `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` passed.
+- **199 tests passed, 2 skipped (201 total), 16 files**. All previous 163 cases
+  retained; obsolete availability copy assertions reflect gated backend controls.
+- Real Postgres tests are explicitly skipped without TEST_DATABASE_URL: shared
+  concurrent budget admission, and persistence/role separation/duplicate email
+  claiming. SQL migrations have not been applied. No database correctness or
+  production readiness is established by mocks, type-checking or a Next build.
+- Email mocks test claim-before-send, stable idempotency, not-configured, accepted/
+  failed/unknown/already-sending duplicate suppression, provider errors, timeout,
+  status-write failure and truthful non-subscription copy. No real email sent.
+- Actual fallback and populated OG PNG streams were encoded; public data was a
+  validated M2 fixture with mocked storage. No visual/social-crawler QA claimed.
+- Production HTTP smoke verified 200 on landing/analyze/sources/methodology,
+  missing-report 404 and branding-only OG PNG 200 with no-store. POST intake,
+  reports and leads returned 503/no-store under explicitly disabled settings.
+- Vercel CLI is installed, but `vercel whoami` rejected its stored token. No
+  preview/deployed URL or live Supabase/Resend verification exists. Browser checks
+  remain unverified at the user's prior direction. Owned server stopped after checks.
+
 Backend increment 3 passed lint/type-check/build and 187 full-suite cases, with
 one real PG skip. A subsequent focused five-case public-report suite also passed,
 including an added populated PNG case. Both actual PNG responses were encoded with
