@@ -327,3 +327,20 @@ to leave browser checks unverified after the earlier saved preview-origin denial
 Actual desktop/320px visuals remain unverified; M3/M4 browser sign-off stays open. Pricing is still
 the December 17 snapshot with its existing evidence/availability limits. CI status
 for the pushed M6 commit is checked separately after push, without rewriting history.
+
+## M7–M9 backend increments — started 2026-12-20
+
+Partial, not production-ready. No Supabase/test Postgres, Resend or Vercel credentials
+are configured; Docker's daemon is unavailable. The SQL migrations have not been
+applied. Production backend features and Postgres paid AI are locked behind a
+checked-in false verification gate, not a user-toggleable bypass.
+
+Increment 1 adds constrained/RLS-separated reports, leads, budget and rate-event
+tables, narrowly granted budget/rate SQL functions, a bounded pg pool and asynchronous
+ledger adapter. SQLite local mode remains, with unchanged cap/rate/usage policy;
+serverless SQLite is still prohibited. AI mutation requests now require an exact
+configured Origin. No provider secrets enter the client.
+
+Executed checks: lint, type-check, 168 passing tests, one real-Postgres integration
+test skipped without TEST_DATABASE_URL, and production build passed. Mocked adapter
+tests are not concurrency verification. M7–M9 remain open. See DATABASE.md.

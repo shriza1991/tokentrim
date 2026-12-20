@@ -179,3 +179,21 @@ Assignment release date supplied by the user: December 15, 2026.
 - Final accessibility review added an explicit focus sequence for repeated unchanged
   form submissions/recalculation, while preserving checkbox focus on Meterline
   toggles. Re-ran lint/type-check/tests after the change; all 163 tests passed.
+
+## 2026-12-20 — Backend increment 1: database and budget foundations
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Read the attached M7–M9 brief and current guidance, requirements, application/
+  intake documentation. Checked configured environment names without printing secrets.
+  No database/email/deployment credentials or running Docker daemon are available.
+- Added Supabase-targeted constrained/RLS-separated tables, restricted functions,
+  shared atomic reservation SQL and a lightweight pg adapter/pool. Extracted the
+  unchanged M5 budget policy into a shared module; preserved SQLite and added an
+  async ledger contract and strict Origin protection. Shared production AI remains
+  disabled pending real Postgres/role/pooling verification.
+- Executed lint, strict type-check, 168 passing tests (one real Postgres test skipped
+  because TEST_DATABASE_URL is absent) and production build. No SQL was applied and
+  no concurrency correctness is claimed for Postgres. No paid inference or email sent.
+- Documented setup, least privilege, backend switching without forgetting spend and
+  the hard release gate. M7–M9 are partial; no deployment or production readiness claim.

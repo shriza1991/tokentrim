@@ -1,5 +1,19 @@
 # AI intake operations
 
+## Postgres migration increment — 2026-12-20
+
+An asynchronous Postgres ledger adapter and SQL migration are implemented but not
+verified against a real database. `INTAKE_DEPLOYMENT_MODE=postgres` is explicitly
+gated by `SHARED_BACKEND_VERIFIED=false` and `BACKEND_ENABLED`; it cannot make paid
+calls, including on Vercel, until reviewed real-database verification permits it.
+No in-memory or serverless-local SQLite fallback exists. The `single-host` adapter
+below remains supported and tested. All AI mutation requests now require canonical
+`APP_ORIGIN` and a matching browser Origin, in addition to the trusted IP header.
+See [DATABASE.md](DATABASE.md) for role isolation, pooling and budget-state migration.
+
+No SQLite spending is automatically reset or forgiven when switching backends.
+Provider/token safeguards and the December 26 price-expiry guard are unchanged.
+
 Implemented 2026-12-19. No live paid call was made during implementation.
 
 ## Supported deployment

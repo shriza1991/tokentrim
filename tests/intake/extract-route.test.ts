@@ -9,13 +9,14 @@ import { description, providerResponse } from './ai-fixture';
 
 beforeEach(() => { vi.useFakeTimers(); vi.setSystemTime(new Date('2026-12-19T00:00:00Z')); });
 afterEach(() => { vi.unstubAllEnvs(); vi.unstubAllGlobals(); vi.useRealTimers(); });
-const request = () => new Request('https://example.test/api/intake/extract', { method: 'POST', headers: { 'content-type': 'application/json', 'x-intake-ip': '192.0.2.1' }, body: JSON.stringify({ description: 'example' }) });
+const request = () => new Request('https://example.test/api/intake/extract', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://example.test', 'x-intake-ip': '192.0.2.1' }, body: JSON.stringify({ description: 'example' }) });
 function cleanupRouteDirectory(directory: string) {
   const target = resolve(directory);
   if (dirname(target) !== resolve(tmpdir()) || !basename(target).startsWith('tokentrim-route-')) throw new Error('Unexpected cleanup path');
   rmSync(target, { recursive: true, force: true });
 }
 function configured() {
+  vi.stubEnv('APP_ORIGIN', 'https://example.test');
   vi.stubEnv('INTAKE_ENABLED', 'true'); vi.stubEnv('INTAKE_DEPLOYMENT_MODE', 'single-host'); vi.stubEnv('OPENAI_API_KEY', 'test-only');
   vi.stubEnv('INTAKE_BUDGET_PATH', 'missing-budget-file'); vi.stubEnv('INTAKE_IP_HEADER', 'x-intake-ip'); vi.stubEnv('INTAKE_IP_HASH_SECRET', 'test-only'.repeat(8)); vi.stubEnv('VERCEL', ''); vi.stubEnv('AWS_LAMBDA_FUNCTION_NAME', '');
 }
@@ -36,12 +37,21 @@ describe('fail-closed paid endpoint boundary', () => {
   });
   it('rejects oversized request bytes before opening a store or calling the provider', async () => {
     configured(); const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
-    const oversized = new Request('https://example.test/api/intake/extract', { method: 'POST', headers: { 'content-type': 'application/json', 'x-intake-ip': '192.0.2.1' }, body: 'x'.repeat(16001) });
+    const oversized = new Request('https://example.test/api/intake/extract', { method: 'POST', headers: { 'content-type': 'application/json', origin: 'https://example.test', 'x-intake-ip': '192.0.2.1' }, body: 'x'.repeat(16001) });
     expect((await POST(oversized)).status).toBe(413); expect(fetcher).not.toHaveBeenCalled();
   });
   it('fails closed after the verified pricing window expires', async () => {
     configured(); vi.setSystemTime(new Date('2026-12-27T00:00:00Z')); const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
     expect((await POST(request())).status).toBe(503); expect(fetcher).not.toHaveBeenCalled();
+  });
+  it('keeps serverless Postgres AI disabled until real shared-backend verification', async () => {
+    configured(); vi.stubEnv('INTAKE_DEPLOYMENT_MODE', 'postgres'); vi.stubEnv('VERCEL', '1'); vi.stubEnv('BACKEND_ENABLED', 'true');
+    const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
+    expect((await POST(request())).status).toBe(503); expect(fetcher).not.toHaveBeenCalled();
+  });
+  it('rejects cross-origin mutations before reserving or calling the provider', async () => {
+    configured(); const input = request(); input.headers.set('origin', 'https://attacker.test'); const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
+    expect((await POST(input)).status).toBe(403); expect(fetcher).not.toHaveBeenCalled();
   });
   it('reserves durably before the provider request and reconciles completed usage through POST', async () => {
     configured();

@@ -1,13 +1,13 @@
 import { z } from 'zod';
 import { descriptionSchema, extractionSchema, type Extraction } from './ai-schema';
 import { SYSTEM_PROMPT, userPrompt } from './prompts';
-import { MAX_OUTPUT_TOKENS } from './budget';
+import { MAX_OUTPUT_TOKENS } from './budget-policy';
 
 export const EXTRACTION_TIMEOUT_MS = 12000;
 export type ExtractReply = { status: 'success'; data: Extraction } | { status: 'error'; code: string; message: string };
 export interface Ledger {
-  reserve(ipHash: string): { status: 'reserved'; id: string } | { status: 'rate-limit' | 'budget-exhausted' };
-  settle(id: string, input: number, output: number): void;
+  reserve(ipHash: string): import('./budget-policy').Reservation | Promise<import('./budget-policy').Reservation>;
+  settle(id: string, input: number, output: number): void | Promise<void>;
 }
 const error = (code: string, message: string): ExtractReply => ({ status: 'error', code, message });
 const envelope = z.object({ status: z.literal('completed'), usage: z.object({ input_tokens: z.number().int().nonnegative(), output_tokens: z.number().int().nonnegative() }),
@@ -17,8 +17,8 @@ const envelope = z.object({ status: z.literal('completed'), usage: z.object({ in
 export async function extractWorkloads(input: unknown, deps: { key: string; ipHash: string; ledger: Ledger; fetcher?: typeof fetch; timeoutMs?: number }): Promise<ExtractReply> {
   const parsed = descriptionSchema.safeParse(input);
   if (!parsed.success) return error('invalid-input', 'Enter a description between 1 and 3,000 characters.');
-  let claim: ReturnType<Ledger['reserve']>;
-  try { claim = deps.ledger.reserve(deps.ipHash); } catch { return error('unavailable', 'AI intake is temporarily unavailable. Your manual entries are safe.'); }
+  let claim: Awaited<ReturnType<Ledger['reserve']>>;
+  try { claim = await deps.ledger.reserve(deps.ipHash); } catch { return error('unavailable', 'AI intake is temporarily unavailable. Your manual entries are safe.'); }
   if (claim.status === 'rate-limit') return error('rate-limit', 'Too many extraction attempts. Try again in an hour or use manual entry.');
   if (claim.status === 'budget-exhausted') return error('budget-exhausted', 'The AI allowance is currently exhausted. Please use manual entry.');
   if (claim.status !== 'reserved') return error('unavailable', 'AI intake is unavailable. Please use manual entry.');
@@ -37,7 +37,7 @@ export async function extractWorkloads(input: unknown, deps: { key: string; ipHa
     const raw: unknown = await response.json();
     // Reconcile usage independently of schema/status success; malformed usage retains the maximum.
     const usage = z.object({ status: z.literal('completed'), usage: z.object({ input_tokens: z.number(), output_tokens: z.number() }) }).safeParse(raw);
-    if (usage.success) { try { deps.ledger.settle(claim.id, usage.data.usage.input_tokens, usage.data.usage.output_tokens); } catch { /* Retain the reservation on storage failure. */ } }
+    if (usage.success) { try { await deps.ledger.settle(claim.id, usage.data.usage.input_tokens, usage.data.usage.output_tokens); } catch { /* Retain the reservation on storage failure. */ } }
     const result = envelope.safeParse(raw);
     if (!result.success) return error('invalid-response', 'The AI response was incomplete or could not be read. Your existing workloads are unchanged.');
     const texts = result.data.output.flatMap(item => item.type === 'message' ? item.content?.filter(part => part.type === 'output_text').map(part => part.text ?? '') ?? [] : []);

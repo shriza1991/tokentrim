@@ -67,6 +67,12 @@ See [TESTS.md](TESTS.md).
 
 ## Optional AI intake setup
 
+Backend increment (December 20): [DATABASE.md](docs/DATABASE.md) describes the
+Supabase SQL migration and asynchronous shared-budget adapter. No credentials or
+real Postgres verification are available here; the checked-in release gate keeps
+production shared-backend features disabled. Existing single-host AI also now
+requires canonical `APP_ORIGIN` and a matching browser Origin header.
+
 Copy variable names from `.env.example` into server-only configuration. AI uses
 one OpenAI GPT-6 Luna structured-output call, never AI prices or savings. Read
 [AI_INTAKE.md](docs/AI_INTAKE.md) first: supported deployment is one persistent Node
