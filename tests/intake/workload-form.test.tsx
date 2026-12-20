@@ -158,7 +158,7 @@ describe('accessible controlled workload form', () => {
     await user.click(screen.getByRole('button', { name: 'Calculate savings' }));
     const region = screen.getByRole('region', { name: 'Your estimated savings' });
     expect(within(region).getAllByText('$0.70')).toHaveLength(2);
-    expect(within(region).getByText('$0.00')).toBeTruthy();
+    expect(within(region).getByText('Annual savings', { selector: 'dt' }).nextElementSibling?.textContent).toBe('$0.00');
     expect(within(region).getByText(/No defensible independent saving was found/)).toBeTruthy();
   });
 });

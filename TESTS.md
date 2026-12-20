@@ -1,5 +1,41 @@
 # Automated verification
 
+## M6 dashboard verification — 2026-12-20
+
+`npm run lint`, `npm run typecheck`, `npm test` and `npm run build` all passed,
+exit 0. **163 tests in eleven files**: previous 144 cases plus 19 dashboard cases.
+One existing zero-savings assertion now selects the annual metric by label because
+the dashboard also displays monthly zero savings. It still asserts the exact $0.00.
+M1/M2 source, M5 provider integration and its atomic-budget tests are unchanged.
+
+`tests/results/dashboard.test.tsx` uses actual M2 results and jsdom/user events:
+
+- Independent $14 current / $0.525 optimised / $13.475 monthly / $161.70 annual
+  fixture; presentation rounds only at rendering, with 96.3% shown.
+- Multi-workload contexts, recommendations/request proportions, precisely three
+  returned alternatives, and no-alternative RAG with processing-only savings.
+- A real catalogue scenario starts with Groq GPT OSS 20B, 1,000 requests, 2,000
+  input and 1,500 output tokens, full repeated prefix, no batch. Explicit Haiku
+  cache assumptions (90% hits, 300-second TTL, 60-second gap) yield $0.88 baseline,
+  $0.95 raw model cost and $0.793 final cost. The chart shows **-$0.07** as a cost
+  increase on the negative side, using the engine's exact signed contribution.
+- Raw chart contributions sum to baseline minus final cost for multiple lines,
+  with Meterline both OFF and ON. The independent subtotal is never another bar.
+- The actual form's Meterline toggle recomputes M2 totals/residual cost, preserves
+  control focus and restores independent values when disabled.
+- High CTA above $1,000, no high CTA at exactly $1,000, honest under-$50 and zero
+  spend states, positive sub-cent/scientific currency, evidence/source links and
+  exclusions. No fabricated notifications, contacts or stored report actions.
+- Result-heading focus, edit navigation, stale clearing, recalculation without
+  inference, repeated unchanged form submissions, reviewed AI-imported rows, and
+  a finite all-zero chart. Explicit calculations focus results; Meterline toggles
+  retain checkbox focus.
+
+Production build includes `/analyze` and the preserved API/supporting routes.
+No browser/Lighthouse run is claimed: the user chose to leave browser checks
+unverified after the earlier preview-origin block. CSS targets 320px; actual desktop/mobile appearance
+and browser interaction remain unverified. No paid LLM requests were made.
+
 ## M5 verification — 2026-12-19
 
 - Lint and strict type-check passed, exit 0.

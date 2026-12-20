@@ -105,11 +105,11 @@ export function mapValidationErrors(errors: readonly ValidationError[], rows: re
   });
 }
 
-export function calculateDrafts(rows: readonly WorkloadDraft[]): OptimisationResult {
+export function calculateDrafts(rows: readonly WorkloadDraft[], meterlineEnabled = false): OptimisationResult {
   const unreviewed = rows.find(row => row.ai && !row.ai.reviewed);
   if (unreviewed) return { status: 'error', errors: [{ lineId: unreviewed.id, field: 'ai.reviewed', code: 'invalid-input', message: 'Review all AI-extracted values, complete missing fields and confirm before calculating.' }] };
   const lines = workloadLines(rows);
-  const baseOptions: EngineOptions = { asOf: CATALOGUE_DATE, meterlineEnabled: false };
+  const baseOptions: EngineOptions = { asOf: CATALOGUE_DATE, meterlineEnabled };
   const validated = validateWorkloads(lines, baseOptions);
   const errors: ValidationError[] = validated.status === 'error' ? mapValidationErrors(validated.errors, rows) : [];
   const caching: Record<string, CacheAssumption> = {};

@@ -8,7 +8,7 @@ import { type AIReview, type IntakeField } from '@/lib/intake/ai-schema';
 import { addDraft, cacheGroups, cacheSupport, calculateDrafts, draftModel, editDrafts, EMPTY_CACHE, errorId, exampleDraft, fieldErrors, inputId, MAX_ROWS, modelPriceNote, newDraft, removeDraft, restoreDrafts, serializeDrafts, STORAGE_KEY, updateCache, type CacheDraft, type NumericField, type WorkloadDraft } from '@/lib/intake/draft';
 import type { OptimisationResult, ValidationError } from '@/lib/cost-engine';
 import { TASKS, type Provider } from '@/types/models';
-import { formatUsd } from '@/lib/demo/sample-analysis';
+import { ResultsDashboard } from './results/results-dashboard';
 
 const taskLabels = { chat: 'Chat', 'classification-extraction': 'Classification / extraction', summarisation: 'Summarisation', 'code-generation': 'Code generation', 'rag-qa': 'RAG / Q&A', agentic: 'Agentic / multi-step' };
 const numericLabels: Record<NumericField, string> = { monthlyRequests: 'Monthly requests', inputTokens: 'Average input tokens', outputTokens: 'Average output tokens (including reasoning)', repeatedPrefixPercent: 'Repeated prefix (%)', batchEligiblePercent: 'Batch-eligible requests (%)' };
@@ -46,6 +46,8 @@ export function WorkloadForm() {
   const [ready, setReady] = useState(false);
   const [storageNote, setStorageNote] = useState('Loading any draft saved in this browser…');
   const [result, setResult] = useState<OptimisationResult | null>(null);
+  const [meterlineEnabled, setMeterlineEnabled] = useState(false);
+  const [resultsFocusSequence, setResultsFocusSequence] = useState(0);
   const [dirty, setDirty] = useState(false);
   const [hadStoredDraft, setHadStoredDraft] = useState(false);
   const [actionNote, setActionNote] = useState('');
@@ -88,7 +90,8 @@ export function WorkloadForm() {
   }
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setResult(calculateDrafts(rows));
+    setResult(calculateDrafts(rows, meterlineEnabled));
+    setResultsFocusSequence(previous => previous + 1);
   }
   const errors = result?.status === 'error' ? result.errors : [];
 
@@ -181,13 +184,11 @@ export function WorkloadForm() {
         return <div className="surface ai-review"><Field rowId={owner.id} name="ai.reviewed" label="I have reviewed all AI-extracted values and assumptions" help="Check every workload, replace estimates where needed and complete missing fields. AI-read values also need verification. Edits or reloads require confirmation again." errors={errors} checkbox>{props => <input {...props} type="checkbox" checked={rows.every(row => !row.ai || row.ai.reviewed)} onChange={event => { const reviewed = event.target.checked; setRows(previous => previous.map(row => row.ai ? { ...row, ai: { ...row.ai, reviewed } } : row)); setResult(null); setDirty(true); }} />}</Field></div>;
       })()}
       <div className="utility-actions"><button type="submit" className="button button-primary" disabled={!ready}>Calculate savings</button></div>
-      <p className="intake-note">Up to {MAX_ROWS} workloads. Pricing snapshot: {CATALOGUE_DATE}, not a live feed. Global text tokens only; tools, multimodal and regional/premium fees are excluded. Meterline discount is OFF. Unsupported cache/batch combinations are never assumed.</p>
+      <p className="intake-note">Up to {MAX_ROWS} workloads. Pricing snapshot: {CATALOGUE_DATE}, not a live feed. Global text tokens only; tools, multimodal and regional/premium fees are excluded. Meterline discount is {meterlineEnabled ? 'ON (hypothetical assignment assumption)' : 'OFF'}. Unsupported cache/batch combinations are never assumed.</p>
     </form>
-    {result?.status === 'success' && <section className="surface intake-results" aria-live="polite" aria-labelledby="intake-results"><h2 id="intake-results">Your estimated savings</h2><dl className="intake-totals"><div><dt>Baseline monthly spend</dt><dd>{formatUsd(result.totals.baselineMonthlyCost)}</dd></div><div><dt>Optimised monthly spend</dt><dd>{formatUsd(result.totals.optimisedMonthlyCost)}</dd></div><div><dt>Annual savings</dt><dd>{formatUsd(result.totals.annualSavings)}</dd></div></dl>
-      {result.totals.savings.independent === 0 && <p>No defensible independent saving was found. The original configuration is retained.</p>}
-      <ul>{result.lines.map((line, index) => <li key={line.id}>Workload {index + 1}: {formatUsd(line.baselineMonthlyCost)} → {formatUsd(line.optimisedMonthlyCost)} / month. {line.rationale}</li>)}</ul>
-      <details><summary>Assumptions and unavailable optimisations</summary><ul>{[...new Set([...result.assumptions, ...result.lines.flatMap(line => [...line.limitations, ...line.strategy.caching.reasons, ...line.strategy.batch.reasons, ...line.replacement.reasons])])].map(note => <li key={note}>{note}</li>)}</ul></details>
-      <p className="intake-note">Estimates can differ from invoices. Equal token counts do not guarantee equal quality. Results are not saved as public reports.</p>
-    </section>}
+    {result?.status === 'success' && <ResultsDashboard result={result} workloads={rows} meterlineEnabled={meterlineEnabled} focusSequence={resultsFocusSequence}
+      onEdit={() => focusControl(inputId(rows[0]?.id ?? 'workload-1', 'provider'))}
+      onRecalculate={() => { setResult(calculateDrafts(rows, meterlineEnabled)); setResultsFocusSequence(previous => previous + 1); }}
+      onMeterlineChange={enabled => { setMeterlineEnabled(enabled); setResult(calculateDrafts(rows, enabled)); }} />}
   </div>;
 }

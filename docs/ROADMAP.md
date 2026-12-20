@@ -26,7 +26,11 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
   ledger. Six-process atomic reservation tests, 144 total tests, lint, type-check
   and production build passed. AI is OFF until configured; multi-host/serverless
   requires a different shared backend. No live paid call or deployment claimed.
-- [ ] M6 — Results dashboard, per-line comparisons and lever chart.
+- [x] M6 — Results dashboard, per-line comparisons and lever chart.
+  Implemented 2026-12-20: M2-backed summaries, zero-to-three alternatives/evidence,
+  signed incremental chart, opt-in engine-recalculated Meterline, accessible
+  navigation and honest edge states. Lint/type-check, 163 tests and build passed.
+  Desktop/320px browser QA and Lighthouse remain unverified; no report persistence.
 - [ ] M7 — Persistence and lead capture.
 - [ ] M8 — Public share links and dynamic Open Graph image with PII separation.
 - [ ] M9 — Transactional email delivery and abuse controls.

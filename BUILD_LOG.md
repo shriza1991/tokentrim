@@ -151,3 +151,31 @@ Assignment release date supplied by the user: December 15, 2026.
   deployment was performed. No fabricated prompt iterations or hours are recorded.
   M5 implementation is complete for its documented single-host operational contract;
   actual enablement needs operator credentials/storage/ingress configuration.
+
+## 2026-12-20 — M6 transparent savings dashboard
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Read the attached M6 brief, agent guidance, requirements/state, cost-engine
+  contract/types/implementation and existing intake/tests/design tokens.
+- Replaced the small results preview with reusable summary, per-workload,
+  alternatives, references and signed lever-chart components. Kept M1/M2 financial
+  code unchanged. Added optional Meterline input to the existing intake adapter;
+  default OFF and every toggle recomputes the existing engine. No new dependency.
+- Displayed real model/task evidence, processing states and assumptions, adaptive
+  sub-cent currency and honest high/low/zero/no-alternative states. Added result
+  focus/scroll, edit and recalculate actions. Kept manual/AI review, local drafts
+  and stale-result invalidation. Added no reports, email, leads or sharing.
+- Added 19 actual-engine dashboard/interaction tests. Checked a real negative
+  model-stage scenario and telescoping chart totals with/without Meterline.
+  Preserved all earlier 144 cases, adjusting the old zero-dollar assertion to
+  select its labelled annual metric amid the expanded summary.
+- Executed lint, strict type-check, all 163 tests and production build successfully.
+  No live paid inference, browser QA or Lighthouse audit was run; the prior saved
+  preview permission block remains unverified at the user's direction. Responsive styling
+  and DOM focus tests are not claimed as browser visual verification.
+- Updated README, roadmap, project state and tests with the actual implementation
+  and limits. This entry uses the actual work date; no hours/backdating invented.
+- Final accessibility review added an explicit focus sequence for repeated unchanged
+  form submissions/recalculation, while preserving checkbox focus on Meterline
+  toggles. Re-ran lint/type-check/tests after the change; all 163 tests passed.

@@ -13,10 +13,15 @@ accessible landing page. M4 adds accessible multi-workload intake with browser-l
 drafts, inline validation and explicitly confirmed optional cache assumptions.
 M5 adds optional server-side AI extraction, schema validation and mandatory review
 in that same manual form. Credentials and the durable spending ledger stay server-side.
+M6 adds a results dashboard immediately after calculation: monthly/annual savings,
+per-workload recommendations, up to three evidence-linked model alternatives and
+a signed incremental lever chart. It works with AI disabled.
 
 Enter workloads at `/analyze` without a provider key. Drafts, including incomplete
 edits, stay in this browser's localStorage until cleared. Calculations use M2 with
-Meterline OFF. AI extraction requires operator configuration below; manual entry
+Meterline OFF by default. Its optional dashboard toggle reruns M2 and keeps the
+hypothetical discount separate from independent savings. AI extraction requires
+operator configuration below; manual entry
 works without it. Report storage, sharing, email and lead capture remain upcoming.
 `/report/[id]` returns 404.
 
@@ -36,6 +41,29 @@ Open `http://localhost:3000`. To run the production server:
 npm run build
 npm start
 ```
+
+## Understanding results
+
+The dashboard consumes M2 result types directly; it does not implement another
+optimiser. Negative lever contributions indicate cost increases that enable later
+savings. The chart uses incremental dollar contributions, never independently
+stacked percentage estimates. Sub-cent values use extra decimal precision (or
+scientific notation for extremely small amounts). Financial figures are estimates
+at the dated pricing snapshot, not invoices or quality guarantees.
+
+Successful calculations focus the results heading. Edit workloads returns focus
+to the form; any workload/cache edit clears stale results. Meterline defaults OFF
+on page load and is not persisted with drafts. Its 20% is an assignment assumption,
+not a commercial quote. High estimates offer a local discount exploration action;
+low/zero estimates explain the limits honestly. Future price-drop notifications
+are informational only: no interest or email is saved.
+
+No results are gated behind email. Backend reports, sharing and delivery are not
+implemented. Manual/AI-reviewed workloads share the same results flow. Lint,
+type-check, **163 tests** and production build passed on December 20, 2026.
+Desktop/320px browser QA and Lighthouse remain unverified; the user chose to
+finish without browser checks after the earlier preview-origin permission block.
+See [TESTS.md](TESTS.md).
 
 ## Optional AI intake setup
 
@@ -141,7 +169,8 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 
 The full condensed assignment checklist is in docs/REQUIREMENTS.md.
 This contains M1 data, M2 engine, M3 application/landing, M4 manual intake and
-optional M5 extraction/review with a restricted single-host budget backend;
+optional M5 extraction/review with a restricted single-host budget backend, and
+the M6 engine-backed results dashboard;
 the six-feature product is not complete. Public deployment, final screenshots,
 demo video and Lighthouse audits remain outstanding. No customer testimonials or
 usage counts have been invented.

@@ -1,6 +1,6 @@
 # Project state
 
-Last implementation update: 2026-12-19, Asia/Calcutta.
+Last implementation update: 2026-12-20, Asia/Calcutta.
 
 ## Repository baseline
 
@@ -279,3 +279,51 @@ configuration, stable hash secret and one shared persistent local ledger. AI is 
 by default. Node 22 SQLite is experimental. No live extraction-quality evaluation,
 public deployment or browser verification is claimed; M4 browser sign-off remains
 open. See [AI_INTAKE.md](AI_INTAKE.md) and [PROMPTS.md](../PROMPTS.md).
+
+## M6 optimisation results dashboard — 2026-12-20
+
+**Implementation complete; desktop/320px browser QA remains unverified.**
+
+- Successful M4/M5 calculations now display reusable summary, workload,
+  alternatives, source-reference and signed lever-chart components. All financial
+  scenario calculations still use unchanged M2 code. No new dependency was added.
+- Summary includes baseline/current monthly spend, optimised spend before
+  Meterline, monthly/annual savings and percentages. Independent optimisation and
+  hypothetical Meterline savings are separate. The discount is OFF initially;
+  its opt-in reruns `calculateDrafts()`/`optimiseWorkloads()` with the existing
+  assumptions, never multiplying rendered totals. Nothing is saved as a report.
+- Per workload: original host/model, task, quality floor, volumes, selected model(s)
+  and request percentages, strategy, costs/savings, feature status, detailed reasons,
+  processing pools, assumptions and source dates. Alternatives come directly from
+  M2 (zero to three), with task tiers, costs, baseline comparisons and evidence.
+  Missing alternatives remain explicit rather than being fabricated.
+- The diverging chart uses M2's model/routing, cache, batch and optional Meterline
+  increments. Higher initial model cost stays negative; subtotal savings are not
+  plotted again. A real Groq-to-Haiku cache scenario tests a negative $0.07 model
+  contribution and $0.793 final pre-Meterline cost. Unrounded contributions telescope
+  to baseline minus final cost, within floating-point tolerance.
+- Adaptive currency formatting preserves positive sub-cent amounts. Zero-baseline,
+  zero-independent-savings, missing-assumption and evidence-limited states explain
+  their meaning. Above $1,000/month, the Meterline CTA explores the local assumption,
+  not a guaranteed commercial offer. Under $50/month, notifications are explicitly
+  planned/unavailable; no signup or interest is falsely saved.
+- Successful calculation focuses/scrolls to the results heading. Meterline changes
+  keep control focus. Edit/recalculate controls reuse the current form; all prior
+  stale-result clearing, validation focus, browser drafts and AI review remain.
+- Uses native headings, definition lists, details, labelled controls and existing
+  tokens, with a single-column mobile layout and text equivalents for chart bars.
+  No M7/M8/M9 storage, email, sharing, authentication or AI recommendations added.
+
+Executed checks: lint, strict type-check, **163 tests in eleven files** and production
+build passed. All previous 144 test cases retained; the old zero-savings assertion
+now targets its labelled annual metric because the dashboard adds monthly figures.
+Nineteen new tests cover engine-backed dollars/percentages, multiple lines, top
+three/no alternatives, negative chart values, conservation, the engine-driven
+Meterline toggle, exact/high/low thresholds, zero/sub-cent amounts, sources, focus,
+editing, recalculation and AI-reviewed intake. Tests use no paid provider calls.
+
+No current browser navigation or Lighthouse audit was performed. The user chose
+to leave browser checks unverified after the earlier saved preview-origin denial.
+Actual desktop/320px visuals remain unverified; M3/M4 browser sign-off stays open. Pricing is still
+the December 17 snapshot with its existing evidence/availability limits. CI status
+for the pushed M6 commit is checked separately after push, without rewriting history.
