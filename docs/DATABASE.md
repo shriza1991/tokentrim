@@ -1,5 +1,90 @@
 # Database operations — implementation started 2026-12-20
 
+## Current production-only workflow — December 21
+
+The user reports migrations 001–004 were applied in production SQL Editor and
+explicitly waived the separate test project. Do not reapply those non-idempotent
+migrations. The earlier disposable-test instructions below are historical guidance;
+**never set TEST_DATABASE_URL to production or run its integration tests there**.
+Local source signatures match the adapter queries. Live SQL/function definitions
+remain unverified until a restricted connection is supplied.
+
+In production SQL Editor, create this application login once (if it already exists,
+inspect it instead of recreating it):
+
+```sql
+CREATE ROLE tokentrim_runtime LOGIN INHERIT NOSUPERUSER NOCREATEDB
+  NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+GRANT tokentrim_app TO tokentrim_runtime;
+```
+
+Set its password privately with `psql`'s `\password tokentrim_runtime`, or run
+`ALTER ROLE tokentrim_runtime PASSWORD '<generated secret>';` privately in SQL
+Editor. The placeholder is not a password. Never commit the populated statement,
+put the password in a CLI argument or paste credentials into chat. No administrator
+connection is accepted by the application smoke script.
+
+Supabase **Connect → Transaction pooler** supplies the correct host/port 6543.
+Use username `tokentrim_runtime.<project-ref>` and this role's own password,
+percent-encoded in the connection URL. Do not use `postgres.<project-ref>`.
+Keep certificate validation enabled; the script uses the same strict TLS policy
+as the application's pg adapter. A certificate error is a blocker to investigate,
+not a reason to set rejectUnauthorized=false.
+
+Store only these local smoke settings in ignored `.env.production-smoke.local`:
+
+```dotenv
+PRODUCTION_SMOKE_DATABASE_URL=<restricted-role transaction-pooler URL>
+PRODUCTION_SMOKE_CONFIRM=rollback-only
+```
+
+Run from the repository root, with paid AI disabled and preferably no concurrent
+backend traffic:
+
+```powershell
+node --env-file=.env.production-smoke.local scripts/smoke-production-db.mjs
+```
+
+This dedicated script does not run Vitest, migrations, DDL, deletes, settlement,
+email or inference. It uses two dedicated TLS connections and explicit transactions
+that always ROLLBACK. It checks actual login attributes, inherited elevated roles,
+all eight SQL function signatures/EXECUTE/SECURITY DEFINER/fixed-search-path settings,
+table RLS/no policies/no direct grants, and an actual denied lead-table SELECT
+(LIMIT 0, protected by a savepoint, with no lead values read).
+
+Budget checks use random synthetic actor IDs: three admitted calls then rate denial,
+a second connection timing out on the first transaction's shared lock, and budget
+denial by the seventeenth maximum reservation. After rollback, three admissions for
+the original actor verify rate-state restoration, then roll back again. No pending
+or settled production reservation is deleted, changed or forgiven. The budget lock
+is briefly held; this can delay other admissions. Per-statement/lock/idle limits
+bound probes; connection closure rolls back if interrupted. All normal cleanup
+paths explicitly roll back both clients. An already-full budget or concurrent
+traffic can make the check unavailable: do not clear production budget records to
+force success. Output contains check labels, never URLs, IPs, lead data or raw errors.
+
+Passing is evidence for these probes only: it is not a full concurrent multi-worker
+cap proof, settlement/expiry correctness proof, report/lead persistence test or email
+idempotency verification. No smoke run flips SHARED_BACKEND_VERIFIED or enables AI.
+Keep the gate false pending successful real checks and review of outstanding scope.
+
+Minimal Vercel Production settings (secrets entered only through secure settings):
+
+| Variable | Value before verification |
+| --- | --- |
+| DATABASE_URL | Restricted transaction-pooler URL, sensitive |
+| APP_ORIGIN | https://tokentrim-iota.vercel.app |
+| BACKEND_ENABLED | false |
+| INTAKE_ENABLED | false |
+| EMAIL_ENABLED | false |
+| EMAIL_SENDER_VERIFIED | false |
+| INTAKE_IP_HASH_SECRET | Stable randomly generated secret, at least 32 characters, sensitive |
+
+Leave INTAKE_IP_HEADER unset until the actual deployment's overwrite behavior has
+been tested with forged headers. Backend mutations remain unavailable until this
+and database verification succeed. Do not add OPENAI_API_KEY yet. The disposable
+test URL and smoke URL are not Vercel application variables. No Resend setup here.
+
 ## December 21 access check and minimal setup
 
 Vercel is now authenticated and linked to `tokentrim`. The public application is

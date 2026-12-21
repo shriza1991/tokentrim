@@ -1,5 +1,19 @@
 # Automated verification
 
+## Production smoke tooling — 2026-12-21
+
+- Lint, strict type-check and production build passed. Full Vitest: **206 passed, two skipped**
+  (208 total, 17 files); seven added cases use mocked connections to verify smoke
+  orchestration, failure handling, no commits/destructive statements and rollback.
+- `node --check scripts/smoke-production-db.mjs` passed. Executing it without
+  credentials/confirmation returned a safe configuration failure, with no connection.
+- `scripts/smoke-production-db.mjs` is separate from the destructive disposable
+  integration suite. Do not set TEST_DATABASE_URL to production. Live execution
+  requires an ignored `.env.production-smoke.local` with a restricted connection.
+- No real database smoke test was executed. User-reported production migrations
+  do not establish function/privilege/transaction correctness. The release gate is
+  unchanged. See DATABASE.md for the safe command and limits of its evidence.
+
 ## Final backend checkpoint — 2026-12-20
 
 - `npm run lint`, `npm run typecheck`, `npm test`, `npm run build` passed.

@@ -291,3 +291,22 @@ Assignment release date supplied by the user: December 15, 2026.
 - Added exact Supabase/test/migration/restricted-role/environment steps and current
   deployment evidence to database operations, README and project state. Preserved
   the pre-existing uncommitted Vercel `.gitignore` edit. No Resend setup performed.
+
+## 2026-12-21 — Restricted production database smoke tooling
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- User reported migrations applied and waived a disposable test project. Did not
+  rerun migrations or point the destructive integration suite at production.
+- Added a separate two-connection, strict-TLS smoke script: actual login/grant/RLS
+  metadata, savepoint-protected denied lead read, rollback-only cap/rate probes and
+  shared-lock contention. It closes clients, prints no raw errors/credentials and
+  leaves the gate and paid AI unchanged. Requires explicit private configuration.
+- Seven mocked orchestration tests added; corrected a test matching privilege
+  names as SQL statements and lint-detected cleanup control-flow issues. Lint,
+  strict type-check and 206 tests passed, with two real PostgreSQL skips. CLI syntax
+  check and final production build passed; no-config execution failed closed.
+  No real connection was available.
+- Documented restricted-role SQL, private password setup, supported pooler username,
+  minimal disabled Vercel configuration and exact production-smoke command.
+  Preserved the existing local `.gitignore` edit; no Resend or paid AI setup.

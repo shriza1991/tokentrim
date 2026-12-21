@@ -453,3 +453,28 @@ disposable-test setup, migration order, restricted login, secure Vercel variable
 and verification sequence are in DATABASE.md. Supply secure test/admin access and
 a restricted production connection before resuming. Paid AI requires its additional
 key/pricing/budget/ingress verification and remains OFF. No secrets were printed.
+
+## Production-only verification tooling — 2026-12-21
+
+The user reports production migrations 001–004 were applied via Supabase SQL Editor
+and explicitly chose to skip a separate test project. This is user-reported, not
+observed SQL evidence. No migration was reapplied. Production must never be supplied
+as TEST_DATABASE_URL; the existing schema-dropping suite remains disposable-only.
+
+Added a separate native-Node production smoke CLI and strict TypeScript checker.
+It accepts only a dedicated restricted-login URL/explicit rollback-only confirmation,
+uses strict TLS, checks actual login privileges and eight SQL functions/RLS/table
+grants, verifies a denied lead read via savepoint, then probes budget cap/rate
+admission and independent-connection lock contention inside transactions that always
+roll back. It makes no report/lead write, migration, deletion, settlement, email or
+paid AI call, and never flips the gate. Dedicated clients close on every exit.
+The check temporarily holds the budget lock; use with AI disabled. It is bounded
+smoke evidence, not a complete production policy proof or persistence test.
+
+No restricted connection URL is available. The CLI was executed without credentials
+and failed closed with a configuration message. Seven new offline orchestration
+tests cover success/rollback, wrong login, SQL failure, budget unavailability,
+missing contention, unexpected direct access and cleanup failure. These are mocks,
+not real PostgreSQL verification. Exact restricted-role SQL, pooler username,
+private smoke configuration, command and Vercel variables are in DATABASE.md.
+SHARED_BACKEND_VERIFIED stays false; paid AI and unverified ingress remain disabled.
