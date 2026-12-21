@@ -310,3 +310,19 @@ Assignment release date supplied by the user: December 15, 2026.
 - Documented restricted-role SQL, private password setup, supported pooler username,
   minimal disabled Vercel configuration and exact production-smoke command.
   Preserved the existing local `.gitignore` edit; no Resend or paid AI setup.
+
+## 2026-12-21 — Real restricted-role production smoke check
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Diagnosed local connection placeholders, administrator username and missing
+  rollback confirmation without printing credentials. After user corrections,
+  strict TLS failed with SELF_SIGNED_CERT_IN_CHAIN before authentication.
+- Validated the user-downloaded Supabase CA and supplied it via NODE_EXTRA_CA_CERTS
+  at process startup. Real rollback-only smoke check passed on two restricted-role
+  connections: identity, eight function grants/configurations, table isolation,
+  denied lead read, shared-lock contention, cap/rate probes and rollback restoration.
+- No persistent probe commits, destructive integration tests, paid calls or report/
+  lead writes. Gate and paid AI unchanged; Vercel trust/ingress and real application
+  persistence still need verification. Recorded bounded evidence without claiming
+  full policy correctness or production activation. No hours or delivery invented.

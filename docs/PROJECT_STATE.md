@@ -478,3 +478,21 @@ missing contention, unexpected direct access and cleanup failure. These are mock
 not real PostgreSQL verification. Exact restricted-role SQL, pooler username,
 private smoke configuration, command and Vercel variables are in DATABASE.md.
 SHARED_BACKEND_VERIFIED stays false; paid AI and unverified ingress remain disabled.
+
+### Subsequent real production smoke verification — 2026-12-21
+
+The user supplied a restricted pooler connection through an ignored local file.
+Initial TLS validation failed with SELF_SIGNED_CERT_IN_CHAIN before authentication.
+The user downloaded the Supabase CA certificate; it parsed as a currently valid CA.
+Retried the dedicated smoke CLI with NODE_EXTRA_CA_CERTS pointing to that file at
+process startup, keeping rejectUnauthorized=true. The real smoke run exited 0:
+restricted identity on two connections; all eight function signatures/definer/grant
+checks; table RLS/no direct grants and actual denied lead read; independent connection
+blocked on the shared budget lock; rate/cap probes rolled back and same-actor
+admission restored. No persistent probe reservation was committed. No destructive
+integration tests, paid calls, report/lead writes, email or gate change occurred.
+
+This verifies the bounded smoke assertions, not all settlement/expiry/concurrency
+or persistence semantics. Production Vercel CA trust/configuration, actual ingress
+overwrite behavior and live report/lead flows remain unverified. The shared gate
+and paid AI remain OFF pending review; no activation or redeployment occurred.
