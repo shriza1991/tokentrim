@@ -1,5 +1,90 @@
 # Database operations — implementation started 2026-12-20
 
+## December 21 access check and minimal setup
+
+Vercel is now authenticated and linked to `tokentrim`. The public application is
+https://tokentrim-iota.vercel.app. Production environment listing returned no
+variables. No local DATABASE_URL, TEST_DATABASE_URL, Supabase access token or
+Supabase configuration is available. The Supabase connector is not installed;
+Docker's daemon is unavailable. No migration/database query was executed.
+The shared-backend release gate remains false, and paid AI remains OFF.
+
+To unblock real verification:
+
+1. In the Supabase dashboard, create `tokentrim-production` and a **separate,
+   disposable** `tokentrim-test` project. Store each generated database password
+   privately. Do not expose the `tokentrim` schema through the Data API.
+2. For the test project, use **Connect → Direct connection**, or **Session pooler**
+   if this machine cannot reach IPv6. Supply its administrator connection securely
+   as `TEST_DATABASE_URL` in an ignored `.env.test.local`. Include valid TLS
+   configuration; do not disable certificate verification. Never use production
+   credentials for this variable. **Do not preapply migrations to the test project**:
+   the integration suite requires an empty `tokentrim` namespace, applies SQL and
+   drops its own schema. It also creates the NOLOGIN `tokentrim_app` role.
+3. From the repository root run:
+
+   ```powershell
+   node --env-file=.env.test.local node_modules/vitest/vitest.mjs run tests/backend/postgres.test.ts
+   ```
+
+   Both REAL Postgres tests must execute and pass. They exercise 24 concurrent
+   reservations, settlement, all four migrations, report reload, private-lead
+   access denial, duplicate lead persistence and concurrent email-claim exclusion.
+   They send no email or paid AI request. Mock tests are not a substitute.
+4. After test verification, open the **production** project's SQL Editor as the
+   migration administrator. Execute the exact contents of these files, in order,
+   stopping on any error (they are not rerunnable migrations):
+   `001_backend.sql`, `002_reports_leads.sql`, `003_email.sql`,
+   `004_privilege_hardening.sql`. All are under `migrations/`.
+5. Create a separate application login in private administrator tooling:
+
+   ```sql
+   CREATE ROLE tokentrim_runtime LOGIN INHERIT NOSUPERUSER NOCREATEDB
+     NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+   GRANT tokentrim_app TO tokentrim_runtime;
+   ```
+
+   Set a strong unique password through private administration (`psql`'s
+   `\password tokentrim_runtime` prompts without embedding it in a SQL file).
+   If psql is unavailable, set it privately in Supabase SQL Editor with
+   `ALTER ROLE tokentrim_runtime PASSWORD '<generated secret>';` and never save
+   the populated statement to the repository or paste it into chat.
+   Do not grant table access, ownership, administrator membership or BYPASSRLS.
+6. In production **Connect → Transaction pooler**, use the displayed host and
+   port 6543. The shared-pooler username for this custom login is
+   `tokentrim_runtime.<project-ref>`, with its own password, not the postgres
+   administrator's password. Percent-encode password characters in the URL.
+   Verify real TLS/pooler connectivity and privileges using this exact login.
+   Do not reuse the administrator test connection for the application.
+7. In Vercel → TokenTrim → Settings → Environment Variables → Production, store
+   the restricted connection as sensitive `DATABASE_URL` and set
+   `APP_ORIGIN=https://tokentrim-iota.vercel.app`. Generate/store a stable secret
+   of at least 32 characters as sensitive `INTAKE_IP_HASH_SECRET`. Leave
+   `BACKEND_ENABLED=false`, `INTAKE_ENABLED=false`, `EMAIL_ENABLED=false` and
+   `EMAIL_SENDER_VERIFIED=false` during verification. No public-prefix secret,
+   Supabase service-role key or production test URL is needed.
+8. Before setting `INTAKE_IP_HEADER`, verify ingress behavior on a protected
+   preview with normal and forged forwarding headers: the candidate header must
+   contain Vercel's observed address, never the forged value. Do not echo/log raw
+   IPs; report only comparison booleans. Test the actual domain/proxy path. Vercel
+   documents overwrite behavior for `x-forwarded-for`, but it has **not** been
+   observed here. Do not treat that documentation as deployed verification.
+9. Only after real tests, production restricted-role/pooling checks and ingress
+   verification should the checked-in release gate be reviewed and
+   `BACKEND_ENABLED=true` deployed. Then verify real report save/reload, public
+   snapshot privacy and lead persistence separately. Keep paid AI and email OFF.
+   AI additionally needs a dedicated key, reviewed current price ceilings and
+   budget cutover evidence; no such verification occurred in this task.
+
+Do not paste passwords, connection URLs or HMAC secrets into chat or commit them.
+Connecting authenticated Supabase tooling is an alternative for administering the
+projects; secure database connection configuration is still needed for pg tests.
+
+References checked December 21:
+[Supabase connection modes/custom-role usernames](https://supabase.com/docs/guides/database/connecting-to-postgres),
+[Postgres roles](https://supabase.com/docs/guides/database/postgres/roles),
+[Vercel request headers](https://vercel.com/docs/headers/request-headers#x-forwarded-for).
+
 Supabase Postgres is the intended production backend. No database credentials or
 test database are configured in the implementation environment; Docker's daemon
 is unavailable. SQL migrations and adapters have NOT been run against real Postgres.

@@ -425,3 +425,31 @@ an account authorised for TokenTrim; link/create the project and run `vercel --p
 after authentication. Public HTTPS, deployed calculations, browser console,
 desktop/mobile overflow and navigation remain unverified. No Supabase/Resend work
 was started. `SHARED_BACKEND_VERIFIED=false` remains intentional and unchanged.
+
+## Task 2 — Supabase access boundary, 2026-12-21
+
+The user subsequently deployed https://tokentrim-iota.vercel.app. Vercel CLI is
+now authenticated and linked to TokenTrim. Production environment listing returned
+no variables. No local database/test URL, Supabase token/configuration, connected
+Supabase tooling or running Docker daemon is available. No PostgreSQL migration,
+query, provisioning or role changes were attempted. The user's existing local
+`.gitignore` edit from Vercel tooling was preserved and excluded from this commit.
+
+Inspected migrations 001–004, pg pool, ledger adapter, IP/origin validation and
+real integration cases. Focused database suite: three offline tests passed, two
+real PostgreSQL cases skipped. Full lint, type-check, 199 tests (two PostgreSQL
+skips) and production build passed. No actual transaction/concurrency, pooler,
+production privilege, email-claim or persistence verification is claimed.
+
+Actual HTTPS checks: `/`, `/analyze`, `/sources`, `/methodology` returned 200;
+missing `/report/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa` returned 404. Reports, leads
+and AI POST routes returned friendly 503 JSON. No real report or lead was saved;
+the release gate remains false. No paid AI, email setup or redeployment occurred.
+Vercel forwarding-header behavior is documented by the provider but was not
+observed in a deployed function; no trusted-header setting was assumed.
+
+Stopped at the requested safe configuration boundary. The exact project creation,
+disposable-test setup, migration order, restricted login, secure Vercel variables
+and verification sequence are in DATABASE.md. Supply secure test/admin access and
+a restricted production connection before resuming. Paid AI requires its additional
+key/pricing/budget/ingress verification and remains OFF. No secrets were printed.

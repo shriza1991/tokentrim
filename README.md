@@ -223,6 +223,13 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 
 ### December 21 production deployment attempt
 
+Subsequent user deployment is now verified at
+[tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app): the four main routes
+respond over HTTPS. Vercel access/project linkage now works. The backend is still
+disabled: no Supabase credentials/test database or production environment variables
+are available. Follow the [December 21 database setup steps](docs/DATABASE.md#december-21-access-check-and-minimal-setup)
+before requesting activation. The earlier attempt below records the state at that time.
+
 No public production URL was created. Vercel CLI 50.1.3 reports:
 `No existing credentials found. Please run vercel login or pass --token`.
 No local project is linked, and no Vercel token or project IDs are available.

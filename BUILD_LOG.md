@@ -273,3 +273,21 @@ Assignment release date supplied by the user: December 15, 2026.
   names-only environment example is tracked. No browser/HTTPS verification claimed.
 - Updated README and project state with actual results and the exact authentication
   action needed. No Supabase, Resend or unrelated milestone work was performed.
+
+## 2026-12-21 — Task 2: Supabase access check and safe setup boundary
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Inspected migrations 001–004, database/ledger/HTTP adapters and real database
+  tests. Vercel authentication and project linkage now work; its production
+  environment listing was empty. Supabase and test database access remain absent;
+  Docker's daemon is unavailable. No database writes or migrations were attempted.
+- Verified the deployed four main routes over HTTPS (200), missing report (404)
+  and disabled report/lead/AI POST routes (friendly 503 JSON). No live persistence,
+  browser interaction, ingress header behavior or paid call was verified.
+- Focused database suite: three offline passes and two real PostgreSQL skips.
+  Full lint, strict type-check, 199 passing tests/two skips and build passed.
+  Left the release gate and production settings unchanged; no redeployment.
+- Added exact Supabase/test/migration/restricted-role/environment steps and current
+  deployment evidence to database operations, README and project state. Preserved
+  the pre-existing uncommitted Vercel `.gitignore` edit. No Resend setup performed.
