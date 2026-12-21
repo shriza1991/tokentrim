@@ -1,6 +1,85 @@
 # Build log
 
-This file records genuine activity only. Add one entry for each actual assignment day using the exact prescribed format. Do not infer the release date or backdate entries.
+This file records genuine activity only. The user confirmed release on December 15
+and deadline December 21, 2026, 11:59 PM IST. The original PDF was located/read on
+December 21; it requires six daily entries using the fields below. The rollups were
+compiled **on December 21 from existing entries/Git**, not written contemporaneously.
+Hours were not recorded and must be supplied by the candidate, never estimated.
+
+The provisional six-calendar-day index below ends at the deadline (December 16–21).
+The brief uses release + six days rather than naming dates; candidate must confirm
+this day-index convention. Release-day December 15 activity is also unknown. No
+absence of commits is converted into a zero-hour/day-off claim. Day 1 remains
+visibly incomplete because no activity evidence is available for December 16.
+
+## Day 1 — 2026-12-16
+**Hours worked:** Not recorded; candidate must supply actual hours, or confirm 0 and a genuine reason.
+**Shipped today:** Unknown; no contemporaneous activity evidence supplied.
+**Learned:** Not recorded; candidate to supply if applicable.
+**Stuck on:** Not recorded; do not invent a blocker.
+**Tomorrow:** No contemporaneous plan recorded.
+
+## Day 2 — 2026-12-17
+**Hours worked:** Not recorded; candidate to supply actual hours.
+**Shipped today:** Planning-history merge, M1 catalogue, M2 engine and M3 Next.js foundation/landing; recorded final milestone checks reached 80 tests and a production build.
+**Learned:** Recorded technical finding: published prices/quality evidence can be incomplete, requiring explicit unavailable states; a loading boundary can stream 200 before a not-found outcome.
+**Stuck on:** Local browser access was declined; no desktop/mobile sign-off occurred that day.
+**Tomorrow:** No contemporaneous end-of-day plan recorded; the next recorded work was the December 18 intake increment.
+
+## Day 3 — 2026-12-18
+**Hours worked:** Not recorded; candidate to supply actual hours.
+**Shipped today:** Persistent controlled multi-workload form and direct M2 calculations; lint/type-check and 85 tests passed at commit 6bcf131.
+**Learned:** Recorded implementation takeaway: incomplete field strings can persist without changing the deterministic engine or inventing numeric defaults.
+**Stuck on:** Full form polish and real browser persistence verification remained unfinished.
+**Tomorrow:** No contemporaneous plan recorded; subsequent December 19 work polished validation/accessibility and added AI intake.
+
+## Day 4 — 2026-12-19
+**Hours worked:** Not recorded; candidate to supply actual hours.
+**Shipped today:** M4 inline errors/focus/cache assumptions and M5 structured intake/review plus single-host SQLite ledger; tests progressed from 111 to 144 and build passed.
+**Learned:** Recorded technical finding: provenance badges and connection cleanup needed corrections; model output cannot establish a reviewed workload or a measured cache hit.
+**Stuck on:** Saved browser permissions blocked local checks; no live paid inference or prompt-quality experiment was executed.
+**Tomorrow:** No contemporaneous plan recorded; the next recorded milestone was the December 20 results dashboard.
+
+## Day 5 — 2026-12-20
+**Hours worked:** Not recorded; candidate to supply actual hours.
+**Shipped today:** M6 dashboard and four safe backend code increments; final local lint/type-check/build passed with 199 tests and two real database skips.
+**Learned:** Recorded implementation takeaway: negative intermediate model contributions can still lead to a cheaper complete scenario; mocked database responses do not prove transaction safety.
+**Stuck on:** Database/email credentials and Vercel access were unavailable; backend release gate stayed closed and no migration/deployment was claimed.
+**Tomorrow:** No contemporaneous plan recorded; December 21 activity below documents actual deployment and restricted database verification.
+
+## Day 6 — 2026-12-21
+**Hours worked:** Not recorded; candidate to supply actual hours.
+**Shipped today:** Production Vercel deployment, real restricted-role/TLS/rollback/ingress/report/lead checks and enabled storage at 7114971; final assignment documentation and three genuine desktop screenshots prepared afterward.
+**Learned:** Recorded technical finding: Supabase's CA had to be trusted without disabling certificate validation; storage verification must remain separate from permission to spend on AI.
+**Stuck on:** Genuine interviews, historical prompt-failure evidence, personal ratings/hours, demo video, mobile/Lighthouse checks and live AI/email enablement remain incomplete.
+**Tomorrow:** No additional build is promised after the deadline; candidate must review missing evidence and submit honestly. No video or Lighthouse work was started by this documentation task.
+
+## Git calendar-date verification — checked December 21
+
+The PDF's `git log --pretty=format:"%ad" --date=short` command produces five dates
+on main. PowerShell equivalent: `git log main --format="%ad" --date=short | Sort-Object -Unique`.
+Recorded author and committer offsets are +05:30; no timestamp was edited.
+
+| Calendar date (Asia/Calcutta) | Example meaningful commit |
+| --- | --- |
+| 2026-12-17 | fe028fd — verified pricing catalogue |
+| 2026-12-18 | 6bcf131 — persistent multi-workload form |
+| 2026-12-19 | 9ca7458 — schema-validated AI intake |
+| 2026-12-20 | e53ce70 — results dashboard |
+| 2026-12-21 | 7114971 — verified Supabase storage |
+
+These dates fit the six-calendar-day window ending December 21 and the confirmed
+release-to-deadline interval. UTC normalization yields four dates because the early
+December 19 IST commits occurred on December 18 UTC. The assignment's supplied
+author-date command yields five; any different timezone interpretation must remain
+visible rather than be repaired by rewriting history. Git cannot establish hours
+or replace missing interview/build-day evidence.
+
+## Historical milestone records
+
+The detailed entries below retain actual work dates and original observations.
+
+## Original planning snapshot — 2026-12-17
 
 ## Day 1 — 2026-12-17
 **Hours worked:** To be confirmed by the candidate.
@@ -9,7 +88,8 @@ This file records genuine activity only. Add one entry for each actual assignmen
 **Stuck on:** Assignment release date and preferred local development environment not yet confirmed.
 **Tomorrow:** Scaffold the app and CI; begin verified model catalogue and cost-engine work.
 
-> If December 17 is not the actual first assignment day, correct the heading and date to match the real schedule. Fill hours with actual time spent, not estimates.
+> This snapshot originally said “Day 1” before the release date was confirmed.
+> Its actual December 17 date is preserved; the provisional daily index is above.
 
 ## 2026-12-17 — M1 catalogue implementation
 
@@ -353,3 +433,32 @@ Assignment release date supplied by the user: December 15, 2026.
   and Vercel builds passed. Opt-in real preflight passed separately. Updated operations,
   README/state/tests/roadmap; M9 email and full paid-AI verification stay open. Preserved
   the user's local .gitignore change. No Resend setup, fabricated hours or dates.
+
+## 2026-12-21 — Final assignment documentation audit
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Located/read the actual eight-page assignment PDF and compared mandatory
+  filenames, word limits, exact daily-log fields, interview metadata and Git rule.
+  The brief identifies Meterline as fictional. No original brief was published.
+- Added architecture/scaling, five retrospective drafts, GTM/unit economics/metrics
+  plans and three clearly incomplete real-interview templates. All business numbers
+  are assumptions, not traction or real contracts. Left ratings, historical prompt
+  failure, personal review evidence and interview quotes for the candidate.
+- Rebuilt README around actual production state and five substantive trade-offs;
+  added three genuine production JPEG screenshots after browser navigation,
+  example loading and M2 calculation. Recorded $14.00/$0.52/$161.70 with Meterline
+  OFF. Only that desktop path was exercised; no mobile/console/full keyboard QA,
+  video or Lighthouse was performed. No customer data or new lead/report was created.
+- Compiled six retrospective daily rollups using the required fields from existing
+  dated records. Left unknown hours/activity visibly unknown, not zero. Verified
+  five recorded local author/committer dates, disclosed UTC/day-index interpretation
+  and preserved historical dates. This entry does not fabricate earlier activity.
+- Added a submission-gap matrix, mechanical documentation checks and an executed
+  Vitest-derived full manifest of 215 cases. Lint/type-check, 212 passing tests/three
+  skips and production build passed. Node documentation-script syntax checks passed;
+  local link/anchor, filename, screenshot and word-range checks passed. Selected
+  live production links returned 200 HTTPS; no mass refresh of pricing sources.
+- Application/tests/migrations/config/dependencies unchanged; paid AI/email remain
+  OFF. Interviews, candidate-only evidence, video, Lighthouse and final submission
+  remain incomplete. Preserved the user's existing local .gitignore change.

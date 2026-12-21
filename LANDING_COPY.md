@@ -1,10 +1,22 @@
 # Landing copy — backend availability update
 
-Page copy updated 2026-12-20. No testimonials, customer counts or social proof
+Page copy originally updated 2026-12-20; status audited 2026-12-21. No testimonials, customer counts or social proof
 are displayed. Manual entry and optional AI extraction/review are implemented at
 `/analyze`. AI requires server configuration. Report/lead/sharing/email code is
-prepared but gated until the external backend is configured and verified. No
-live production persistence, domain verification or deployment is claimed.
+implemented. Report/lead storage and public sharing are now live and verified;
+paid AI and transactional email remain OFF. No sender-domain or email-delivery
+verification is claimed. The actual application copy is unchanged by this task.
+
+## Social proof block — MOCK EXAMPLE, documentation proposal only
+
+**MOCK EXAMPLE — NOT CUSTOMER EVIDENCE.** Explore a synthetic workload report with
+published-price assumptions and source links. No customer endorsement, adoption
+count or realised saving is claimed.
+
+This proposed block satisfies the copy document's labelled-mock requirement; it is
+not displayed in the live application. The actual site deliberately has no customer
+proof until genuine evidence exists. The synthetic report is a product demonstration,
+not one of the three required customer conversations.
 
 ## Navigation and hero
 

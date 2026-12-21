@@ -1,5 +1,35 @@
 # Automated verification
 
+## Final documentation checkpoint — 2026-12-21
+
+Executed lint and strict type-check successfully; `npm test -- --reporter=json
+--outputFile=.vercel/submission-tests.json` passed 212 cases with three default
+skips (215 cases, 20 files). Production build passed. No application, test, migration,
+dependency or CI configuration changed in this documentation task. The real rollback
+production preflight was verified at the backend baseline, not rerun as a new live
+integration test here. Paid AI/email remain OFF.
+
+Every reported assertion, including parameterised cases and skips, is listed in
+[TEST_CASES.md](docs/TEST_CASES.md), grouped by source file with its exact run command.
+Regenerate using the commands in that file. This satisfies the per-case inventory;
+the coverage explanations and independent cost calculations below remain applicable.
+
+`node scripts/check-documentation.mjs` verifies required file presence, local links
+and Markdown anchors, external URL syntax, real JPEG asset references, prose ranges,
+landing headline limits and recorded Git dates. It explicitly reports missing human
+evidence rather than calling incomplete interviews/ratings complete. Both standalone
+documentation scripts passed Node syntax checks. HTTP link checks returned 200 over
+HTTPS for the four main production routes and the existing synthetic saved report.
+External pricing/benchmark links were not mass-reverified and source dates were
+not refreshed by this task.
+
+Actual production browser evidence added during this task: navigation from home
+to analysis, Load example workload, Calculate savings and displayed $14.00/$0.52/
+$161.70 values with Meterline OFF. Three unmodified JPEG captures are in
+docs/screenshots at 1265 × 712. This is a limited desktop happy-path check, not
+mobile, browser reload persistence, keyboard traversal, console inspection, a full
+accessibility audit or Lighthouse. No video/Lighthouse work was started.
+
 ## Vercel storage activation — 2026-12-21
 
 - Full suite: 212 passed, three default skips (215 total, 20 files). The skips are

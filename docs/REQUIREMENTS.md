@@ -2,6 +2,24 @@
 
 Source: **Web Dev Assignment 2026 Credex.pdf**, 8 pages. This is an implementation checklist, not a substitute for the full brief.
 
+## Original-brief verification — December 21, 2026
+
+The original eight-page PDF was located outside the checkout and read in full on
+December 21. It is not committed here. Its pages 5–7 confirm the exact root filenames,
+five 150–400-word RETRO responses, 300–700-word GTM/UNIT_ECONOMICS, 200–500-word
+METRICS, three 150–300-word real interviews, three screenshots, video link and daily
+build-log fields. Meterline is explicitly fictional. Page 4 requests optional role
+and spend-band fields in addition to company; those two fields are not implemented.
+Paid AI and transactional email remain disabled, so code presence is not a claim
+that all six mandatory MVP features operate end to end.
+
+User-confirmed release/deadline: December 15 / December 21, 2026, 11:59 PM IST.
+The PDF itself gives a relative release-plus-six-days rule. See BUILD_LOG.md for
+the disclosed daily-index convention and author-date versus UTC Git counts.
+Current per-deliverable evidence and missing manual inputs are in
+[SUBMISSION_AUDIT.md](SUBMISSION_AUDIT.md). Historical milestone scope below is
+retained; M1-only scope boundaries are not the scope of the final submission.
+
 ## Product
 
 Free, publicly accessible LLM Cost Optimizer for engineers/founders, presented as a Meterline lead-generation product. No login. Ask for email only after results are shown.

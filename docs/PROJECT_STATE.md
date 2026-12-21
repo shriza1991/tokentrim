@@ -545,3 +545,38 @@ M7 storage and M8 sharing are now enabled with this bounded evidence; M9 email a
 full paid-AI policy/settlement/expiry/multi-worker/disaster-recovery review remain
 open. No destructive integration suite ran against production. Local Vercel tooling
 and the user's uncommitted .gitignore edit remain outside the implementation commit.
+
+## Final assignment documentation — 2026-12-21
+
+Read the original eight-page Credex assignment PDF found outside the repository,
+confirming root filenames, exact daily fields, word limits and that Meterline is
+fictional. Created ARCHITECTURE, RETRO, GTM, UNIT_ECONOMICS, CUSTOMER_CONVERSATIONS and
+METRICS; rewrote README to remove superseded deployment claims. Commercial plans,
+growth/funnel costs and 10k-report capacity calculations are labelled assumptions,
+not measured traction, invoices or commercial quotes. No runtime/application,
+tests, dependency, migration or CI configuration was changed.
+
+The interview document is deliberately incomplete: zero evidenced interviews,
+three templates requiring real metadata, 150–300-word notes, at least three direct
+quotes, surprise and actual product impact. RETRO has five 150–400-word drafts;
+candidate ratings/personal review and a genuine historical prompt failure are not
+invented. Added retrospective exact-field daily rollups from recorded work, while
+leaving all hours and missing earliest-day activity unknown. Five local author/
+committer calendar dates (Dec 17–21) match the PDF's command; the daily-index
+convention and four-date UTC interpretation are explicitly disclosed. No Git dates
+or history were changed.
+
+Production browser access succeeded for documentation captures. Navigated home to
+analysis, loaded the built-in example, calculated real M2 results ($14.00 baseline,
+$0.52 displayed optimised, $161.70 annual; Meterline OFF) and captured three original
+1265 × 712 JPEGs. This supersedes earlier statements of no browser activity only
+for that limited desktop path. Mobile/reload/keyboard/console/Lighthouse remain
+unverified; M3/M4 overall sign-off stays open. No demo/video/Lighthouse work started.
+
+Reran lint/type-check/tests/build: passed, 212 tests with three default skips. Added
+documentation-only native Node helpers for mechanical required-file/link/anchor/
+word-count/Git-date checks and a generated manifest listing all 215 reported cases
+across 20 files. HTTP checks of main production routes/existing report returned
+200 HTTPS. Pricing data/source dates were not refreshed. Paid AI and transactional
+email remain OFF; no live email, interview, customer result or submission receipt
+is claimed. See SUBMISSION_AUDIT.md for remaining mandatory evidence.

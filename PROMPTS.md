@@ -42,6 +42,21 @@ The entire output must pass independent Zod validation before import.
 See [operations](docs/AI_INTAKE.md) for configuration, budget and privacy limitations.
 The full schema covers extraction fields, never cache or cost-engine output.
 
+## Rationale and limits of evolution evidence
+
+Separating a JSON-escaped user description from system instructions keeps arbitrary
+text at the data boundary. Nullable values/provenance make uncertainty editable;
+the schema, exact catalogue checks and mandatory review provide independent checks
+instead of relying on the prompt to guarantee truth. Prices, quality eligibility,
+cache hits and routing validation are deliberately outside extraction authority.
+
+The current negative fixtures include ambiguous `GPT-4-class`/`invented-model`
+descriptions, unsupported explicit evidence and extra output properties. They
+exercise blank/inferred fields and rejection, not a historical live model failure.
+No saved early prompt output or paid prompt-quality experiment was supplied, so
+there is no honest before/after success-rate claim. The candidate must supply that
+evidence for RETRO question 3 or retain its visible incomplete status.
+
 
 ## Full system prompt (catalogue snapshot)
 

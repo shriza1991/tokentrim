@@ -1,262 +1,183 @@
 # TokenTrim
 
-TokenTrim is a free LLM cost-optimisation prototype for engineers and founders,
-powered by Meterline for the Credex Round 1 assignment. Compare a transparent
-sample estimate at `/`, with published pricing, task-specific evidence and a pure
-TypeScript engine. No login or provider API key is needed.
+TokenTrim helps engineers and technical founders compare LLM workload costs using
+dated provider pricing, task-specific evidence and a deterministic TypeScript
+optimiser. It provides multi-workload intake, a savings dashboard and optional
+public reports/private lead capture for the assignment's **fictional Meterline**
+company; it does not execute model migrations or guarantee equivalent quality.
 
-M1 provides an offline, typed model/pricing catalogue and task-quality candidate
-filter. M2 adds a pure multi-workload cost engine with scenario-based model,
-cache, batch and justified routing comparisons plus the separate assumed Meterline
-discount. M3 adds Next.js App Router, React, Tailwind, Lucide icons, CI and an
-accessible landing page. M4 adds accessible multi-workload intake with browser-local
-drafts, inline validation and explicitly confirmed optional cache assumptions.
-M5 adds optional server-side AI extraction, schema validation and mandatory review
-in that same manual form. Credentials and the durable spending ledger stay server-side.
-M6 adds a results dashboard immediately after calculation: monthly/annual savings,
-per-workload recommendations, up to three evidence-linked model alternatives and
-a signed incremental lever chart. It works with AI disabled.
+**Production:** [tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app) ·
+**Source:** [shriza1991/tokentrim](https://github.com/shriza1991/tokentrim) ·
+**Verified example:** [synthetic saved report](https://tokentrim-iota.vercel.app/report/W30YaFY2dHg8Uv3qffNmXKmmgjKeg_tf)
 
-Enter workloads at `/analyze` without a provider key. Drafts, including incomplete
-edits, stay in this browser's localStorage until cleared. Calculations use M2 with
-Meterline OFF by default. Its optional dashboard toggle reruns M2 and keeps the
-hypothetical discount separate from independent savings. AI extraction requires
-operator configuration below; manual entry
-works without it. Report saving, public sharing/OG images and private consented lead
-capture are enabled at [tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app),
-after real restricted-role, TLS, ingress and persistence checks on December 21.
-Paid AI and transactional email remain OFF. Missing/expired report URLs return 404;
-their OG fallbacks contain no financial figures. No recurring alerts operate.
+## Current status — December 21, 2026
 
-## Run locally
+| Capability | Actual state |
+| --- | --- |
+| Manual intake, browser-local drafts, M2 optimisation, M6 dashboard | Enabled; no provider key/login required |
+| Supabase report saving, public report/OG PNG, private consented leads | Enabled; real restricted-role/TLS/ingress/persistence checks passed |
+| Plain-English intake | Implemented/tested with mocks; paid production AI OFF |
+| Transactional acknowledgement | Implemented/tested with mocks; email OFF, no live delivery verified |
+| Recurring pricing alerts or automatic model routing | Not operating |
+| Browser QA | One desktop example calculation and three actual screenshots captured; comprehensive mobile/keyboard/console QA unverified |
+| Lighthouse | Not run; no scores claimed |
 
-Use Node.js 22.20+ and npm. Manual entry/sample calculations require no environment
-variables, provider keys or external inference calls. AI defaults to disabled.
+The assignment is **not fully complete**. Missing evidence and disabled mandatory
+features are itemised in [the submission audit](docs/SUBMISSION_AUDIT.md).
+
+## Screenshots and demo
+
+These are unmodified production browser captures from December 21, at 1265 × 712,
+using illustrative workloads. They are not customer outcomes or mobile audits.
+
+![TokenTrim production landing page](docs/screenshots/01-home.jpg)
+
+![Manual workload fields populated with the built-in example](docs/screenshots/02-workload.jpg)
+
+![Actual M2 calculation with Meterline off](docs/screenshots/03-results.jpg)
+
+**Demo video: NOT PROVIDED — required manual submission item.** No placeholder URL,
+recording or video-generation claim is substituted. Video work is outside this task.
+
+## Quick start
+
+Use Node.js 22.20+ and npm. Package metadata pins Node `22.x`.
 
 ```sh
+git clone https://github.com/shriza1991/tokentrim.git
+cd tokentrim
 npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. To run the production server:
+Open `http://localhost:3000`. Manual intake/calculation require no environment
+variables. Drafts remain in that browser's localStorage until cleared; avoid
+sensitive data on shared devices. A production local server uses:
 
 ```sh
 npm run build
 npm start
 ```
 
-## Understanding results
+For the illustrated result: open `/analyze`, select **Load example workload**, then
+**Calculate savings**. The example shows $14.00 current monthly spend, $0.52
+displayed optimised spend and $161.70 estimated annual savings. Optional caching is
+off, 50% of traffic is batch-eligible and Meterline is off. All figures come from
+M2; display values round independently. They are estimates, not invoices.
 
-The dashboard consumes M2 result types directly; it does not implement another
-optimiser. Negative lever contributions indicate cost increases that enable later
-savings. The chart uses incremental dollar contributions, never independently
-stacked percentage estimates. Sub-cent values use extra decimal precision (or
-scientific notation for extremely small amounts). Financial figures are estimates
-at the dated pricing snapshot, not invoices or quality guarantees.
+## Deploy and configure
 
-Successful calculations focus the results heading. Edit workloads returns focus
-to the form; any workload/cache edit clears stale results. Meterline defaults OFF
-on page load and is not persisted with drafts. Its 20% is an assignment assumption,
-not a commercial quote. High estimates offer a local discount exploration action;
-low/zero estimates explain the limits honestly. Recurring price-drop notifications
-are not operating; optional interest is recorded only after a successful backend submission.
-
-No results are gated behind email. Optional save/contact controls sit after the
-complete dashboard and are disabled when the backend is unconfigured/unverified.
-Manual/AI-reviewed workloads share the same results flow. M6 lint,
-type-check, **163 tests** and production build passed on December 20, 2026.
-Desktop/320px browser QA and Lighthouse remain unverified; the user chose to
-finish without browser checks after the earlier preview-origin permission block.
-See [TESTS.md](TESTS.md).
-
-## Optional AI intake setup
-
-Storage verification on December 21 is recorded in [DATABASE.md](docs/DATABASE.md).
-Paid Postgres AI remains blocked by its own `PAID_AI_BACKEND_VERIFIED=false` gate
-and `INTAKE_ENABLED=false`; enabling storage does not authorise paid inference.
-Existing single-host AI requires canonical `APP_ORIGIN` and a matching browser Origin.
-
-## Supabase reports/private leads enabled; email remains disabled
-
-For a fresh deployment, apply all four numbered SQL files in `migrations/` using a migration administrator.
-The user has already applied these in production; do not reapply them.
-Use a separate restricted application login and Supabase transaction-pooler
-`DATABASE_URL`, with TLS validation and one connection per warm instance. Never
-use service-role/admin secrets or `NEXT_PUBLIC_` database keys in the browser.
-`TEST_DATABASE_URL` must point at a fresh **disposable** test database. The real
-integration tests create/drop their own schema and refuse an existing one.
-See [DATABASE.md](docs/DATABASE.md) before running or deploying anything.
-
-The storage-only `SHARED_BACKEND_VERIFIED=true` follows a real rollback smoke,
-rollback report/lead preflight, Vercel TLS/restricted pooler connection and forged
-forwarding-header checks. Production uses `BACKEND_ENABLED=true`, canonical HTTPS
-`APP_ORIGIN`, verified `INTAKE_IP_HEADER=x-vercel-forwarded-for`, a stable sensitive
-`INTAKE_IP_HASH_SECRET` and the downloaded Supabase CA PEM in `DATABASE_CA_CERT`.
-Certificate/hostname verification stays enabled. This is bounded storage evidence,
-not a full paid-AI spending-policy proof. The separate paid-AI gate remains false.
-Never give one provider key independent budget ledgers or reset old spend.
-
-When enabled, `/api/reports` accepts bounded workloads/assumptions and recomputes
-with M2; client-supplied dollars, AI-review metadata and router attestations are
-rejected. Reports expire after 30 days and contain no lead PII. `/api/leads` stores
-explicitly consented private contact data, independently of public snapshots.
-Rate limits are shared (10 report / 5 lead attempts per IP/hour). Public URLs and
-contact success are displayed only after persistence returns a validated success.
-
-Email requires `RESEND_API_KEY`, bare verified-domain `EMAIL_FROM`,
-`EMAIL_ENABLED=true` and `EMAIL_SENDER_VERIFIED=true`, after actual sender verification
-in Resend. Durable send-state claims and provider idempotency prevent duplicate
-retries. `accepted` means provider acceptance, not proven inbox delivery. Email
-failure never deletes the lead; missing configuration records `not-configured`.
-Unknown sends remain unresolved; no automatic retry after the provider's 24-hour
-idempotency window. Price-update interest is not an operating recurring subscription.
-
-Without credentials the full manual dashboard works; production shared AI, report
-saving, lead capture and real acknowledgements do not. No Vercel preview/deployed
-URL or live email is claimed. Vercel setup still needs a project, Node 22.20+,
-verified migrations/least-privilege pooled connection, environment values, a
-canonical preview origin, trusted-IP configuration, dedicated preview inference
-key/ledger and verified sender domain. Do not reuse a key against separate ledgers.
-`vercel whoami` was executed here and rejected the stored token as invalid; no
-preview project is linked and no deployment was performed.
-
-## Local / single-host AI setup
-
-Copy variable names from `.env.example` into server-only configuration. AI uses
-one OpenAI GPT-6 Luna structured-output call, never AI prices or savings. Read
-[AI_INTAKE.md](docs/AI_INTAKE.md) first: the existing verified local mode uses one persistent Node
-host with **one shared SQLite ledger for all workers**, a trusted IP-header ingress
-and a dedicated ordinary global Standard API key. Serverless/multi-host deployments
-need a different shared transactional backend.
-
-Provision a private persistent directory, set absolute `INTAKE_BUDGET_PATH`, and
-run `node scripts/init-intake-budget.mjs` once (existing files are never reset).
-Set `OPENAI_API_KEY`, `INTAKE_ENABLED=true`, `INTAKE_DEPLOYMENT_MODE=single-host`,
-canonical `APP_ORIGIN`, `INTAKE_IP_HEADER` (overwritten by ingress), and a stable `INTAKE_IP_HASH_SECRET`
-of at least 32 characters. Never use `NEXT_PUBLIC_` keys. SQLite is experimental
-in Node 22; this implementation uses durable rollback journaling.
-
-Atomic reservations enforce at most $5 in a rolling 24 hours, including concurrent
-workers and unresolved calls. Three admitted attempts/IP/hour, 3,000 description
-characters, eight rows, bounded output and a 12-second provider deadline apply.
-The conservative reservation is $0.295509/attempt; completed usage reconciles
-downward at conservative rate ceilings. Unknown failures retain reservations.
-No configuration/key/store means no paid call. AI disables after December 26, 2026
-UTC pending source/code review. Configure provider hard budget controls where
-available too. Full prompts/schema: [PROMPTS.md](PROMPTS.md). No live provider call
-is claimed. The public storage deployment is described above; paid AI is OFF.
-
-Routes: `/` (landing and interactive sample), `/analyze` (manual and optional AI intake),
-`/sources` (official references), `/methodology` (quality policy), and gated
-`/report/[id]` / `/report/[id]/opengraph-image` routes. Production hosting should use a compatible Node runtime and
-the build/start commands above. Production is deployed at https://tokentrim-iota.vercel.app.
-
-## Verification and CI
+The repository selects Next.js in `vercel.json`. With authorised Vercel access:
 
 ```sh
-npm ci
-npm run typecheck
+vercel login
+vercel link
+vercel --prod
+```
+
+Production already exists; do not create another database/project or reapply its
+four non-idempotent migrations. For a new installation, follow
+[DATABASE.md](docs/DATABASE.md) for administrator-run migrations, the separate
+restricted application login and Supabase transaction pooling. Never use the
+administrator connection as application `DATABASE_URL`, and never point the
+schema-dropping disposable integration suite at production.
+
+`.env.example` lists names only. Local secret files and Vercel linkage are ignored;
+`.vercelignore` also excludes them from deployment uploads. Enter production values
+through secure Vercel settings/CLI stdin, never Git, client props or command arguments.
+
+| Production variable | Purpose/current setting |
+| --- | --- |
+| `DATABASE_URL` | Sensitive restricted-role transaction-pooler URL |
+| `DATABASE_CA_CERT` | Trusted Supabase CA PEM; certificate/hostname verification stays enabled |
+| `APP_ORIGIN` | `https://tokentrim-iota.vercel.app` |
+| `BACKEND_ENABLED` | `true`, following real storage verification |
+| `INTAKE_IP_HEADER` | `x-vercel-forwarded-for`, tested with forged headers on this deployment |
+| `INTAKE_IP_HASH_SECRET` | Sensitive stable random secret, at least 32 characters |
+| `INTAKE_ENABLED` | `false` |
+| `EMAIL_ENABLED`, `EMAIL_SENDER_VERIFIED` | Both `false` |
+
+`SHARED_BACKEND_VERIFIED=true` authorises the reviewed storage path. The separate
+`PAID_AI_BACKEND_VERIFIED=false` still blocks paid Postgres inference even if its
+environment flag is changed. No OpenAI key or Resend setup was added during storage
+activation. Do not enable those integrations merely to satisfy a checklist.
+The temporary `BACKEND_VERIFICATION_TOKEN` has been removed; its probe returns 404.
+
+Optional single-host AI configuration, dedicated-key rules, token ceilings, price
+expiry and shared-ledger requirements are in [AI_INTAKE.md](docs/AI_INTAKE.md).
+Vercel must never use the local SQLite mode. Email requires verified sender/domain
+configuration and separate delivery verification, neither performed here.
+
+## Decisions
+
+1. **Dated catalogue over live/LLM prices.** Versioned sources make calculations
+   reproducible and reviewable. The cost is manual refresh and potential staleness;
+   the snapshot is December 17, not a claim that every price is current today.
+2. **Conservative task evidence over maximal recommendations.** Uncertain RAG and
+   other placements can yield no alternative. This loses coverage but avoids
+   equating a cheap/small model with demonstrated task quality.
+3. **One pure engine in browser and server over client savings as truth.** The
+   browser responds immediately; saving independently recomputes through the same
+   M2 code. Extra execution buys tamper resistance without duplicating formulas.
+4. **Restricted PostgreSQL functions over broad table/ORM access.** Public reports
+   cannot read private leads, and budget/rate coordination is durable. SQL grants,
+   migrations, pooling and recovery become real operational responsibilities.
+5. **Explicit safety gates over pretending the whole MVP is live.** Storage was
+   enabled only after actual verification; paid AI and email remain off. This
+   preserves cost/privacy boundaries but leaves mandatory assignment features
+   operationally incomplete. No delivery, customer validation or audit is invented.
+
+## Methodology, privacy and limits
+
+Twenty catalogue entries span OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek
+and Groq. Eighteen have usable base rates; two Groq enterprise entries need quotes.
+Creator and API host are separate. Read [PRICING_SOURCES.md](PRICING_SOURCES.md),
+[MODEL_TIERS.md](MODEL_TIERS.md) and the [M2 contract](docs/COST_ENGINE.md).
+
+Costs compare full replacement/routing scenarios, then model-specific caching and
+batch partitions. Incremental contributions telescope to actual savings; they are
+not independent percentages to add. Cache hits require explicit estimates, batch
+touches only eligible traffic, DeepSeek needs an explicit period, and uncertain
+quality never becomes a confident substitute. The form has no validated router.
+Equal token counts do not guarantee equal quality. Regional/tool/multimodal fees
+and real provider entitlement checks are outside the text-token estimate.
+
+Meterline's optional 20% applies to residual eligible cost, is OFF in the UI by
+default and is solely an assignment assumption. It is not a commercial quote.
+Results are visible before email is requested. Saving publishes numeric workloads
+for anyone with the link; noindex does not make a link private. Public snapshots
+exclude contact fields, raw AI descriptions and IPs. Leads store email, optional
+company, consent and intent separately; optional role/spend-band fields are absent.
+Report expiry is 30 days; automated cleanup/lead deletion workflows are not running.
+Price-update interest is not an operating alert subscription or a booked call.
+
+## Verification and documentation
+
+```sh
 npm run lint
+npm run typecheck
 npm test
 npm run build
+node scripts/check-documentation.mjs
 ```
 
-See [pricing sources](PRICING_SOURCES.md), [quality policy](MODEL_TIERS.md),
-[project state](docs/PROJECT_STATE.md), and [requirements](docs/REQUIREMENTS.md).
-For engine usage, assumptions and limitations see [COST_ENGINE.md](docs/COST_ENGINE.md);
-executed verification is recorded in [TESTS.md](TESTS.md).
+Backend baseline `7114971`: 212 tests passed, three default skips; the real
+production rollback preflight passed separately. Two destructive integration cases
+remain disposable-database-only. [Backend CI passed](https://github.com/shriza1991/tokentrim/actions/runs/50807598665).
+The documentation commit's checks are recorded in [TESTS.md](TESTS.md).
 
-GitHub Actions is configured for pushes and pull requests to `main`, with locked
-installation, lint, strict type-check, Vitest and production build. Configuration
-and local checks do not establish a green GitHub-hosted run; see project state for
-the actual verification status and current test counts. M3's original browser
-checks were declined; subsequent M4 intake verification is recorded separately
-in project state and TESTS.md. Current deployment evidence is recorded below and in DATABASE.md.
+Production verification covered HTTPS routes, trusted-CA/restricted-role connection,
+forged-header rejection, report/lead persistence and retry, public PII exclusion,
+read-only/noindex metadata, real OG PNG and cross-origin denial. AI returned 503;
+email was not configured. This is bounded evidence, not full paid-AI policy or
+disaster-recovery verification. This documentation task added only a desktop
+example/browser screenshot check, not a complete browser audit.
 
-## Design and implementation choices
-
-1. Warm off-white surfaces, restrained borders, slate typography and emerald savings/
-   actions provide a light-first design without decorative or fabricated charts.
-2. Native links, buttons, checkboxes and `details` provide keyboard-operable
-   primitives without an additional component framework. shadcn/Radix is not needed
-   for these controls; reusable layout and button components remain small.
-3. System fonts and local assets avoid font-service requests and build-time font
-   downloads. Lucide icons are bundled; no remote icon or provider-logo assets.
-4. The sample bundles the existing deterministic engine for immediate local
-   recomputation. This adds client code but avoids a demo API or duplicated savings
-   formulas. The rest of the page uses server components.
-5. Manual intake preserves edits locally and calls the existing engine directly.
-   Routing remains disabled without validated classifier evidence. Report storage
-   is optional; the zero-savings RAG sample keeps evidence limits clear.
-
-The sample's assumptions and actual copy are recorded in [LANDING_COPY.md](LANDING_COPY.md).
-Meterline's optional 20% discount is off by default and is an assignment assumption,
-not a verified commercial quote. Current prices are a dated snapshot, not a live
-feed. Equal estimated token counts do not guarantee equivalent output quality.
-
-## Library interfaces
-
-```ts
-import { getEligibleModels, getVerifiedPricing } from './src/lib/pricing/queries';
-
-const pricing = getVerifiedPricing('anthropic', 'claude-haiku-5-5', {
-  inputTokens: 100001, // Total prompt length, including cache reads/writes.
-  mode: 'standard',
-  asOf: '2026-12-17',
-});
-if (pricing.status === 'verified') {
-  // Per-million-token rates. Optional null rates must never default to zero.
-  console.log(pricing.rates.input);
-}
-const candidates = getEligibleModels('code-generation', 'must-stay-frontier');
-// Stable catalogue order; no cost calculation or ranking.
-```
-
-For DeepSeek supply `period: 'peak'` or `'off-peak'` using the official UTC/holiday
-rules. For feature pricing check `supportsPricingOperation` and the feature policy;
-eligibility conditions apply even when a rate exists. `detectIncompletePricing`
-reports gaps; `validateCatalogue` checks integrity. Queries default to the fixed
-snapshot date, not today's date. Pass `asOf` explicitly for later estimates.
-
-Node 22.20+ is the implementation environment. Dependency versions are locked.
-
-## Assignment and deployment status
-
-### December 21 production deployment attempt
-
-Subsequent user deployment is now verified at
-[tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app): the four main routes
-respond over HTTPS. Vercel access/project linkage now works. Report saving, private
-lead capture and public reports are enabled after real database and ingress checks;
-paid AI and email remain OFF. See [database operations](docs/DATABASE.md).
-The earlier attempt below records the state at that time.
-
-No public production URL was created. Vercel CLI 50.1.3 reports:
-`No existing credentials found. Please run vercel login or pass --token`.
-No local project is linked, and no Vercel token or project IDs are available.
-
-December 21 checks passed: `npm ci` (zero reported vulnerabilities), lint,
-type-check, 199 tests (two live PostgreSQL tests skipped) and production build.
-Local production HTTP checks returned 200 for `/`, `/analyze`, `/sources` and
-`/methodology`; unconfigured intake/report/lead POST endpoints returned friendly
-503 JSON without exception details. Automated jsdom tests exercised the manual
-calculation through M2. These are not deployed HTTPS or desktop/mobile browser checks.
-
-The repository pins Node `22.x` and explicitly selects the Next.js framework in
-`vercel.json`. Manual intake, deterministic optimisation and the M6 dashboard
-require no backend credentials. Keep AI, backend and email disabled for this
-deployment; `SHARED_BACKEND_VERIFIED=false` remains unchanged.
-
-To unblock deployment, run `vercel login` in this checkout and authenticate with
-an account authorised to create or access TokenTrim. Then link/create the project
-in that account with `vercel link` and deploy with `vercel --prod`. Do not add
-secrets to Git or enable the unverified shared backend. The resulting HTTPS URL,
-routes and browser calculation still require verification after deployment.
-
-The full condensed assignment checklist is in docs/REQUIREMENTS.md.
-This contains M1 data, M2 engine, M3 application/landing, M4 manual intake and
-optional M5 extraction/review with a restricted single-host budget backend, and
-the M6 engine-backed results dashboard;
-the six-feature product is not complete. Final screenshots,
-demo video and Lighthouse audits remain outstanding. No customer testimonials or
-usage counts have been invented.
+- [Architecture and scaling](ARCHITECTURE.md)
+- [Retrospective draft and missing personal evidence](RETRO.md)
+- [Go-to-market assumptions](GTM.md), [unit economics](UNIT_ECONOMICS.md), [metrics plan](METRICS.md)
+- [Three required real interviews — incomplete](CUSTOMER_CONVERSATIONS.md)
+- [Build log and Git dates](BUILD_LOG.md), [all automated tests](TESTS.md)
+- [Full intake prompts/schema](PROMPTS.md), [landing copy](LANDING_COPY.md)
+- [Assignment requirements](docs/REQUIREMENTS.md), [submission audit](docs/SUBMISSION_AUDIT.md)
+- [Current project state](docs/PROJECT_STATE.md), [roadmap](docs/ROADMAP.md)
