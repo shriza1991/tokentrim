@@ -221,6 +221,30 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 
 ## Assignment and deployment status
 
+### December 21 production deployment attempt
+
+No public production URL was created. Vercel CLI 50.1.3 reports:
+`No existing credentials found. Please run vercel login or pass --token`.
+No local project is linked, and no Vercel token or project IDs are available.
+
+December 21 checks passed: `npm ci` (zero reported vulnerabilities), lint,
+type-check, 199 tests (two live PostgreSQL tests skipped) and production build.
+Local production HTTP checks returned 200 for `/`, `/analyze`, `/sources` and
+`/methodology`; unconfigured intake/report/lead POST endpoints returned friendly
+503 JSON without exception details. Automated jsdom tests exercised the manual
+calculation through M2. These are not deployed HTTPS or desktop/mobile browser checks.
+
+The repository pins Node `22.x` and explicitly selects the Next.js framework in
+`vercel.json`. Manual intake, deterministic optimisation and the M6 dashboard
+require no backend credentials. Keep AI, backend and email disabled for this
+deployment; `SHARED_BACKEND_VERIFIED=false` remains unchanged.
+
+To unblock deployment, run `vercel login` in this checkout and authenticate with
+an account authorised to create or access TokenTrim. Then link/create the project
+in that account with `vercel link` and deploy with `vercel --prod`. Do not add
+secrets to Git or enable the unverified shared backend. The resulting HTTPS URL,
+routes and browser calculation still require verification after deployment.
+
 The full condensed assignment checklist is in docs/REQUIREMENTS.md.
 This contains M1 data, M2 engine, M3 application/landing, M4 manual intake and
 optional M5 extraction/review with a restricted single-host budget backend, and

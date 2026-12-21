@@ -1,6 +1,6 @@
 # Project state
 
-Last implementation update: 2026-12-20, Asia/Calcutta.
+Last implementation update: 2026-12-21, Asia/Calcutta.
 
 ## Repository baseline
 
@@ -395,3 +395,33 @@ roles, apply migrations, run both real tests and review pooling/privileges/budge
 cutover before changing SHARED_BACKEND_VERIFIED; provide canonical HTTPS/trusted IP
 configuration, a Resend key/verified sender and valid Vercel authentication/project.
 Manual intake and the complete deterministic dashboard work without these services.
+
+## Task 1 — production deployment preparation, 2026-12-21
+
+Started from clean `main` at `30a4a16`. Added an explicit Next.js framework setting
+in `vercel.json`, pinned Node `22.x` in the package/lock metadata and ignored local
+`.vercel/` linkage. No UI, M2 calculations or backend safety gates were changed.
+
+Executed `npm ci` successfully (zero reported vulnerabilities), lint, type-check,
+199 passing tests / two skipped real PostgreSQL cases, and a successful production
+build. The automated manual-form test calculates through the existing M2 engine:
+$14.00 baseline, $0.52 displayed optimised monthly spend and $161.70 annual savings,
+with Meterline OFF. This is jsdom verification, not a deployed browser calculation.
+
+Started the production server locally with AI/backend/email explicitly OFF.
+`/`, `/analyze`, `/sources` and `/methodology` returned HTTP 200. POST extraction,
+reports and leads returned HTTP 503 with friendly JSON messages and no exposed
+exceptions. The owned server was stopped after checking. Scanned 107 tracked files
+for common API-key/private-key/credentialed-Postgres-URL patterns: no matches.
+Only `.env.example` is tracked among private-env/key filename patterns; private
+environment files and future Vercel linkage are ignored. This limited scan is not
+a guarantee against every possible secret format.
+
+Deployment is blocked: Vercel CLI 50.1.3 now reports **No existing credentials
+found. Please run `vercel login` or pass `--token`**. No `VERCEL_TOKEN`, organisation
+or project IDs are available, and no project is linked. No production deployment
+or public HTTPS URL was created. The required user action is `vercel login` using
+an account authorised for TokenTrim; link/create the project and run `vercel --prod`
+after authentication. Public HTTPS, deployed calculations, browser console,
+desktop/mobile overflow and navigation remain unverified. No Supabase/Resend work
+was started. `SHARED_BACKEND_VERIFIED=false` remains intentional and unchanged.

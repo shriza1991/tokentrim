@@ -253,3 +253,23 @@ Assignment release date supplied by the user: December 15, 2026.
   provider delivery results or production readiness were invented. M7–M9 remain
   open pending real infrastructure setup/verification; safe offline modules committed.
 - Final sequential type-check passed after a parallel build/type-check race over generated Next.js types. Rechecked missing-report HTTP responses after the metadata change; the unconfigured local fallback still logs Next.js's metadata-base warning. Valid-report metadata uses APP_ORIGIN; public endpoints remain gated, and no browser verification was performed.
+
+## 2026-12-21 — Task 1: production deployment preparation
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Inspected repository state, configuration and deployment access. Vercel CLI
+  50.1.3 returned “No existing credentials found”; no token or project linkage was
+  available. No deployment or public HTTPS URL was produced.
+- Pinned Node 22 in package/lock metadata, explicitly selected the Next.js Vercel
+  framework and ignored local Vercel linkage. Preserved the false shared-backend
+  verification gate and existing manual intake/dashboard architecture.
+- Executed clean install (zero reported vulnerabilities), lint, strict type-check,
+  199 passing tests / two live database skips and production build successfully.
+  Existing jsdom manual-form tests exercised real M2 calculations. No paid calls.
+- Local production HTTP checks returned 200 for the four main routes and friendly
+  503 JSON for unconfigured intake/report/lead mutations. Stopped the owned server.
+  Common credential-pattern scan of 107 tracked files found no matches; only the
+  names-only environment example is tracked. No browser/HTTPS verification claimed.
+- Updated README and project state with actual results and the exact authentication
+  action needed. No Supabase, Resend or unrelated milestone work was performed.
