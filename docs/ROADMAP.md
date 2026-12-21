@@ -31,18 +31,20 @@ Order is provisional. Customer conversations, documentation, and Git hygiene run
   signed incremental chart, opt-in engine-recalculated Meterline, accessible
   navigation and honest edge states. Lint/type-check, 163 tests and build passed.
   Desktop/320px browser QA and Lighthouse remain unverified; no report persistence.
-- [ ] M7 — Persistence and lead capture.
-  Safe offline code prepared 2026-12-20: Supabase migrations, shared-budget adapter,
-  M2-recomputed snapshots, private consented leads and post-results controls.
-  Migrations unapplied; real Postgres concurrency/permissions tests skipped without
-  credentials. Paid shared AI and affected public/persistence routes remain disabled.
-- [ ] M8 — Public share links and dynamic Open Graph image with PII separation.
-  Read-only M6 view, noindex metadata and actual PNG encoding tests implemented.
-  Live saved-report access/pooling/roles remain unverified and gated, so not complete.
+- [x] M7 — Persistence and lead capture.
+  Enabled 2026-12-21 after real restricted-role/TLS/pooler, rollback flow and forged
+  ingress-header checks. Actual Vercel report and private synthetic lead persisted;
+  duplicate lead retry returned the same ID. Shared durable rate actions and
+  cross-origin denial verified. Full paid-AI budget policy remains separately gated;
+  no destructive integration test was run against production.
+- [x] M8 — Public share links and dynamic Open Graph image with PII separation.
+  Actual saved report returned 200/read-only/noindex, correct M2 values/canonical
+  metadata and PNG, excluding synthetic email/company/lead ID. Missing reports
+  still use safe fallback. Browser visual/Lighthouse QA remains separate/open.
 - [ ] M9 — Transactional email delivery and abuse controls.
   Resend acknowledgement/durable claim/idempotency and failure states implemented
   with mocks. No key, verified sender or live delivery test; no recurring alerts.
-  Vercel CLI authentication failed (invalid stored token), so no preview deployed.
+  Storage is deployed, but email remains explicitly OFF. No Resend setup performed.
 - [ ] M10 — End-to-end tests, CI green, mobile Lighthouse audits, performance/accessibility polish.
 - [ ] M11 — All assignment documentation and **three real customer interviews** completed.
 - [ ] M12 — Screenshots, demo video, deployed URL and final submission audit.

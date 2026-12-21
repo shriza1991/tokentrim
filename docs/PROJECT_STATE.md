@@ -496,3 +496,52 @@ This verifies the bounded smoke assertions, not all settlement/expiry/concurrenc
 or persistence semantics. Production Vercel CA trust/configuration, actual ingress
 overwrite behavior and live report/lead flows remain unverified. The shared gate
 and paid AI remain OFF pending review; no activation or redeployment occurred.
+
+## Verified Vercel report/lead activation — 2026-12-21
+
+Following explicit user authorisation, configured production through authenticated
+Vercel CLI stdin with the restricted application pooler URL, trusted Supabase CA PEM,
+canonical origin and stable HMAC secret. No values were printed, put in CLI arguments
+or committed. Added explicit server-only CA support while retaining strict TLS/hostname
+verification, bounded pg pool/timeouts and unnamed queries. Added .vercelignore to
+exclude local environment/verification files from deployment uploads.
+
+Before storage activation, executed a real rollback-only report/lead preflight using
+the actual restricted pooler: M2-recomputed $14 baseline/$161.70 annual estimate,
+report reload, synthetic consented lead and duplicate ID, public snapshot exclusion
+of private contact fields, email-disabled claim and confirmed report absence after
+rollback. No row was committed by this test; identity sequences may advance.
+
+A deployed token-protected readiness route proved Vercel CA/pooler connectivity and
+restricted privileges with storage still OFF. Normal and forged forwarding headers
+were compared via keyed fingerprints: all three candidate headers rejected spoofed
+values and preserved the observed address. Selected x-vercel-forwarded-for. No raw
+IP, lead data or secret was returned. Unauthenticated probe access was 404.
+
+Reviewed SHARED_BACKEND_VERIFIED=true for storage only after those checks and the
+prior actual budget-lock/cap/rate rollback smoke. Added a separate checked-in
+PAID_AI_BACKEND_VERIFIED=false; Postgres AI remains blocked even with storage enabled.
+Vercel BACKEND_ENABLED=true, INTAKE_ENABLED=false and email flags false. No provider
+key or Resend setup was added. Existing local single-host safeguards are preserved.
+
+Actual production HTTP calls then committed one synthetic report and one synthetic
+lead (.invalid address/company explicitly marked verification). Duplicate submit
+returned the same lead ID. Public report was 200/read-only/noindex/canonical, with
+the expected engine values and no synthetic email/company/lead ID; its real OG PNG
+returned 200. Cross-origin report write was 403; paid AI was 503 and lead email
+status not-configured. No email or paid provider request occurred. The synthetic
+records remain under normal report expiry/lead retention; no delete was attempted.
+
+Removed the temporary probe token and redeployed. The probe returned 404 even with
+the old token. Main routes and existing report were 200 HTTPS; missing report 404,
+AI 503, and intake exposed backendAvailable=true. Local static artifact scan (18)
+and deployed JS scan (13 plus public HTML) found no checked secret-value matches.
+No browser interaction, desktop/mobile visuals, console or Lighthouse audit occurred.
+
+Final lint/type-check/full tests/local production build passed: 212 tests passed,
+three default skips (two destructive disposable-only cases plus the explicit-opt-in
+production preflight, separately executed/passed). Vercel production builds passed.
+M7 storage and M8 sharing are now enabled with this bounded evidence; M9 email and
+full paid-AI policy/settlement/expiry/multi-worker/disaster-recovery review remain
+open. No destructive integration suite ran against production. Local Vercel tooling
+and the user's uncommitted .gitignore edit remain outside the implementation commit.

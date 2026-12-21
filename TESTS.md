@@ -1,5 +1,31 @@
 # Automated verification
 
+## Vercel storage activation — 2026-12-21
+
+- Full suite: 212 passed, three default skips (215 total, 20 files). The skips are
+  two destructive disposable-only tests and one explicit-opt-in production flow.
+  The production rollback-only flow was separately executed and passed against the
+  real restricted pooler login: report recomputation/reload, synthetic lead retry,
+  public snapshot PII exclusion, email-disabled claim, rollback and missing report.
+- Lint, type-check and local production build passed. Six added offline tests cover
+  CA/TLS/pool settings and authenticated readiness privacy/failure behavior. Updated
+  existing gate tests to require explicit storage flags and retain a separate paid
+  AI gate, including fake configured credentials that still cannot call a provider.
+- Real Vercel connection/ingress checks used normal and forged forwarding headers.
+  All three candidate headers rejected the sentinel, remained single-IP and matched
+  the normal observed-address fingerprint. No raw IP/secret was printed. Unauthorized
+  readiness returned 404; the temporary token was removed for the final deployment.
+- Actual HTTP flow persisted one synthetic report and private lead; retry matched
+  the same lead ID. Public HTML showed expected M2 values and no synthetic contact
+  fields/lead ID, read-only/noindex/canonical metadata, and actual OG PNG. Cross-origin
+  report creation returned 403; AI 503; email not-configured. Main routes returned
+  200 over HTTPS. No browser or Lighthouse verification is claimed.
+- Local client artifact scan: 18 files, zero matches for the actual database URL,
+  password, HMAC secret or temporary verification token. This limited scan is not a
+  general proof. Final production scan checked 13 deployed client JS assets plus
+  public HTML with zero matches. The final intake RSC exposed backendAvailable=true;
+  the saved report survived redeployment and the former probe token returned 404.
+
 ## Production smoke tooling — 2026-12-21
 
 - Lint, strict type-check and production build passed. Full Vitest: **206 passed, two skipped**

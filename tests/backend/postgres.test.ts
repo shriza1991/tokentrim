@@ -2,15 +2,20 @@ import { readFileSync } from 'node:fs';
 import { Pool } from 'pg';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { PostgresBudget } from '../../src/lib/backend/postgres-budget';
-import { backendEnabled, SHARED_BACKEND_VERIFIED, type Database } from '../../src/lib/backend/db';
+import { backendEnabled, SHARED_BACKEND_VERIFIED, PAID_AI_BACKEND_VERIFIED, type Database } from '../../src/lib/backend/db';
 import { createReport, readReport } from '../../src/lib/backend/reports';
 import { createLead } from '../../src/lib/backend/leads';
 import { reportPayload } from '../../src/lib/backend/client-payload';
 import { exampleDraft } from '../../src/lib/intake/draft';
 
 describe('safe offline Postgres adapter boundary', () => {
-  it('keeps shared production features disabled without real database verification', () => {
-    expect(SHARED_BACKEND_VERIFIED).toBe(false); expect(backendEnabled()).toBe(false);
+  it('requires explicit storage configuration after verification and keeps paid AI separately gated', () => {
+    expect(SHARED_BACKEND_VERIFIED).toBe(true); expect(PAID_AI_BACKEND_VERIFIED).toBe(false);
+    try {
+      vi.stubEnv('BACKEND_ENABLED', 'false'); expect(backendEnabled()).toBe(false);
+      vi.stubEnv('BACKEND_ENABLED', 'true'); vi.stubEnv('DATABASE_URL', ''); expect(backendEnabled()).toBe(false);
+      vi.stubEnv('DATABASE_URL', 'postgresql://synthetic.invalid/postgres'); expect(backendEnabled()).toBe(true);
+    } finally { vi.unstubAllEnvs(); }
   });
   it('parameterises reservations and rejects unreadable admission responses', async () => {
     const query = vi.fn<Database['query']>(async () => ({ rows: [{ status: 'reserved', id: '45c19f31-e66d-4bc1-9f6f-447b39d17c6d' }] }));

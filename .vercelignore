@@ -1,0 +1,6 @@
+.env*
+.vercel/
+.git/
+*.sqlite
+*.sqlite-journal
+coverage/

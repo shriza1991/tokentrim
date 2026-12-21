@@ -326,3 +326,30 @@ Assignment release date supplied by the user: December 15, 2026.
   lead writes. Gate and paid AI unchanged; Vercel trust/ingress and real application
   persistence still need verification. Recorded bounded evidence without claiming
   full policy correctness or production activation. No hours or delivery invented.
+
+## 2026-12-21 — Verified Vercel certificate, ingress and storage activation
+
+**Hours worked:** Not recorded; candidate to supply actual hours.
+
+- Added server-only Supabase CA PEM support without weakening certificate/hostname
+  verification. Provisioned restricted connection, CA, canonical origin and stable
+  HMAC secret through Vercel CLI stdin; no secret values were printed or committed.
+- Real rollback report/lead preflight passed before activation: engine figures,
+  reload, duplicate synthetic lead, PII exclusion, email-disabled claim and rollback.
+  No migration, destructive production test, administrator app connection or paid call.
+- Deployed a token-protected readiness probe while storage was OFF. Verified actual
+  Vercel restricted DB connectivity and spoofed-header rejection/stable fingerprints
+  for all three candidate headers without returning raw IPs. Selected platform
+  x-vercel-forwarded-for, reviewed the storage gate and retained a separate false
+  paid-AI gate. Updated existing gate assertions to reflect that intentional split.
+- Actual production report and synthetic private lead saved; duplicate lead submit
+  reused its ID. Public report had correct estimates/read-only/noindex/PII exclusion,
+  PNG encoded successfully, cross-origin write denied, AI 503 and email not-configured.
+  Synthetic rows retained normally; no recurring subscription or customer claimed.
+- Removed probe token, redeployed and verified old-token 404, main/report HTTPS 200,
+  missing-report 404 and AI 503. Scanned 18 local assets and 13 deployed JS assets plus
+  public HTML for checked secret values: zero matches. No browser/Lighthouse claims.
+- Final lint/type-check, 212 passing tests/three default skips, local production build
+  and Vercel builds passed. Opt-in real preflight passed separately. Updated operations,
+  README/state/tests/roadmap; M9 email and full paid-AI verification stay open. Preserved
+  the user's local .gitignore change. No Resend setup, fabricated hours or dates.

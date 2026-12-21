@@ -1,6 +1,54 @@
 # Database operations — implementation started 2026-12-20
 
-## Current production-only workflow — December 21
+## Current Vercel storage activation — 2026-12-21
+
+Reports, public snapshots/OG PNGs and private consented leads are enabled at
+https://tokentrim-iota.vercel.app. The user applied migrations 001–004. We did not
+rerun migrations, create/drop a production schema, or use administrator credentials.
+Real restricted-role rollback smoke, a rollback-only report/lead function preflight
+and Vercel connection/ingress checks passed before reviewing the storage gate.
+SHARED_BACKEND_VERIFIED is true for storage; PAID_AI_BACKEND_VERIFIED remains false.
+
+Production environment contains the restricted transaction-pooler DATABASE_URL,
+downloaded Supabase CA PEM as DATABASE_CA_CERT, canonical APP_ORIGIN, stable
+INTAKE_IP_HASH_SECRET, INTAKE_IP_HEADER=x-vercel-forwarded-for and BACKEND_ENABLED=true.
+These were supplied through Vercel CLI stdin without printing values. TLS verifies
+the CA and hostname; SSL URL parameters cannot disable that policy. Paid AI and
+email flags remain false, and no provider key or Resend setup was added.
+
+A temporary token-protected readiness route verified the actual Vercel connection
+and compared normal requests with forged x-forwarded-for/x-vercel-forwarded-for/
+x-real-ip headers. All three were valid, rejected the forged sentinel and retained
+the normal request's observed-address keyed fingerprint. No raw IP was output.
+Unauthenticated readiness requests returned 404. BACKEND_VERIFICATION_TOKEN was
+then removed and the final deployment returned 404 even with the former token.
+Do not enable this diagnostic without a strong temporary server-only token.
+
+Real production HTTP verification persisted one synthetic report and one consented
+synthetic lead (reserved .invalid email, not a customer). Retrying the same lead
+submission returned the same ID. The report loaded over HTTPS with $14.00 baseline
+and $161.70 annual estimated savings, excluding email/company/lead ID. It was
+read-only/noindex with canonical metadata and a real PNG. Cross-origin writes were
+rejected; paid AI returned 503 and email status was not-configured. Synthetic report
+data expires after 30 days; the synthetic lead follows ordinary retention and was
+not silently deleted. The rollback preflight left no rows; sequence values may
+advance despite rollback. No destructive integration test touched production.
+
+This is storage readiness evidence, not complete AI budget, settlement/expiry,
+multi-worker or disaster-recovery verification. The two destructive integration
+cases still require a disposable database; never set TEST_DATABASE_URL to production.
+Paid AI stays OFF. Instructions below preserve the pre-activation setup history.
+
+Final redeployment preserved the saved report and exposed backend availability to
+the intake UI. All four main routes and the saved report returned 200 over HTTPS;
+missing report returned 404, paid AI 503. Thirteen deployed client JS assets and
+the fetched public HTML contained no matches for the checked connection/secret
+values. No browser visual, console or Lighthouse verification is claimed.
+For local smoke runs requiring the downloaded CA, set NODE_EXTRA_CA_CERTS to its
+trusted local path before starting Node. On Vercel the adapter reads DATABASE_CA_CERT
+directly; no local filesystem path or TLS-verification bypass is deployed.
+
+## Pre-activation production-only workflow — December 21 (historical)
 
 The user reports migrations 001–004 were applied in production SQL Editor and
 explicitly waived the separate test project. Do not reapply those non-idempotent

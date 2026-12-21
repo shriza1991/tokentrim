@@ -22,10 +22,11 @@ edits, stay in this browser's localStorage until cleared. Calculations use M2 wi
 Meterline OFF by default. Its optional dashboard toggle reruns M2 and keeps the
 hypothetical discount separate from independent savings. AI extraction requires
 operator configuration below; manual entry
-works without it. M7–M9 report/lead/sharing/email modules are implemented as safe
-offline portions, **not enabled or production-verified**. No Supabase/test database,
-Resend or deployment credentials are available here. Report URLs return a generic
-404 until the database gate is verified and enabled; OG fallbacks contain no figures.
+works without it. Report saving, public sharing/OG images and private consented lead
+capture are enabled at [tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app),
+after real restricted-role, TLS, ingress and persistence checks on December 21.
+Paid AI and transactional email remain OFF. Missing/expired report URLs return 404;
+their OG fallbacks contain no financial figures. No recurring alerts operate.
 
 ## Run locally
 
@@ -70,15 +71,15 @@ See [TESTS.md](TESTS.md).
 
 ## Optional AI intake setup
 
-Backend increment (December 20): [DATABASE.md](docs/DATABASE.md) describes the
-Supabase SQL migration and asynchronous shared-budget adapter. No credentials or
-real Postgres verification are available here; the checked-in release gate keeps
-production shared-backend features disabled. Existing single-host AI also now
-requires canonical `APP_ORIGIN` and a matching browser Origin header.
+Storage verification on December 21 is recorded in [DATABASE.md](docs/DATABASE.md).
+Paid Postgres AI remains blocked by its own `PAID_AI_BACKEND_VERIFIED=false` gate
+and `INTAKE_ENABLED=false`; enabling storage does not authorise paid inference.
+Existing single-host AI requires canonical `APP_ORIGIN` and a matching browser Origin.
 
-## Supabase reports, private leads and Resend (blocked pending live setup)
+## Supabase reports/private leads enabled; email remains disabled
 
-Apply all four numbered SQL files in `migrations/` using a migration administrator.
+For a fresh deployment, apply all four numbered SQL files in `migrations/` using a migration administrator.
+The user has already applied these in production; do not reapply them.
 Use a separate restricted application login and Supabase transaction-pooler
 `DATABASE_URL`, with TLS validation and one connection per warm instance. Never
 use service-role/admin secrets or `NEXT_PUBLIC_` database keys in the browser.
@@ -86,14 +87,14 @@ use service-role/admin secrets or `NEXT_PUBLIC_` database keys in the browser.
 integration tests create/drop their own schema and refuse an existing one.
 See [DATABASE.md](docs/DATABASE.md) before running or deploying anything.
 
-The checked-in `SHARED_BACKEND_VERIFIED=false` keeps paid Postgres AI and affected
-public/persistence routes closed even if environment flags are set. No migrations
-have been applied here. Run and review real concurrency, role-isolation, duplicate
-claim and deployed pooling tests before changing this code gate. Then configure
-`BACKEND_ENABLED=true`, canonical HTTPS `APP_ORIGIN`, trusted ingress-overwritten
-`INTAKE_IP_HEADER` and a stable `INTAKE_IP_HASH_SECRET`. Explicit AI Postgres mode
-is `INTAKE_DEPLOYMENT_MODE=postgres`; it retains the $5 rolling-day reservation
-policy. Never give one provider key independent budget ledgers or reset old spend.
+The storage-only `SHARED_BACKEND_VERIFIED=true` follows a real rollback smoke,
+rollback report/lead preflight, Vercel TLS/restricted pooler connection and forged
+forwarding-header checks. Production uses `BACKEND_ENABLED=true`, canonical HTTPS
+`APP_ORIGIN`, verified `INTAKE_IP_HEADER=x-vercel-forwarded-for`, a stable sensitive
+`INTAKE_IP_HASH_SECRET` and the downloaded Supabase CA PEM in `DATABASE_CA_CERT`.
+Certificate/hostname verification stays enabled. This is bounded storage evidence,
+not a full paid-AI spending-policy proof. The separate paid-AI gate remains false.
+Never give one provider key independent budget ledgers or reset old spend.
 
 When enabled, `/api/reports` accepts bounded workloads/assumptions and recomputes
 with M2; client-supplied dollars, AI-review metadata and router attestations are
@@ -143,12 +144,12 @@ downward at conservative rate ceilings. Unknown failures retain reservations.
 No configuration/key/store means no paid call. AI disables after December 26, 2026
 UTC pending source/code review. Configure provider hard budget controls where
 available too. Full prompts/schema: [PROMPTS.md](PROMPTS.md). No live provider call
-or public deployment is claimed.
+is claimed. The public storage deployment is described above; paid AI is OFF.
 
 Routes: `/` (landing and interactive sample), `/analyze` (manual and optional AI intake),
 `/sources` (official references), `/methodology` (quality policy), and gated
 `/report/[id]` / `/report/[id]/opengraph-image` routes. Production hosting should use a compatible Node runtime and
-the build/start commands above. No deployment has been performed.
+the build/start commands above. Production is deployed at https://tokentrim-iota.vercel.app.
 
 ## Verification and CI
 
@@ -170,7 +171,7 @@ installation, lint, strict type-check, Vitest and production build. Configuratio
 and local checks do not establish a green GitHub-hosted run; see project state for
 the actual verification status and current test counts. M3's original browser
 checks were declined; subsequent M4 intake verification is recorded separately
-in project state and TESTS.md. No public deployment is claimed.
+in project state and TESTS.md. Current deployment evidence is recorded below and in DATABASE.md.
 
 ## Design and implementation choices
 
@@ -186,7 +187,7 @@ in project state and TESTS.md. No public deployment is claimed.
    formulas. The rest of the page uses server components.
 5. Manual intake preserves edits locally and calls the existing engine directly.
    Routing remains disabled without validated classifier evidence. Report storage
-   is deferred; the zero-savings RAG sample keeps evidence limits clear.
+   is optional; the zero-savings RAG sample keeps evidence limits clear.
 
 The sample's assumptions and actual copy are recorded in [LANDING_COPY.md](LANDING_COPY.md).
 Meterline's optional 20% discount is off by default and is an assignment assumption,
@@ -225,10 +226,10 @@ Node 22.20+ is the implementation environment. Dependency versions are locked.
 
 Subsequent user deployment is now verified at
 [tokentrim-iota.vercel.app](https://tokentrim-iota.vercel.app): the four main routes
-respond over HTTPS. Vercel access/project linkage now works. The backend is still
-disabled: no Supabase credentials/test database or production environment variables
-are available. Follow the [December 21 database setup steps](docs/DATABASE.md#december-21-access-check-and-minimal-setup)
-before requesting activation. The earlier attempt below records the state at that time.
+respond over HTTPS. Vercel access/project linkage now works. Report saving, private
+lead capture and public reports are enabled after real database and ingress checks;
+paid AI and email remain OFF. See [database operations](docs/DATABASE.md).
+The earlier attempt below records the state at that time.
 
 No public production URL was created. Vercel CLI 50.1.3 reports:
 `No existing credentials found. Please run vercel login or pass --token`.
@@ -256,6 +257,6 @@ The full condensed assignment checklist is in docs/REQUIREMENTS.md.
 This contains M1 data, M2 engine, M3 application/landing, M4 manual intake and
 optional M5 extraction/review with a restricted single-host budget backend, and
 the M6 engine-backed results dashboard;
-the six-feature product is not complete. Public deployment, final screenshots,
+the six-feature product is not complete. Final screenshots,
 demo video and Lighthouse audits remain outstanding. No customer testimonials or
 usage counts have been invented.

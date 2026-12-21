@@ -1,5 +1,16 @@
 # AI intake operations
 
+## Current Vercel state — 2026-12-21
+
+Report/lead storage is enabled following real restricted-role, TLS/pooler, rollback
+flow and ingress checks. This does not authorise paid AI: the separate checked-in
+`PAID_AI_BACKEND_VERIFIED=false` blocks Postgres inference even if storage and the
+INTAKE_ENABLED flag are enabled accidentally. Production INTAKE_ENABLED is false,
+and no provider key was configured. Vercel cannot use the single-host SQLite mode.
+No paid calls occurred. Full spending-cap/settlement/expiry verification, dedicated
+key/account review and current pricing ceilings remain prerequisites for AI.
+Historical migration status below describes the earlier implementation stage.
+
 ## Postgres migration increment — 2026-12-20
 
 An asynchronous Postgres ledger adapter and SQL migration are implemented but not

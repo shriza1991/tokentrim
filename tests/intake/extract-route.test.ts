@@ -44,10 +44,13 @@ describe('fail-closed paid endpoint boundary', () => {
     configured(); vi.setSystemTime(new Date('2026-12-27T00:00:00Z')); const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
     expect((await POST(request())).status).toBe(503); expect(fetcher).not.toHaveBeenCalled();
   });
-  it('keeps serverless Postgres AI disabled until real shared-backend verification', async () => {
+  it('keeps paid serverless AI disabled even after shared storage is configured', async () => {
     configured(); vi.stubEnv('INTAKE_DEPLOYMENT_MODE', 'postgres'); vi.stubEnv('VERCEL', '1'); vi.stubEnv('BACKEND_ENABLED', 'true');
+    vi.stubEnv('DATABASE_URL', 'postgresql://synthetic.invalid/postgres');
     const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
-    expect((await POST(request())).status).toBe(503); expect(fetcher).not.toHaveBeenCalled();
+    const response = await POST(request());
+    expect(response.status).toBe(503); expect(await response.text()).toContain('Paid shared AI intake remains disabled');
+    expect(fetcher).not.toHaveBeenCalled();
   });
   it('rejects cross-origin mutations before reserving or calling the provider', async () => {
     configured(); const input = request(); input.headers.set('origin', 'https://attacker.test'); const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
